@@ -342,6 +342,6 @@ Collected via `gh api`: `search/repositories` (queries: email marketing self-hos
 
 **Open issues:** listmonk 61 · Postal 97 · BillionMail 262 · Mautic 393 · Mailtrain 117 · Dittofeed 75 · Notifuse 6 · SendPortal 52 · mailcheap 16 · phpList 94 · Parcelvoy 32 · Mailcoach 0 · OpenEMM 1.
 
-**Reproduce:** `gh api "search/repositories?q=newsletter+self-hosted&sort=stars&order=desc"` etc. Full interactive view: open `self-hosted-email-campaign-dashboard.html`.
+**Reproduce:** `gh api "search/repositories?q=newsletter+self-hosted&sort=stars&order=desc"` etc. Full interactive view: open `self-hosted-email-campaign-dashboard.html`. Deep dive on the three finalists (install, send-tests, deliverability, runbooks, weighted decision matrix): `listmonk-vs-mautic-vs-billionmail-deepdive.md`.
 
 *Report generated 2026-12-01. Figures drift; re-run before procurement decisions. Not legal advice — AGPL/commercial licensing review recommended for hosted/white-label use.*
