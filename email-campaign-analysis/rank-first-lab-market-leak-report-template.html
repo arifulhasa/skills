@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rank First Lab — Market Leak Report (Template)</title>
+<style>
+@page { size: A4; margin: 13mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 9.6pt; color:#222; margin:0; background:#fff; line-height:1.32; }
+.page { max-width: 1000px; margin: 0 auto; padding: 14px 18px; }
+.topbar { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #b4552d; padding-bottom:6px; }
+.logo { font-family: Georgia, serif; font-weight:bold; font-size:17pt; letter-spacing:.5px; color:#b4552d; }
+.tag { font-size:7.5pt; color:#555; letter-spacing:2px; text-transform:uppercase; }
+h1 { font-size:19pt; margin:10px 0 2px; color:#1a1a1a; letter-spacing:.3px;}
+.sub { color:#666; font-size:8.5pt; margin-bottom:8px; }
+.scorebox { display:flex; gap:6px; margin:8px 0 10px; }
+.cell { flex:1; border:1px solid #d9c3b4; border-left:4px solid #b4552d; background:#fdf6ef; border-radius:5px; padding:5px 8px; }
+.cell .k { font-size:6.6pt; text-transform:uppercase; letter-spacing:1px; color:#a05a3a; }
+.cell .v { font-size:11pt; font-weight:bold; color:#1d1d1d; }
+h2 { font-size:11pt; text-transform:uppercase; letter-spacing:1.5px; color:#b4552d; border-bottom:1.5px solid #e7d5c8; padding-bottom:3px; margin:12px 0 6px; }
+table { width:100%; border-collapse:collapse; font-size:8pt; margin-bottom:4px; }
+th, td { border:1px solid #dccabb; padding:3px 6px; text-align:left; vertical-align:middle; }
+th { background:#f4e4d6; font-size:7pt; text-transform:uppercase; letter-spacing:.8px; color:#6b3a1f; }
+.leak td { font-size:8.4pt; }
+tr td.money { font-weight:bold; color:#b4552d; text-align:right; white-space:nowrap; }
+.small { font-size:7.2pt; color:#666; }
+.grid3 { display:flex; gap:6px; }
+.box30 { flex:1; border:1px solid #dccabb; border-radius:6px; padding:6px 8px; background:#fff; }
+.box30 h4 { margin:2px 0 4px; font-size:8pt; color:#b4552d; text-transform:uppercase; letter-spacing:1px; }
+.box30 ul { margin:0; padding-left:14px; }
+.box30 li { margin-bottom:2px; font-size:7.6pt; }
+.cta { margin-top:10px; background:#b4552d; color:#fff; border-radius:7px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; }
+.cta b { font-size:10.5pt; }
+.cta .right { text-align:right; font-size:7.6pt; }
+.foot { margin-top:8px; font-size:6.6pt; color:#888; border-top:1px solid #e3d5c9; padding-top:4px; }
+input.blank { border:none; border-bottom:1px solid #999; min-width:220px; background:transparent; font-family:inherit; font-size:inherit; }
+@media print { .noprint { display:none; } body { font-size:9pt; } }
+.chk { font-family:"DejaVu Sans", sans-serif; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div>
+      <div class="logo">RANK FIRST LAB</div>
+      <div class="tag">Websites · SEO · Growth — US Business</div>
+    </div>
+    <div class="small" style="text-align:right">rankfirstlab.com<br>hello@rankfirstlab.com</div>
+  </div>
+
+  <h1>Market Leak Report</h1>
+  <div class="sub">Prepared for <b>{{Business Name}}</b> — {{Owner Name}} &nbsp;|&nbsp; {{Address / City, State}} &nbsp;|&nbsp; {{Phone}} &nbsp;|&nbsp; Industry: {{Industry}} &nbsp;|&nbsp; Date: <b>{{YYYY-MM-DD}}</b> &nbsp;|&nbsp; Prepared by Ariful Hasan, Rank First Lab</div>
+
+  <div class="scorebox">
+    <div class="cell"><div class="k">Overall Grade</div><div class="v">{{A–F}}</div></div>
+    <div class="cell"><div class="k">Est. Monthly Revenue Leak</div><div class="v">${{amount}}/mo</div></div>
+    <div class="cell"><div class="k">Quick Wins Found</div><div class="v">{{0–6}}</div></div>
+    <div class="cell"><div class="k">Rank vs Top 3</div><div class="v">{{#/out}}</div></div>
+    <div class="cell"><div class="k">Fix Window</div><div class="v">30–90 days</div></div>
+  </div>
+
+  <h2>1 · The Top 3 Leaks Costing You Customers</h2>
+  <table class="leak">
+    <thead><tr><th>#</th><th>Leak (what's broken)</th><th>Evidence (what we found)</th><th>Est. Lost $ / mo</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>{{e.g. Invisible in Google Maps top-3}}</td><td>{{e.g. "{{service}} near me" — not on p.1; competitor #1 ranks}}</td><td class="money">${{—}}</td></tr>
+      <tr><td>2</td><td>{{e.g. Site loads 5.8s on mobile; 62% leave}}</td><td>{{PageSpeed: X/100 mobile; no click-to-call}}</td><td class="money">${{—}}</td></tr>
+      <tr><td>3</td><td>{{e.g. 4.1★ across 18 reviews; 2+ yrs old}}</td><td>{{GBP reviews; 30/mo searchers compare}}</td><td class="money">${{—}}</td></tr>
+    </tbody>
+  </table>
+  <div class="small">Method: leak $ ≈ est. missed calls/mo × avg ticket × close rate. Ranges, not guarantees — every estimate is directional and validated in your Pilot week-1 baseline.</div>
+
+  <h2>2 · 12-Point Map &amp; Site Audit <span style="font-size:7pt;font-weight:normal">(P = pass · ● = needs fix)</span></h2>
+  <table>
+    <thead><tr><th>#</th><th>Check</th><th style="text-align:center">Result</th><th>Priority Fix</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Map Pack top-3 for "{{service}} near me"</td><td style="text-align:center" class="chk">P / ●</td><td>{{GBP + local SEO pages}}</td></tr>
+      <tr><td>2</td><td>GBP 100% complete (categories, hours, 10+ photos, Q&amp;A, posts)</td><td style="text-align:center" class="chk">P / ●</td><td>{{Complete in 48h}}</td></tr>
+      <tr><td>3</td><td>Mobile load &lt; 2.5s · Core Web Vitals pass</td><td style="text-align:center" class="chk">P / ●</td><td>{{Image/JS diet + hosting}}</td></tr>
+      <tr><td>4</td><td>Click-to-call button on every page</td><td style="text-align:center" class="chk">P / ●</td><td>{{Header + sticky bar}}</td></tr>
+      <tr><td>5</td><td>Booking / quote form completable &lt; 60 seconds</td><td style="text-align:center" class="chk">P / ●</td><td>{{2-step form, fewer fields}}</td></tr>
+      <tr><td>6</td><td>Reviews ≥ 20 &amp; ≥ 4.5★, latest &lt; 90 days, all replied</td><td style="text-align:center" class="chk">P / ●</td><td>{{Review autopilot (SMS/email)}}</td></tr>
+      <tr><td>7</td><td>One page per service × per city</td><td style="text-align:center" class="chk">P / ●</td><td>{{City-service page system}}</td></tr>
+      <tr><td>8</td><td>Schema: LocalBusiness · Service · FAQ · Review</td><td style="text-align:center" class="chk">P / ●</td><td>{{JSON-LD on launch}}</td></tr>
+      <tr><td>9</td><td>Visible in AI search (ChatGPT / Gemini / Perplexity)</td><td style="text-align:center" class="chk">P / ●</td><td>{{AEO content + citations}}</td></tr>
+      <tr><td>10</td><td>GA4 + call tracking + form conversion events firing</td><td style="text-align:center" class="chk">P / ●</td><td>{{Analytics baseline day 1}}</td></tr>
+      <tr><td>11</td><td>Speed-to-lead &lt; 5 min (auto SMS/email on inquiry)</td><td style="text-align:center" class="chk">P / ●</td><td>{{Instant auto-reply sequence}}</td></tr>
+      <tr><td>12</td><td>Top-3 competitor gap pages replicated</td><td style="text-align:center" class="chk">P / ●</td><td>{{Content roadmap, wks 2–6}}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3 · Your 90-Day Fix Plan</h2>
+  <div class="grid3">
+    <div class="box30"><h4>Days 1–30 · Quick Wins</h4><ul>
+      <li>GBP rebuild + review request flow live</li>
+      <li>Click-to-call + 2-step quote form shipped</li>
+      <li>GA4 / call tracking baseline report</li>
+      <li>Leak #1 fixed &amp; measured</li>
+    </ul></div>
+    <div class="box30"><h4>Days 31–60 · Rebuild</h4><ul>
+      <li>New site live (mobile-first, &lt; 2.5s)</li>
+      <li>City-service pages + schema + AEO</li>
+      <li>Speed-to-lead auto-reply sequence</li>
+    </ul></div>
+    <div class="box30"><h4>Days 61–90 · Scale</h4><ul>
+      <li>Local SEO + Maps push, 10+ page/city SEO</li>
+      <li>Google Ads / LSA assist (optional)</li>
+      <li>90-day revenue report &amp; plan v2</li>
+    </ul></div>
+  </div>
+
+  <h2>4 · What It Costs to Fix</h2>
+  <table>
+    <tbody>
+      <tr><td><b>RankFirst Pilot (recommended first step)</b> — 30 days, fix 3 leaks + relaunch + baseline report</td><td class="money">$2,500 · credited to Retainer</td></tr>
+      <tr><td><b>Starter Website</b> (new/beginner biz) — 5 pages, GBP, basic SEO · 4–6 wks</td><td class="money">$3,000–7,000</td></tr>
+      <tr><td><b>Growth Website</b> (operating SMB) — 10–15 pages, city-service system, booking, review engine · 6–8 wks</td><td class="money">$7,000–15,000</td></tr>
+      <tr><td><b>Authority Rebuild</b> ($2M+ / multi-location) — 25+ pages, migration SEO, CRO framework · 8–12 wks</td><td class="money">$15,000–30,000</td></tr>
+      <tr><td><b>Retainers</b> — Starter $750/mo · Growth $1,500/mo · Authority $2,500–3,500/mo</td><td class="money">Month-to-month</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cta">
+    <div><b>Next step:</b> 15-minute walkthrough of this report.<br><span class="small" style="color:#ffe9dc">No obligation — even if you hire someone else, the report is yours.</span></div>
+    <div class="right">Book your call<br><b>hello@rankfirstlab.com</b> · rankfirstlab.com<br>"Book a Free Strategy Call"</div>
+  </div>
+
+  <div class="foot">Rank First Lab © 2026 · Market Leak Report v1.0 · Estimates are directional, not a guarantee of rankings or revenue — Google algorithms change; we guarantee the process (build quality, GBP + reviews, tracking, monthly revenue reporting), month-to-month, no ranking guarantees. CAN-SPAM-compliant contact; unsubscribe anytime. Accessibility WCAG 2.2 AA on all builds. Client owns the site on final payment.</div>
+
+</div>
+</body>
+</html>
