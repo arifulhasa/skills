@@ -51,3 +51,18 @@ package-lock.json
 bin/_chunks/
 bin/cli-wrapper.mjs
 bin/cli.d.mts
+
+# ms-studio render cache (regenerable)
+ms-studio/frames/
+ms-studio/frames_*/
+ms-studio/__pycache__/
+ms-studio/bin/
+ms-studio/ffmpeg
+ms-studio/*.pyc
+
+# ms-studio media (~130 MB) — distributed via ms-studio-pack.zip, regenerable via --full
+ms-studio/*.mp4
+ms-studio/*.wav
+ms-studio/*.m4a
+ms-studio/thumbnails/
+ms-studio/*.zip
