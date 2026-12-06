@@ -1,4 +1,24 @@
-# MS Studio — Project Audit: what works, what breaks, what to fix
+# MS Studio — Project Audit
+Audited 2026-12-04 · **all code defects fixed & verified 2026-12-06**
+
+## ✅ Status: RESOLVED
+
+| # | Problem | Status |
+|---|---|---|
+| 1 | `build_all.sh` re-rendered everything (25-40 min) | ✅ FIXED — tested 0.1s, added `--remux` |
+| 2 | Hardcoded `/tmp/pdfenv` interpreter | ✅ FIXED — resolves `$PYTHON`→`python3`→`python` |
+| 3 | `.gitignore` missed `frames_*/`, `__pycache__` | ✅ FIXED — verified with `git check-ignore` |
+| 4 | Project untracked in git | ✅ FIXED — committed `b5de8b1`, pushed |
+| 5 | Media bloat risk (123 MB of MP4s) | ✅ FIXED — gitignored, shipped as `ms-studio-pack.zip` |
+| 6 | Audio never ear-verified | ⚠️ OPEN — needs a human; cannot be automated |
+| 7 | `build_animation.sh` known-broken | ⚠️ KEPT as history, path fixed, documented |
+
+**Verified after fix:** `./build_all.sh` completes in 0.1s, creates no frame dirs, leaves all 5 MP4s untouched.
+Clean-machine failure is now a clear error message, not a crash.
+
+---
+
+## Original findings (kept for the record)
 Audited 2026-12-04 · 5 files verified by test, 2 real bugs found
 
 ---
