@@ -3,745 +3,679 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Self-Hosted Email Campaign Platforms — GitHub Intelligence Dashboard (2026-12-01)</title>
-<meta name="description" content="Interactive analyst dashboard: top self-hosted email campaign platforms on GitHub — rankings, health scores, feature matrix, and a complete email campaign strategy playbook.">
+<title>Rank First Lab — Full Campaign Dashboard &amp; 2026 Strategy Hub</title>
+<meta name="description" content="Single source of truth for Rank First Lab's NYC Spa outbound campaign and 2026 USA growth plan: pipeline math, NYC spa website audit, offer ladder, sales playbook, email engine (listmonk + SES), roadmap, KPIs, red lines and all asset links.">
 <style>
 :root{
-  --bg:#070c1a;
-  --bg2:#0b1226;
-  --panel:#101a33;
-  --panel2:#0d1530;
+  --bg:#070c1a;--panel:#101a33;--panel2:#0d1530;
   --card:linear-gradient(160deg,#131f3f 0%,#0e1730 100%);
-  --border:rgba(148,180,255,.14);
-  --border-strong:rgba(148,180,255,.28);
-  --text:#e8ecf8;
-  --muted:#8b96b8;
-  --faint:#5b6688;
-  --amber:#f5b83d;
-  --sky:#4cc3ff;
-  --green:#3ddc97;
-  --red:#ff6b6b;
-  --violet:#a78bfa;
-  --serif:'Iowan Old Style','Charter','Bitstream Charter',Georgia,serif;
-  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --border:rgba(148,180,255,.14);--border-strong:rgba(148,180,255,.30);
+  --text:#e8ecf8;--muted:#8b96b8;--faint:#5b6688;
+  --amber:#f5b83d;--sky:#4cc3ff;--green:#3ddc97;--red:#ff6b6b;--violet:#a78bfa;
+  --serif:'Iowan Old Style','Charter',Georgia,serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
-  --radius:16px;
-  --shadow:0 20px 50px rgba(0,0,0,.45);
+  --radius:16px;--shadow:0 20px 50px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  background:
-    radial-gradient(1200px 700px at 85% -10%,rgba(76,195,255,.10),transparent 60%),
-    radial-gradient(900px 700px at -15% 20%,rgba(245,184,61,.08),transparent 55%),
-    var(--bg);
-  color:var(--text);
-  font-family:var(--sans);
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
+body{background:radial-gradient(1100px 700px at 85% -10%,rgba(76,195,255,.10),transparent 60%),radial-gradient(900px 700px at -15% 20%,rgba(245,184,61,.08),transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
 ::selection{background:rgba(245,184,61,.35);color:#fff}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:4px}
-
-/* ---------- Top bar ---------- */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:rgba(7,12,26,.78);
-  border-bottom:1px solid var(--border);
-}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,12,26,.82);border-bottom:1px solid var(--border)}
 .topbar-inner{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
-.logo{
-  width:36px;height:36px;flex:0 0 36px;border-radius:10px;
-  background:conic-gradient(from 210deg,#f5b83d,#ff8a3d,#f5b83d);
-  display:grid;place-items:center;font-size:18px;box-shadow:0 4px 16px rgba(245,184,61,.4);
-}
-.topbar h1{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:conic-gradient(from 210deg,#f5b83d,#ff8a3d,#f5b83d);display:grid;place-items:center;font-size:18px;box-shadow:0 4px 16px rgba(245,184,61,.4)}
+.topbar h1{font-family:var(--serif);font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar h1 span{color:var(--amber)}
-.topbar .date{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:4px 12px;white-space:nowrap}
-
+.badge{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--green);border:1px solid rgba(61,220,151,.4);border-radius:99px;padding:4px 12px;white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px 90px}
-
-/* ---------- Hero ---------- */
-.hero{padding:56px 0 30px;border-bottom:1px solid var(--border)}
+.hero{padding:48px 0 26px;border-bottom:1px solid var(--border)}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--sky)}
-.hero h2{
-  font-family:var(--serif);font-weight:600;
-  font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.015em;
-  margin:18px 0 14px;max-width:1000px;
-}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--sky)}
+.hero h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,52px);line-height:1.1;letter-spacing:-.015em;margin:16px 0 12px;max-width:1050px}
 .hero h2 em{font-style:italic;background:linear-gradient(100deg,#f5b83d 10%,#ff8a3d 45%,#ffd97a 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p.lede{max-width:760px;color:var(--muted);font-size:17px}
-.hero p.lede b{color:var(--text);font-weight:600}
-
-.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px}
-@media(max-width:900px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
-.stat{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:18px 18px 16px;position:relative;overflow:hidden;
-}
+.hero .lede{max-width:820px;color:var(--muted);font-size:16px}
+.hero .lede b{color:var(--text)}
+.stat-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:26px 0 8px}
+@media(max-width:1000px){.stat-strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 14px 12px;position:relative;overflow:hidden}
 .stat::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
-.stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.stat .v{font-family:var(--mono);font-size:30px;font-weight:600;margin-top:6px;color:#fff}
-.stat .v small{font-size:13px;color:var(--muted)}
-.stat .s{font-size:11px;color:var(--faint);margin-top:2px}
-
-.callout{
-  margin-top:18px;display:flex;gap:12px;align-items:flex-start;
-  border:1px solid rgba(245,184,61,.35);background:rgba(245,184,61,.07);
-  border-radius:12px;padding:12px 16px;font-size:13px;color:#f3d9a4;
-}
-.callout b{color:var(--amber)}
-
-/* ---------- Tabs ---------- */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:26px 0 18px;scrollbar-width:none}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--mono);font-size:26px;font-weight:600;margin-top:4px;color:#fff}
+.stat .v small{font-size:12px;color:var(--muted)}
+.stat .s{font-size:10px;color:var(--faint);margin-top:2px}
+.callout{margin-top:16px;display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(245,184,61,.35);background:rgba(245,184,61,.07);border-radius:12px;padding:12px 16px;font-size:13px;color:#f3d9a4}
+.callout.red{border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.07);color:#ffc9c9}
+.callout.green{border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.07);color:#b8f4d7}
+.callout b{color:inherit}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:24px 0 16px;scrollbar-width:none;position:sticky;top:60px;z-index:40;background:linear-gradient(rgba(7,12,26,.92),rgba(7,12,26,.92));backdrop-filter:blur(8px)}
 .tabs::-webkit-scrollbar{display:none}
-.tab-btn{
-  font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);
-  background:var(--panel2);border:1px solid var(--border);border-radius:99px;
-  padding:9px 18px;cursor:pointer;white-space:nowrap;transition:all .25s;
-}
-.tab-btn:hover{color:var(--text);border-color:var(--border-strong)}
-.tab-btn.active{background:var(--amber);border-color:var(--amber);color:#221500;box-shadow:0 6px 22px rgba(245,184,61,.35)}
-.panel{display:none;animation:fadeUp .45s ease both}
-.panel.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-.section-title{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em;margin:8px 0 4px}
-.section-sub{color:var(--muted);font-size:13px;margin-bottom:18px;max-width:820px}
-
-/* ---------- Cards & grids ---------- */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(max-width:1000px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.card h3{font-family:var(--serif);font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-.card .tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:rgba(76,195,255,.12);color:var(--sky);border:1px solid rgba(76,195,255,.3)}
-.card .big{font-family:var(--mono);font-size:26px;color:#fff;margin:8px 0 2px}
-.card p{font-size:13px;color:var(--muted)}
-.card p b{color:var(--text)}
-.winner{border-color:rgba(245,184,61,.4)}
-.winner .tag{background:rgba(245,184,61,.15);color:var(--amber);border-color:rgba(245,184,61,.4)}
-
-/* Tiers */
-.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-@media(max-width:1000px){.tiers{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.tiers{grid-template-columns:1fr}}
-.tier{border-radius:14px;border:1px solid var(--border);padding:16px}
-.tier h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-bottom:8px}
-.tier ul{list-style:none;font-size:12.5px}
-.tier li{padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
-.tier li:last-child{border:none}
-.tier-s{background:rgba(245,184,61,.08);border-color:rgba(245,184,61,.4)}.tier-s h4{color:var(--amber)}
-.tier-a{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.35)}.tier-a h4{color:var(--green)}
-.tier-b{background:rgba(76,195,255,.06);border-color:rgba(76,195,255,.3)}.tier-b h4{color:var(--sky)}
-.tier-c{background:rgba(167,139,250,.06);border-color:rgba(167,139,250,.3)}.tier-c h4{color:var(--violet)}
-.tier .why{font-size:10.5px;color:var(--faint);margin-top:8px}
-
-/* Donut */
-.donut-wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
-.donut{
-  width:190px;height:190px;border-radius:50%;flex:0 0 190px;position:relative;
-  background:conic-gradient(#f5b83d 0 28.4%,#4cc3ff 28.4% 48.1%,#ff8a3d 48.1% 67.2%,#3ddc97 67.2% 80.1%,#5b6688 80.1% 86.8%,#232d4d 86.8% 100%);
-  box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 0 40px rgba(245,184,61,.08);
-}
-.donut::after{
-  content:"86,342★";position:absolute;inset:38px;border-radius:50%;
-  background:var(--panel2);display:grid;place-items:center;
-  font-family:var(--mono);font-size:17px;font-weight:600;color:#fff;border:1px solid var(--border);
-}
-.legend{font-size:12.5px}
-.legend div{display:flex;align-items:center;gap:8px;padding:3px 0;color:var(--muted)}
-.legend i{width:12px;height:12px;border-radius:3px;flex:0 0 12px}
-.legend b{color:var(--text)}
-
-/* ---------- Rankings table ---------- */
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.input,select.input{
-  background:var(--panel2);border:1px solid var(--border);color:var(--text);
-  border-radius:10px;padding:9px 14px;font-size:13px;font-family:var(--sans);min-width:180px;
-}
-.input:focus{outline:2px solid var(--sky);border-color:transparent}
-.chip-note{font-size:11px;color:var(--faint);margin-left:auto}
-.table-scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1080px;background:var(--panel2)}
-thead th{
-  text-align:left;padding:12px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--border-strong);cursor:pointer;user-select:none;white-space:nowrap;background:rgba(16,26,51,.6);
-}
-thead th:hover{color:var(--amber)}
-thead th .arr{color:var(--amber)}
-tbody td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
-tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
-tbody tr:hover{background:rgba(76,195,255,.05)}
-td.repo a{color:var(--sky);text-decoration:none;font-weight:600}
-td.repo a:hover{text-decoration:underline}
-td.repo small{display:block;color:var(--faint);font-weight:400;font-size:10px;max-width:280px}
-.mono{font-family:var(--mono)}
-.bar-cell{min-width:150px}
-.mini-bar{height:6px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:4px}
-.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b83d,#ff8a3d);border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.lic{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:6px;border:1px solid var(--border-strong);color:var(--muted)}
-.pill{font-family:var(--mono);font-size:9.5px;padding:2px 8px;border-radius:99px}
-.t-S{background:rgba(245,184,61,.15);color:var(--amber)}.t-A{background:rgba(61,220,151,.12);color:var(--green)}
-.t-B{background:rgba(76,195,255,.12);color:var(--sky)}.t-C{background:rgba(167,139,250,.12);color:var(--violet)}
-
-/* ---------- Compare matrix ---------- */
-.matrix td,.matrix th{text-align:center;padding:10px 8px}
-.matrix td:first-child,.matrix th:first-child{text-align:left;padding-left:14px}
-.matrix .yes{color:var(--green);font-weight:700}
-.matrix .part{color:var(--amber);font-weight:700}
-.matrix .no{color:var(--faint)}
-.legend-row{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin:10px 2px 0}
-
-/* ---------- Analytics bars ---------- */
-.chart-card{margin-bottom:16px}
-.chart-card h3{font-size:14px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:14px}
-.hrow{display:grid;grid-template-columns:180px 1fr 74px;gap:10px;align-items:center;margin:7px 0;font-size:12px}
-.hrow .lbl{color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hrow .track{height:16px;background:rgba(255,255,255,.05);border-radius:6px;overflow:hidden}
-.hrow .fill{height:100%;border-radius:6px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.fill-amber{background:linear-gradient(90deg,#f5b83d,#ff8a3d)}
-.fill-sky{background:linear-gradient(90deg,#2ea8e6,#4cc3ff)}
-.fill-green{background:linear-gradient(90deg,#22b573,#3ddc97)}
-.fill-violet{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
-.fill-red{background:linear-gradient(90deg,#e05252,#ff8a8a)}
-.hrow .val{font-family:var(--mono);font-size:11px;color:var(--text)}
-@media(max-width:700px){.hrow{grid-template-columns:110px 1fr 64px}}
-
-.health-row{display:grid;grid-template-columns:200px 1fr 46px;gap:10px;align-items:center;margin:9px 0;font-size:12px}
-.health-track{height:22px;background:rgba(255,255,255,.05);border-radius:8px;overflow:hidden}
-.health-fill{height:100%;width:0;border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-family:var(--mono);font-size:10px;color:#06131f;font-weight:700}
-@media(max-width:700px){.health-row{grid-template-columns:130px 1fr 44px}}
-.health-note{font-size:11px;color:var(--faint);margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}
-
-/* ---------- Strategy ---------- */
-.accordion{display:flex;flex-direction:column;gap:10px}
-.acc{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--panel2)}
-.acc-head{
-  width:100%;display:flex;align-items:center;gap:14px;background:transparent;border:none;color:var(--text);
-  padding:15px 18px;cursor:pointer;text-align:left;font-family:var(--sans);font-size:15px;font-weight:600;
-}
-.acc-head .num{font-family:var(--mono);font-size:11px;color:var(--amber);border:1px solid rgba(245,184,61,.4);border-radius:8px;padding:3px 8px}
-.acc-head .chev{margin-left:auto;color:var(--muted);transition:transform .3s;font-family:var(--mono)}
-.acc.open .chev{transform:rotate(90deg)}
-.acc-body{display:none;padding:0 18px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:13px;color:#c6cdea}
-.acc.open .acc-body{display:block;animation:fadeUp .35s ease}
-.acc-body ul{padding-left:18px;margin:10px 0}
-.acc-body li{margin:6px 0}
-.acc-body code{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--sky)}
-.acc-body b{color:#fff}
-.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-@media(max-width:800px){.kpi-grid{grid-template-columns:1fr}}
-.kpi{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:rgba(16,26,51,.5)}
-.kpi .m{font-size:12px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
-.kpi .b{font-family:var(--mono);font-size:17px;color:var(--green);margin:4px 0}
-.kpi .b.warn{color:var(--amber)}.kpi .b.red{color:var(--red)}
-.kpi .d{font-size:10.5px;color:var(--faint)}
-
-/* ---------- Roadmap ---------- */
-.timeline{position:relative;margin:10px 0 0 8px;padding-left:34px;border-left:2px solid rgba(245,184,61,.35)}
-.phase{position:relative;padding:6px 0 26px}
-.phase:last-child{padding-bottom:6px}
-.phase::before{
-  content:attr(data-n);position:absolute;left:-52px;top:2px;width:34px;height:34px;border-radius:50%;
-  background:var(--panel2);border:2px solid var(--amber);color:var(--amber);
-  display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;
-}
-.phase h3{font-size:17px}
-.phase .when{font-family:var(--mono);font-size:10.5px;color:var(--sky);text-transform:uppercase;letter-spacing:.12em}
-.phase ul{margin:8px 0 8px 18px;font-size:13px;color:#c6cdea}
-.phase li{margin:5px 0}
-.gate{display:inline-flex;align-items:center;gap:8px;font-size:12px;border:1px solid rgba(61,220,151,.4);color:var(--green);background:rgba(61,220,151,.08);border-radius:8px;padding:6px 12px;margin-top:4px}
-
-footer{border-top:1px solid var(--border);padding:26px 0 8px;color:var(--faint);font-size:11.5px}
-footer b{color:var(--muted)}
-code.inline{font-family:var(--mono);background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;font-size:10.5px;color:var(--sky)}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.topbar,.tabs{display:none}.panel{display:block!important}.card{box-shadow:none;border:1px solid #ccc}body{background:#fff;color:#111}}
+.tab-btn{flex:0 0 auto;border:1px solid var(--border);background:rgba(16,26,51,.75);color:var(--muted);font-family:var(--sans);font-size:12.5px;font-weight:600;border-radius:99px;padding:9px 16px;cursor:pointer;transition:all .2s}
+.tab-btn:hover{color:#fff;border-color:var(--border-strong)}
+.tab-btn.active{color:#0a0f22;background:linear-gradient(135deg,#f5b83d,#ff8a3d);border-color:transparent;box-shadow:0 6px 18px rgba(245,184,61,.35)}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:10px 0 6px}
+h4{font-size:15px;margin:18px 0 8px;color:#ffd97a;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px}
+.card h5{font-size:14px;margin-bottom:8px;color:#fff}
+ul.clean{list-style:none;font-size:13.5px}
+ul.clean li{padding:4px 0 4px 20px;position:relative;color:#cdd4ee}
+ul.clean li::before{content:"▸";position:absolute;left:2px;color:var(--amber)}
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 4px}
+table.data th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border-strong);padding:8px 10px}
+table.data td{border-bottom:1px solid var(--border);padding:8px 10px;vertical-align:top;color:#dbe1f5}
+table.data tr:hover td{background:rgba(76,195,255,.05)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid var(--border-strong);color:var(--sky)}
+.pill.a{color:#ffd97a;border-color:rgba(245,184,61,.4);background:rgba(245,184,61,.08)}
+.pill.b{color:#4cc3ff;border-color:rgba(76,195,255,.4);background:rgba(76,195,255,.08)}
+.pill.c{color:#3ddc97;border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+.pill.d{color:#ff6b6b;border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.08)}
+.pill.ok{color:#3ddc97;border-color:rgba(61,220,151,.35)}
+.funnel{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.fstep{display:flex;align-items:center;gap:12px}
+.fbar{height:44px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:var(--mono);font-weight:600;color:#0a0f22;transition:width .4s}
+.fstep small{color:var(--muted);font-size:11px;min-width:150px;text-align:right}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+.kv b{color:var(--amber);font-family:var(--mono);font-size:11px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f5b83d,#ff8a3d);color:#0a0f22;border:none;border-radius:10px;font-weight:700;font-size:13px;padding:10px 16px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--sky);border:1px solid rgba(76,195,255,.4)}
+.btn.sm{padding:6px 12px;font-size:11px;border-radius:8px}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:800px){.links{grid-template-columns:1fr}}
+.linkcard{display:flex;flex-direction:column;gap:4px;border:1px solid var(--border);background:rgba(13,21,48,.7);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--text);transition:all .2s}
+.linkcard:hover{border-color:var(--sky);transform:translateY(-2px)}
+.linkcard small{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em}
+.linkcard span{font-size:13px;font-weight:600}
+input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 14px;font-size:13px;font-family:var(--sans)}
+footer{border-top:1px solid var(--border);padding:26px 0 10px;text-align:center;color:var(--faint);font-size:12px}
+.copied{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#052;padding:8px 18px;border-radius:99px;font-weight:700;font-size:12px;display:none;z-index:99}
+code{background:rgba(76,195,255,.1);border:1px solid rgba(76,195,255,.18);border-radius:5px;padding:0 5px;font-family:var(--mono);font-size:11.5px;color:#9adcff}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="logo" aria-hidden="true">✉️</div>
-    <h1>GitHub Intelligence · <span>Email Campaign Platforms</span></h1>
-    <span class="date">DATA AS OF 2026-12-01 · UTC</span>
-  </div>
-</header>
+<div class="topbar"><div class="topbar-inner">
+  <div class="logo">⚡</div>
+  <h1>Rank First Lab — <span>Full Campaign Dashboard &amp; 2026 Strategy Hub</span></h1>
+  <div class="badge">● LIVE · updated 2026-12-06</div>
+</div></div>
 
-<main class="wrap">
+<div class="wrap">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="eyebrow">Analyst Report · Self-Hosted Edition</div>
-    <h2>The State of <em>Self-Hosted Email Campaigns</em> on GitHub</h2>
-    <p class="lede">We audited the <b>13 leading open-source / self-hosted email campaign platforms</b> — from newsletter engines to full marketing-automation suites to the MTAs underneath them. This dashboard ranks them by popularity, growth velocity, community strength, maintenance health and license freedom — then turns the data into a <b>complete campaign strategy playbook</b> and a <b>90-day rollout plan</b>.</p>
-
+  <header class="hero">
+    <div class="eyebrow">NYC Spa Outbound · USA 2026 Growth Engine</div>
+    <h2>Every strategy, one screen — <em>find the leak, fix it, get paid.</em></h2>
+    <p class="lede">One hub for the whole campaign: the <b>100→10 pipeline math</b>, the <b>NYC Spa &amp; Wellness website audit</b> (11 no-website Class-A leads, evidence-fetched 2026-12-02), the <b>2026 USA strategy suite</b>, the <b>sales playbook</b>, the <b>listmonk + SES email engine</b>, and every Google Doc / Sheet / file that backs it. Updated 2026-12-06 with the readiness audit, the proposal pack, the cold-mail process walkthrough and a live status tab. Built for <b>Ariful Hasan, Rank First Lab</b>.</p>
     <div class="stat-strip">
-      <div class="stat"><div class="k">Platforms analysed</div><div class="v" data-count="13">0</div><div class="s">curated from 5 GitHub searches + known projects</div></div>
-      <div class="stat"><div class="k">Combined stars</div><div class="v"><span data-count="86342">0</span></div><div class="s">top-4 platforms hold 80.1% of all stars</div></div>
-      <div class="stat"><div class="k">Total contributors</div><div class="v"><span data-count="1224">0</span><small>+</small></div><div class="s">Mautic alone: 535 — nearly 2× everyone else combined</div></div>
-      <div class="stat"><div class="k">Active releases (90d)</div><div class="v"><span data-count="7">0</span><small>/13</small></div><div class="s">Mailtrain frozen since 2021 · Parcelvoy slowing</div></div>
+      <div class="stat"><div class="k">Emails sent</div><div class="v">0</div><div class="s">approval gate holds — see Status tab</div></div>
+      <div class="stat"><div class="k">Leads received</div><div class="v">0</div><div class="s">CSV never delivered · schema ready</div></div>
+      <div class="stat"><div class="k">Site blockers</div><div class="v">4</div><div class="s">demo content · 404 privacy · no llms.txt · parking NS</div></div>
+      <div class="stat"><div class="k">Assets built</div><div class="v">9</div><div class="s">SOP · 6 letters · PDF · DNS runbook · readiness report</div></div>
+      <div class="stat"><div class="k">Pipeline math</div><div class="v">100→1</div><div class="s">one client per 100 emails, honestly</div></div>
+      <div class="stat"><div class="k">Deal economics</div><div class="v">$9<small>k avg</small></div><div class="s">close cycle ≤2 wks (Starter)</div></div>
     </div>
+    <div class="callout"><div>⚠️</div><div><b>Standing rules — nothing here sends by itself.</b> No outbound call/email/WhatsApp goes out without Ariful's explicit approval. No fabricated prospects or contacts. Never promise rankings — process guarantees only. CAN-SPAM footer (US postal address + unsubscribe) on every email. Every figure here is point-in-time (fetched/computed 2026-12-02) — re-verify before any client conversation.</div></div>
+  </header>
 
-    <div class="callout"><span aria-hidden="true">⚠️</span><span><b>Methodology note —</b> stars measure attention, not fitness. License detection is GitHub's (Mautic shows NOASSERTION but is GPLv3); BillionMail's participation stats are masked by CI; mailcheap is 7 weeks old with ~35 ★/day of launch velocity. Verify critical facts before procurement. Full caveats in the Markdown report.</span></div>
-  </section>
-
-  <!-- ============ TABS ============ -->
-  <nav class="tabs" role="tablist" aria-label="Dashboard sections">
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">🏆 Overview</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="rankings">📊 Rankings</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="matrix">🧩 Feature Matrix</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="analytics">📈 Analytics</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="strategy">🎯 Strategy Playbook</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="roadmap">🗺️ 90-Day Roadmap</button>
+  <nav class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="status">● Status — what's blocked</button>
+    <button class="tab-btn" data-tab="overview">① Overview</button>
+    <button class="tab-btn" data-tab="nyc">② NYC Spa Audit</button>
+    <button class="tab-btn" data-tab="funnel">③ 100 → 10 Funnel</button>
+    <button class="tab-btn" data-tab="suite">④ 2026 Strategy Suite</button>
+    <button class="tab-btn" data-tab="offers">⑤ Offer Ladder &amp; Pricing</button>
+    <button class="tab-btn" data-tab="sales">⑥ Sales Playbook</button>
+    <button class="tab-btn" data-tab="email">⑦ Email Engine</button>
+    <button class="tab-btn" data-tab="roadmap">⑧ Roadmap &amp; KPIs</button>
+    <button class="tab-btn" data-tab="assets">⑨ Assets &amp; Links</button>
   </nav>
 
-  <!-- ============ PANEL: OVERVIEW ============ -->
-  <section id="panel-overview" class="panel active" role="tabpanel">
-    <h2 class="section-title">At a glance</h2>
-    <p class="section-sub">Three winners, one clear market split — and 86,342 stars telling a very concentrated story.</p>
+  <!-- ═══════════ PANEL 1 — OVERVIEW ═══════════ -->
+  <section class="panel active" id="panel-status">
+    <h3>Live status — what is blocked, what is done</h3>
+    <p class="muted">Compiled <b>2026-12-06</b>. This tab is the honest scoreboard: six blockers stand between this campaign and its first email, and every one of them is on the owner's side. Nothing below has been sent, called, or published.</p>
 
-    <div class="grid-3">
-      <div class="card winner">
-        <h3>🥇 Most popular <span class="tag">List leader</span></h3>
-        <div class="big">knadh/listmonk</div>
-        <div class="mono" style="color:var(--amber);font-size:13px;margin-bottom:8px">24,532 ★ · 2,849 forks · 306 contributors</div>
-        <p>High-performance newsletter &amp; mailing-list manager. Single Go binary + Postgres. The default answer for "self-host my newsletter fast". No visual builder, no journeys — pair with Postal/SES to send.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card" style="border-left:4px solid var(--red)">
+        <h5>🔴 Blocking launch (all yours)</h5>
+        <ul class="clean">
+          <li><b>Lead CSV never received</b> — there is nothing to send to. The 19-column intake schema is built and waiting.</li>
+          <li><b>Site P0s unfixed</b> — verified live 2026-12-03: 12 demo furniture products still in Google's index, <code>/privacy-policy/</code> returns 404, <code>/llms.txt</code> 404, nameservers still on <code>dns-parking.com</code>.</li>
+          <li><b>No postal address</b> — US law (CAN-SPAM) requires it in every commercial email footer. Not supplied.</li>
+          <li><b>Mailbox not verified</b> — SPF found (<code>~all</code>), DKIM/DMARC unverifiable from here. Warmup ramp of 15→50/day has not started.</li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>🚀 Fastest riser <span class="tag">Growth</span></h3>
-        <div class="big">Billionmail/BillionMail</div>
-        <div class="mono" style="color:var(--sky);font-size:13px;margin-bottom:8px">16,517 ★ in &lt;2 yrs · ~25 ★/day</div>
-        <p>All-in-one: full mail server (Postfix/Dovecot/Rspamd) <b>plus</b> campaign management, one Docker stack. Zero monthly fees. Young project — 18 contributors, 262 open issues; verify before betting production.</p>
-      </div>
-      <div class="card">
-        <h3>🐘 Full automation <span class="tag">Feature king</span></h3>
-        <div class="big">mautic/mautic</div>
-        <div class="mono" style="color:var(--green);font-size:13px;margin-bottom:8px">11,149 ★ · 535 contributors · ~2,400 commits / 13wk</div>
-        <p>The only true OSS marketing-automation suite: lead scoring, decision-canvas journeys, landing pages, CRM sync. Heavy PHP ops burden — the price of the most complete feature set in the set.</p>
+      <div class="card" style="border-left:4px solid var(--green)">
+        <h5>✅ Built and ready</h5>
+        <ul class="clean">
+          <li><b>Full cold-mail SOP</b> — 8 stages, verification, classing, 4-touch sequence, send rules, weekly reports.</li>
+          <li><b>Workflow runner</b> — auto-freeze tested in code: 10% bounce → <b>sends halted</b>. Suppression enforced at send time, not enrolment.</li>
+          <li><b>6 offer letters</b> + a 3-page branded proposal PDF, print-ready.</li>
+          <li><b>DNS &amp; email auth runbook</b> — move off parking NS, then SPF/DKIM/DMARC, step by step.</li>
+          <li><b>Site × campaign readiness report</b> — every blocker with evidence and a fix order.</li>
+        </ul>
       </div>
     </div>
 
-    <div class="grid-2" style="margin-top:16px">
+    <h4 style="margin-top:18px">The funnel, stated honestly</h4>
+    <div class="card">
+      <p class="muted" style="margin-bottom:10px">Per 100 verified leads. These are targets derived from the funnel math, not promises — roughly <b>one client per 100 emails</b>.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--faint)">Stage</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--faint)">Volume</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--faint)">Rate</th></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">Verified leads → sent</td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)"><b>100</b></td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">—</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">Replies</td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)"><b>8</b></td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">≥8%</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">Calls booked</td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)"><b>4</b></td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">3–6 per 100</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">Pilots</td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)"><b>1.5</b></td><td style="padding:8px;border-bottom:1px solid rgba(148,180,255,.07)">25–35% of calls</td></tr>
+        <tr><td style="padding:8px">Clients</td><td style="padding:8px"><b>1</b></td><td style="padding:8px">~1–2% end to end</td></tr>
+      </table>
+    </div>
+
+    <h4 style="margin-top:18px">Approval gate</h4>
+    <div class="callout" style="border-color:rgba(255,107,107,.4)"><div>🔒</div><div><b>Zero outbound has been sent — not one email, call or WhatsApp.</b> Batch #1 requires four things from you: the lead list, your explicit copy approval, a volume and send window, and the words <b>"send batch #1"</b>. Five prepared Leak Reports remain DO-NOT-SEND until you mark each one SEND.</div></div>
+
+    <h4 style="margin-top:18px">Open documents</h4>
+    <div class="grid2">
+      <div class="card"><h5>📕 Read these in order</h5><ul class="clean">
+        <li><a href="./cold-mail-process.html">Full cold mail process</a> — 8 stages, visual</li>
+        <li><a href="./rank-first-lab-proposal-pack.pdf">Proposal &amp; onboarding plan</a> — 3pp PDF</li>
+        <li>Site × campaign readiness report — Drive</li>
+        <li>DNS &amp; email auth guide — Drive</li>
+      </ul></div>
+      <div class="card"><h5>🧾 What has actually been verified</h5><ul class="clean">
+        <li>Site rendered live <b>2026-12-03</b> — one-pager OK, sitemap dirty</li>
+        <li>12 demo products confirmed in <code>wp-sitemap-posts-product-1.xml</code></li>
+        <li>Privacy policy and llms.txt confirmed <b>404</b></li>
+        <li>Workflow auto-freeze confirmed by running it, not by reading the spec</li>
+        <li class="muted">Not verified: DKIM, DMARC, MX, page speed — sandbox TLS blocks these</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-overview">
+    <h3>The whole campaign on one page</h3>
+    <p class="muted">Two engines, one scorecard: a <b>phone-first NYC Spa &amp; Wellness outbound campaign</b> (the audit + leak reports) riding on the <b>2026 USA growth strategy</b>. Everything below drills down in the tabs.</p>
+
+    <div class="grid2" style="margin-top:14px">
       <div class="card">
-        <h3>🥧 Star concentration <span class="tag">Pareto view</span></h3>
-        <div class="donut-wrap" style="margin-top:14px">
-          <div class="donut" role="img" aria-label="Donut chart: listmonk 28.4%, Postal 19.7%, BillionMail 19.1%, Mautic 12.9%, Mailtrain 6.7%, remaining platforms 13.2% of shortlist stars"></div>
-          <div class="legend">
-            <div><i style="background:#f5b83d"></i>listmonk — <b>28.4%</b> (24,532)</div>
-            <div><i style="background:#4cc3ff"></i>postalserver/postal — <b>19.7%</b> (16,992)</div>
-            <div><i style="background:#ff8a3d"></i>BillionMail — <b>19.1%</b> (16,517)</div>
-            <div><i style="background:#3ddc97"></i>mautic — <b>12.9%</b> (11,149)</div>
-            <div><i style="background:#5b6688"></i>Mailtrain — <b>6.7%</b> (5,747)</div>
-            <div><i style="background:#232d4d"></i>Everyone else — <b>13.2%</b> (11,405)</div>
-          </div>
+        <h5>🎯 Campaign mission (Dec 2026 → Mar 2027)</h5>
+        <ul class="clean">
+          <li><b>NYC Spa sprint:</b> 100 Maps leads → <b>10 onboarded clients</b> (pilots/builds/retainers) — floor math gives 7, referral assist closes the gap.</li>
+          <li><b>Agency 2026:</b> from launch to <b>12–15 retainers ($18k–$40k MRR)</b> + $6–12k project revenue/mo by December 2026.</li>
+          <li><b>Proof engine:</b> 2 case studies H1 + 2 H2, 4.8★ GBP, 100% review replies.</li>
+          <li><b>Own the channel:</b> email = highest-ROI owned channel ($36–42 per $1; automation = 2% of sends, 37–41% of revenue).</li>
+        </ul>
+        <h4 style="margin-top:16px">Six numbers · 2026 USA</h4>
+        <ul class="clean">
+          <li>9.7B US email messages/day; 92% of US internet users use email (~246M)</li>
+          <li>Email marketing USD 13.72B (2026) → 22.93B (2031), CAGR 10.82%</li>
+          <li>North America = 33.9% of email software revenue (#1 region)</li>
+          <li>ROI USD 36–42 per USD 1 · top decile USD 70+</li>
+          <li>Automation = 2% of sends but 37–41% of email revenue</li>
+          <li>87% of marketers run AI in recurring email workflows (2026 Q1)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>🗺️ The pipeline (what "done" looks like)</h5>
+        <div class="funnel">
+          <div class="fstep"><div class="fbar" style="width:100%;background:linear-gradient(135deg,#f5b83d,#ff8a3d)">100 verified prospects <span>100</span></div></div>
+          <div class="fstep"><div class="fbar" style="width:88%;background:linear-gradient(135deg,#ffc94d,#f5a83d)">60 Market Leak Reports <span>60%</span></div></div>
+          <div class="fstep"><div class="fbar" style="width:58%;background:linear-gradient(135deg,#4cc3ff,#2e9fd8)">24 calls / walkthroughs <span>40%</span></div></div>
+          <div class="fstep"><div class="fbar" style="width:30%;background:linear-gradient(135deg,#a78bfa,#7c5ce0)">8–9 pilots @ $2,500 <span>35%</span></div></div>
+          <div class="fstep"><div class="fbar" style="width:20%;background:linear-gradient(135deg,#3ddc97,#17b26a)">5–6 retainers + 2 builds <span>= 7</span></div></div>
+          <div class="fstep"><div class="fbar" style="width:12%;background:linear-gradient(135deg,#ff8a3d,#f5b83d);outline:2px dashed #fff">+ 3 via referral/case studies = 10 <span>🎯</span></div></div>
         </div>
-        <p style="margin-top:14px">Top-4 share = <b>80.1%</b>. If you optimize only for community depth and longevity, shop in the top four.</p>
+        <p class="muted">If audit→call &lt; 30% in week 2 → fix the leak report / opener (NOT the price). If call→pilot &lt; 25% → swap the free Leak #1, not the offer. 48-hour rule: proposal within 24h of every call.</p>
+        <h4 style="margin-top:14px">Scorecard cadence</h4>
+        <ul class="clean">
+          <li><b>Mon 90 min:</b> pipeline vs scorecard, red-line check</li>
+          <li><b>Fri 30 min:</b> content shipped? GBP post? client report sent?</li>
+          <li><b>Month-end 2h:</b> P&amp;L vs targets, churn review, 1 shipped improvement</li>
+          <li><b>Weekly 15 min:</b> funnel Δ — verified / audits / call% / pilot% / onboarded vs 10</li>
+        </ul>
       </div>
+    </div>
 
+    <div class="grid3" style="margin-top:14px">
+      <div class="card"><h5>🧲 Class A — who to call first</h5><p class="muted" style="margin-bottom:6px">No owned website · 5★ with review volume (full list in tab ②)</p><ul class="clean"><li>Gem &amp; Rose (#51) — 4.9★/123, Flushing — score 90</li><li>Laser Focus NY (#6) — 5.0★/76, Staten Island — score 80</li><li>Get Well Soon Spa (#19) — 5.0★/33, Staten Island — score 80</li><li>Bikini Bar &amp; Spa (#70) — 5.0★/8, Springfield Gdns — "website" = Booksy search redirect</li><li>Seven Beauty Spa (#11) — 5.0★/1, Little Neck — about.me template</li></ul></div>
+      <div class="card"><h5>💵 What closes them</h5><ul class="clean"><li>Free Leak Report → "want me to fix this one?"</li><li>$2,500 Pilot (credited → build) removes agency risk</li><li>$4.5–7k rebuild, 50/50, 2 weeks</li><li>$1.2–1.8k/mo Growth retainer after delivery</li><li>Referral kicker $250/client → closes the 7→10 gap</li></ul></div>
+      <div class="card"><h5>📍 Geography &amp; timing</h5><ul class="clean"><li>SI 26 · Flushing 18 · Jamaica 13 · Bayside 9 leads</li><li>Tue–Thu, 11:00–13:30 local = <b>9–11:30pm Dhaka</b></li><li>3 touches max · voicemail ≤20s · Leak Report link by text after call</li><li>Caller ID: clean US number / Google Voice (917/347/929)</li><li>Classes: A rebuild · B fix · C retainer · D skip — never blur them</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PANEL 2 — NYC SPA AUDIT ═══════════ -->
+  <section class="panel" id="panel-nyc">
+    <h3>NYC Spa &amp; Wellness — Website Problem Audit <span class="pill a">live evidence 2026-12-02</span></h3>
+    <p class="muted">Source: Google Maps Leads Tracker &amp; Analytics (NYC Spa, 100 leads). Evidence lines fetched live 2026-12-02 (homepage only). Point-in-time data — re-verify rating/review counts on the call. <b>Never quote unverified claims on a sales call as fact.</b></p>
+    <input type="text" id="leadFilter" placeholder="🔎 Filter leads (name, borough, class, #)…" style="margin:14px 0 8px">
+
+    <h4>Class A — No owned website (rebuild opportunity) — <span style="color:#3ddc97">5 Leak Reports ready</span></h4>
+    <table class="data" id="classA">
+      <thead><tr><th>#</th><th>Lead · Borough</th><th>Score</th><th>★/Rev</th><th>Live URL (evidence)</th><th>What's broken</th><th>Offer</th></tr></thead>
+      <tbody>
+        <tr><td>51</td><td>Gem &amp; Rose Beauty and Wellness Studio · Flushing</td><td>90</td><td>4.9/123</td><td>gemandrose.glossgenius.com</td><td>GlossGenius platform page — no domain, no SEO, Stripe/BNPL banner, book-only CTA</td><td>$4.5–6.5k</td></tr>
+        <tr><td>6</td><td>Laser Focus NY · Staten Island</td><td>80</td><td>5.0/76</td><td>go.booker.com/location/LaserFocusNY</td><td>Booker "Service Menu" page — zero brand site, no reviews/schema</td><td>$5k</td></tr>
+        <tr><td>19</td><td>Get Well Soon Spa · Staten Island</td><td>80</td><td>5.0/33</td><td>getwellsoonspa.glossgenius.com</td><td>2-line page (BNPL banner + Book) — 100% equity on glossgenius.com</td><td>$4.5k</td></tr>
+        <tr><td>9</td><td>Glow Skin &amp; Laser Spa · Staten Island</td><td>75</td><td>5.0/2</td><td>glowskinlaserspa.glossgenius.com/about</td><td>/about page only; 103 platform reviews not transferable</td><td>$4.5k</td></tr>
+        <tr><td>11</td><td>Seven Beauty Spa · Little Neck</td><td>75</td><td>5.0/1</td><td>about.me/sevenbeautyspa</td><td>Unedited template ("I'm a massage therapy"), no booking/photos</td><td>$4.5–5k</td></tr>
+        <tr><td>21</td><td>Sophia Spa · Flushing</td><td>75</td><td>5.0/3</td><td>sophiaspaqueens.wixsite.com/149-11</td><td>Wix free subdomain + promo banner, title "Home | My Site", stock imagery</td><td>$4.5k</td></tr>
+        <tr><td>44</td><td>Huang's Health And Wellness · Staten Island</td><td>75</td><td>5.0/10</td><td>joycewellnessinc.wixsite.com/my-site-1</td><td>Wix subdomain; planfy booking widget; address inconsistency in data</td><td>$4.5k</td></tr>
+        <tr><td>70</td><td>Bikini Bar and Spa · Springfield Gardens</td><td>75</td><td>5.0/8</td><td>bikinibarandspa.booksy.com</td><td>URL redirects to a Booksy SEARCH page — literally no web presence — URGENT</td><td>$4.5k</td></tr>
+        <tr><td>24</td><td>Dream Bell Nails &amp; Spa · Bayside</td><td>70</td><td>3.8/116</td><td>dbnailspa.1heartai.com</td><td>AI-template subdomain; stray "美国" chars in US address; real problem = 3.8★ service score → pitch site+reputation only</td><td>$5k + rep.</td></tr>
+        <tr><td>39</td><td>48 Day Spa · Bayside</td><td>55</td><td>3.9/8</td><td>nbgad2022.wixsite.com/48-day-spa-ny</td><td>Wix, "HOME | 48 Day Spa", no prices/booking/schema; 3.9★ — warm-list only</td><td>later</td></tr>
+        <tr><td>23</td><td>COMFORTABLE SPA · Whitestone</td><td>55</td><td>3.1/7</td><td>cy1053311567.wixsite.com/solar-health-spa</td><td>3.1★, night-shift pattern — SKIP (brand risk)</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Class B — Owned domain, broken build <span class="pill b">redesign + relaunch</span></h4>
+    <table class="data" id="classB">
+      <thead><tr><th>#</th><th>Lead</th><th>Live URL (evidence)</th><th>What's broken (evidence)</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>Rainbow Orient Spa · SI · 4.5★/57</td><td>http://rainboworientspa.com</td><td>GoDaddy builder abandoned mid-setup — <b>logged-in account exposed in markup: "Signed in as filler@godaddy.com"</b>; HTTP only; duplicated copy ×3; empty sections</td><td>Rebuild $5k</td></tr>
+        <tr><td>14</td><td>Lucky Foot Spa · Whitestone · 4.2★/130</td><td>https://luckyfootspas.com</td><td>ezOrderNow template; repeated stock carousel; keyword-stuffed copy; no schema/reviews embedded; lowest Tier-1 rating</td><td>Rebuild + reputation $5–6k</td></tr>
+        <tr><td>15</td><td>Bayside Bling Lash · Bayside</td><td>http://baysideblinglash.com</td><td>HTTP-only (2026) — "Not Secure" warning next to a salon name</td><td>Rebuild + HTTPS</td></tr>
+        <tr><td>30</td><td>FIX Me Day Spa · 4.4★/92</td><td>http://fixmedayspa.com</td><td>HTTP-only</td><td>Rebuild</td></tr>
+        <tr><td>20</td><td>FACE LABB · 4.9★/103</td><td>http://facelabb.com</td><td>HTTP-only + 5.0 profile — easy credibility pitch</td><td>Rebuild</td></tr>
+        <tr><td>13</td><td>E. Afful Wellness Care · 4.9★/16</td><td>http://eaffulwellnesscare.com</td><td>HTTP-only</td><td>Rebuild</td></tr>
+        <tr><td>7</td><td>House of Ness · 4.9★/25</td><td>http://houseofness.com</td><td>HTTP-only</td><td>Rebuild</td></tr>
+        <tr><td>32</td><td>Happy Feet Spa · 4.3★/35</td><td>http://happyfeetny.com</td><td>HTTP-only</td><td>Rebuild</td></tr>
+        <tr><td>33</td><td>Floral Spa · 3.8★/21</td><td>http://floralspainc.com</td><td>HTTP-only + weak rating</td><td>Rebuild + GBP</td></tr>
+        <tr><td>28</td><td>Newspa Day · 4.6★/20</td><td>http://newspaday.asian-massage-spa.com</td><td>HTTP-only</td><td>Rebuild</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Class C — Decent site, leaky funnel <span class="pill c">retainer, NOT rebuild</span></h4>
+    <table class="data">
+      <thead><tr><th>Lead</th><th>Evidence</th><th>Leak</th><th>Offer</th></tr></thead>
+      <tbody><tr><td>Beauty Forever Skin &amp; Body Laser Clinic · Bayside · 4.9★/598</td><td>Competent WP/Elementor (beautyforeverskin.com) — good bones</td><td>No per-service×borough pages · heavier hero · reviews not schema-marked (no rich results) · no email capture / review→nurture flow · no LocalBusiness schema</td><td>Growth Retainer $1.2–1.8k/mo</td></tr></tbody>
+    </table>
+
+    <h4>Class D — Skip / replace <span class="pill d">protect the brand</span></h4>
+    <table class="data">
+      <thead><tr><th>#</th><th>Lead</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>23</td><td>COMFORTABLE SPA</td><td>3.1★ / night pattern — not licensed day-spa ICP</td></tr>
+        <tr><td>34</td><td>Massage Envy · Bayside</td><td>National franchise — location marketer ≠ decision-maker; vendor competition</td></tr>
+        <tr><td>18</td><td>Hand &amp; Stone · Bricktown Commons</td><td>Franchise + polished funnel already</td></tr>
+        <tr><td>24</td><td>Dream Bell Nails &amp; Spa</td><td>3.8★/116 — pitch only "site + reputation" or wait 90 days</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:6px">Replace skipped slots with: #27 Best Spa Flushing (4.6/545) · #16 HeavenLee Float Spa (4.7/86) · #22 Millie's All About You (4.8/126).</p>
+
+    <div class="card" style="margin-top:12px;border:1px solid rgba(61,220,151,.35)">
+      <h5>📨 Leak Reports are ready to send (approval pending)</h5>
+      <p class="muted" style="margin:4px 0 8px">Five one-pagers on Google Docs — each: snapshot → 3 leaks → fix → offer ladder → "reply yes" CTA. <b>NOT sent. Approval required.</b></p>
+      <div class="links" id="leakLinks"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PANEL 3 — FUNNEL ═══════════ -->
+  <section class="panel" id="panel-funnel">
+    <h3>100 → 10: the math, the quotas, the protocol</h3>
+    <div class="grid2">
       <div class="card">
-        <h3>⚡ Velocity vs. maturity</h3>
-        <div style="margin-top:12px;font-size:13px;color:var(--muted)">
-          <p style="margin-bottom:10px"><b style="color:#fff">Attention is compounding at the young end:</b> mailcheap (34.7 ★/day, 7 weeks old) and BillionMail (25.2 ★/day) outpace listmonk's lifetime 9.0. Meanwhile <b style="color:#fff">incumbents ship hardest</b>: Mautic ≈2,400 and Notifuse ≈1,160 commits in the last 13 weeks.</p>
-          <p style="margin-bottom:10px"><b style="color:#fff">Frozen in time:</b> Mailtrain — zero releases since <span class="mono">2021-06-09</span>. Parcelvoy — no push since <span class="mono">2025-09-04</span>.</p>
-          <p><b style="color:#fff">Open-issue discipline:</b> Notifuse <b>6</b> · Mailcoach <b>0</b> · OpenEMM <b>1</b> — versus Mautic's 393 (expected at scale) and BillionMail's 262 (watch closely).</p>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="section-title" style="font-size:20px;margin-top:28px">Tier board</h3>
-    <div class="tiers">
-      <div class="tier tier-s"><h4>TIER S — DEFAULT PICKS</h4><ul><li>knadh/listmonk — newsletters at speed</li><li>postalserver/postal — the sending engine</li><li>mautic/mautic — full automation</li></ul><div class="why">Deep communities, active releases, lowest abandonment risk.</div></div>
-      <div class="tier tier-a"><h4>TIER A — STRONG &amp; MODERN</h4><ul><li>BillionMail — all-in-one MTA + campaigns</li><li>Notifuse — Beehiiv-class editor, Go</li><li>Dittofeed — lifecycle journeys, MIT</li><li>SendPortal — simple, MIT, Laravel</li></ul><div class="why">Modern stacks; smaller communities — verify support fit.</div></div>
-      <div class="tier tier-b"><h4>TIER B — SITUATIONAL / LEGACY</h4><ul><li>Mailtrain — frozen since 2021</li><li>phpList — NGO-grade governance</li><li>Parcelvoy — omnichannel, slowing</li><li>OpenEMM — on-prem enterprise drip</li></ul><div class="why">Proven, but ageing; ideal only for specific constraints.</div></div>
-      <div class="tier tier-c"><h4>TIER C — EMERGING / EXPERIMENTAL</h4><ul><li>mailcheap — pay-per-email, MCP/AI agents</li><li>Mailcoach (spatie) — polished, commercial</li></ul><div class="why">Watch or pilot; don't run revenue-critical flows yet.</div></div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <h3>🧭 Pick in 60 seconds</h3>
-      <div class="table-scroll" style="border:none;margin-top:10px">
-        <table style="min-width:820px">
-          <thead><tr><th style="cursor:default">Your situation</th><th style="cursor:default">Pick</th><th style="cursor:default">Why</th></tr></thead>
+        <h5>🧮 Floor math (live in tracker "Goal 100→10")</h5>
+        <table class="data">
+          <thead><tr><th>Stage</th><th>Rate</th><th>N</th></tr></thead>
           <tbody>
-            <tr><td>Send my newsletter, fast &amp; cheap</td><td><b>listmonk</b> (+ Postal/SES/SMTP)</td><td>Single binary, best docs, 24.5k ★</td></tr>
-            <tr><td>Marketing automation &amp; lead scoring</td><td><b>Mautic</b></td><td>Decision-canvas journeys, only real OSS suite</td></tr>
-            <tr><td>Own the MTA too</td><td><b>BillionMail</b> (one box) or <b>listmonk + Postal</b> (modular)</td><td>Simplicity vs. MIT flexibility</td></tr>
-            <tr><td>Product lifecycle messaging (SaaS)</td><td><b>Dittofeed</b></td><td>Journeys + multi-channel + MIT</td></tr>
-            <tr><td>Beehiiv-style editor, self-hosted</td><td><b>Notifuse</b></td><td>Visual MJML builder, weekly releases</td></tr>
-            <tr><td>Laravel shop, want polish</td><td><b>SendPortal</b> free / <b>Mailcoach</b> paid</td><td>Same valley, different budgets</td></tr>
-            <tr><td>NGO / gov / ACL-heavy</td><td><b>phpList</b></td><td>ACLs + proven million-subscriber scale</td></tr>
-            <tr><td>On-prem German-grade drip</td><td><b>OpenEMM</b></td><td>AGNITAS heritage, EU governance</td></tr>
+            <tr><td>Verified prospects</td><td>—</td><td>100</td></tr>
+            <tr><td>Audits delivered</td><td>60%</td><td>60</td></tr>
+            <tr><td>Calls / walkthroughs</td><td>40%</td><td>24</td></tr>
+            <tr><td>Pilots signed</td><td>35%</td><td>8</td></tr>
+            <tr><td>Retainers</td><td>60%</td><td>5</td></tr>
+            <tr><td>Website builds</td><td>—</td><td>2</td></tr>
+            <tr><td><b>Strict onboards</b></td><td></td><td><b>7</b></td></tr>
+          </tbody>
+        </table>
+        <h5 style="margin-top:12px">Closing the 7 → 10 gap</h5>
+        <table class="data">
+          <thead><tr><th>Scenario</th><th>Retain</th><th>Builds</th><th>Pilots</th><th>Total</th><th>Lever</th></tr></thead>
+          <tbody>
+            <tr><td>Conservative</td><td>5</td><td>2</td><td>3</td><td>10</td><td>referral kicker $250/retainer</td></tr>
+            <tr><td>Base</td><td>6</td><td>2</td><td>2</td><td>10</td><td>case study by day 30</td></tr>
+            <tr><td>Stretch</td><td>8</td><td>2</td><td>0</td><td>10</td><td>referral loop + inbound</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:10px"><div>📐</div><div>Priority score = (leak$/1000) × (1 + grade_weight A=0…F=4) + mappack_weight × 5.<br>If audit→call &lt; 30% → fix the report/opener, not the price.<br>If call→pilot &lt; 25% → change what "free" includes, not the offer.</div></div>
+      </div>
+      <div class="card">
+        <h5>🗂️ Where the 100 come from (quota mix)</h5>
+        <table class="data">
+          <thead><tr><th>Industry</th><th>Rows</th><th>Sourcing</th></tr></thead>
+          <tbody>
+            <tr><td>HVAC / plumbing / roofing</td><td>25</td><td>Maps p2–3, &lt;4.6★ or stale reviews</td></tr>
+            <tr><td>Dental / ortho</td><td>20</td><td>&lt;25 reviews, no online booking</td></tr>
+            <tr><td>Med spa / aesthetics</td><td>10</td><td>Instagram-active, no booking/call CTA</td></tr>
+            <tr><td>Home services (gen)</td><td>15</td><td>electrician/handyman/pest/landscaping</td></tr>
+            <tr><td>Restaurants</td><td>10</td><td>Maps p2–3 + no reservation wiring</td></tr>
+            <tr><td>Real estate</td><td>10</td><td>agent sites: IDX bloat, no schema</td></tr>
+            <tr><td>E-commerce / SaaS</td><td>10</td><td>technical SEO + authority gaps</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin:8px 0">Geography: TX 30 · FL 20 · AZ 15 · GA 10 · Other 25. Never buy lists (&gt;40% verification failure, CAN-SPAM risk).</p>
+        <h5>✅ 10-check verification SOP</h5>
+        <ol class="clean" style="counter-reset:c">
+          <li>Email syntax regex</li><li>Domain MX exists (runner automates)</li><li>Mailbox verified (NeverBounce/ZeroBounce)</li><li>Phone reachable &amp; matches GBP</li><li>GBP live &amp; audited</li><li>Decision-maker named</li><li>Not on suppression list</li><li>12-point audit grade A–F</li><li>Leak $/mo estimated</li><li>Consent basis noted</li>
+        </ol>
+        <p class="muted">Failing any check → HOLD/REJECT, never "verified". Run: <code>node workflow-runner/prospects.mjs list.csv</code></p>
+        <div class="callout red" style="margin-top:10px"><div>🚫</div><div><b>Red lines:</b> complaint &gt; 0.3% → freeze outbound · hard bounce &gt; 2% → clean list · never promise rankings · CAN-SPAM footer on every email · SAMPLE rows in tracker must be deleted before the real list loads.</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h5>📅 30-day operating plan (Dec 2026)</h5>
+      <div class="grid3" style="margin-top:8px">
+        <div><b style="color:#ffd97a">W1 · Build the list</b><p class="muted">25 verifications/day → delete SAMPLE rows → load verified CSV → run prospects.mjs → priority queue v1.</p></div>
+        <div><b style="color:#ffd97a">W2 · Audit everything</b><p class="muted">60 × 30-min audits → Market Leak Report per A/B/C → send leak #1 FREE with "want me to fix this one?" CTA.</p></div>
+        <div><b style="color:#ffd97a">W3 · Close the pilots</b><p class="muted">Walkthroughs → minimum 24 calls → 50 cold emails/wk steady-state → 3 LinkedIn teardowns/wk.</p></div>
+        <div><b style="color:#ffd97a">W4 · Deliver + compound</b><p class="muted">Pilots delivered → 2 video testimonials → pilot→retainer conversion → case study v1 → referral ask → fix weakest conversion, not the goal.</p></div>
+        <div><b style="color:#4cc3ff">Tracker tabs</b><p class="muted">"Goal 100→10" holds the model; "Scorecard" auto-calculates funnel; "Prospects" is the queue. Sheet: Google Maps Leads Tracker &amp; Analytics.</p></div>
+        <div><b style="color:#3ddc97">Week-2 diagnostic</b><p class="muted">audit→call &lt; 30%? Rewrite opener. call→pilot &lt; 25%? Rewrite free deliverable. pilot→retainer &lt; 60%? Fix week-1 quick wins + Friday reports.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PANEL 4 — STRATEGY SUITE ═══════════ -->
+  <section class="panel" id="panel-suite">
+    <h3>2026 USA Strategy Suite — six pillars, four quarters</h3>
+    <p class="muted">Jan–Dec 2026 · Horizon plan · companions: growth brief, sales playbook, 2026 US email market doc.</p>
+    <div class="grid3" style="margin-top:12px">
+      <div class="card"><h5>1 · Revenue Engine</h5><p class="muted">Audit → Call → Pilot → Retainer. Weekly scorecard. Targets: audit→call ≥ 40% · pilot→retainer ≥ 60%.</p></div>
+      <div class="card"><h5>2 · SEO / AEO Moat</h5><p class="muted">Programmatic city-service pages (40–80), schema FAQ, llms.txt, GBP + reviews. AI answers are the new Map Pack.</p></div>
+      <div class="card"><h5>3 · Content Engine</h5><p class="muted">Founder POV LinkedIn + 2 SEO posts/wk + 1 case study/mo. Every asset ends in the free-audit CTA.</p></div>
+      <div class="card"><h5>4 · Email Lifecycle</h5><p class="muted">listmonk/Postal or Mautic; welcome + monthly "Map Pack Brief". Benchmarks: open 20.7–25% · CTR 2–2.6% · complain &lt;0.1%.</p></div>
+      <div class="card"><h5>5 · Reputation &amp; Proof</h5><p class="muted">4.5★+ GBP · 100% review reply within 48h · real case studies with permission · video testimonials.</p></div>
+      <div class="card"><h5>6 · Ops &amp; Measurement</h5><p class="muted">One CRM Sheet · weekly 90-min review · monthly P&amp;L vs scorecard · auto-freeze rules for outreach quality.</p></div>
+    </div>
+
+    <h4>Channel strategies — tactics &amp; targets</h4>
+    <table class="data">
+      <thead><tr><th>Channel</th><th>Key tactics</th><th>2026 targets</th></tr></thead>
+      <tbody>
+        <tr><td>SEO (compound)</td><td>Programmatic city-service pages · pillar guides · local citations + digital PR · CWV ≤ 2.5s mobile · schema everywhere</td><td>2 posts/wk · 3 kw top-3 by June, 10 by Dec · organic = 40% of leads · DR +10</td></tr>
+        <tr><td>AEO / AI search</td><td>llms.txt · GPTBot/ClaudeBot allowed · answer-first FAQ · FAQPage schema · seeded GBP Q&amp;A · monthly Perplexity/ChatGPT citation check</td><td>Cited in ≥1 AI answer by Q3 · AI-referral traffic in GA4</td></tr>
+        <tr><td>Content</td><td>Weekly: 1 SEO post (Mon) + 1 LinkedIn insight (Wed) + 1 GBP post (Fri) · monthly deep guide + client story + newsletter · repurpose everywhere</td><td>Quarterly themes Q1 Map-Pack basics → Q4 year-in-review benchmark drop</td></tr>
+        <tr><td>Email lifecycle</td><td>J1–J6 journeys · DOI only · "Map Pack Brief" monthly 600 words · segment by industry × stage</td><td>2,500 subs by Dec · open ≥ 22% · CTR ≥ 2.2% · list ROI ≥ $36:1 · 30% of pipeline via automation</td></tr>
+        <tr><td>LinkedIn founder-led</td><td>3 posts/wk (data/story/opinion) · 30 comments/day · 50 compliant connects/wk · 2 Loom videos/mo</td><td>3,000 followers · 8% engagement · 5 inbound calls/mo by Q4</td></tr>
+        <tr><td>Paid (measured)</td><td>Google Search $1.2k/mo exact keywords · LSA · Meta retargeting $300/mo · LinkedIn ads OFF until Q3</td><td>Kill &gt;$400 CPL after 30 days · ROAS measured on retainers, not leads</td></tr>
+        <tr><td>Partnerships / referrals</td><td>Accountants · chambers (2, speak once/qtr) · white-label designers 15% · SBDC/SCORE · referral offer 15% yr-1</td><td>≥ 30% of new deals from referrals by Q4</td></tr>
+        <tr><td>GBP &amp; reviews</td><td>Complete GBP (services, Q&amp;A, 20+ photos, weekly posts) · systematic review ask at launch/wk-4/day-90 · 100% replies ≤ 48h</td><td>4.8★ / 50+ reviews by Dec</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Revenue model &amp; offer economics (2026)</h4>
+    <table class="data">
+      <thead><tr><th>Offer</th><th>Price</th><th>2026 volume</th><th>Revenue</th></tr></thead>
+      <tbody>
+        <tr><td>Rank Audit (lead gen)</td><td>Free–$500</td><td>150 audits</td><td>~$10k</td></tr>
+        <tr><td>RankFirst Pilot</td><td>$2,500</td><td>18 pilots</td><td>$45k</td></tr>
+        <tr><td>Websites (Starter/Growth/Authority)</td><td>$3k–$30k+</td><td>10 builds @ $9k avg</td><td>$90k</td></tr>
+        <tr><td>Retainers (Starter/Growth/Authority)</td><td>$750–$3.5k/mo</td><td>12–15 by Dec</td><td>$18k–$40k MRR · $150k+ collected</td></tr>
+        <tr><td>Email/CRM automation projects</td><td>$1.5–5k add-on</td><td>6 projects</td><td>$18k</td></tr>
+        <tr><td><b>Year-1 total cash collected</b></td><td></td><td></td><td><b>≈ $315k–$350k</b></td></tr>
+      </tbody>
+    </table>
+    <div class="callout" style="margin-top:10px"><div>💸</div><div><b>Budget:</b> ~$3–4k/mo total opex (hosting/tools ≈ $450 · writer ≈ $600 · SEO tools ≈ $150 · ads $1.2–1.8k · 10% contingency). First 2 retainers cover everything.</div></div>
+  </section>
+
+  <!-- ═══════════ PANEL 5 — OFFERS ═══════════ -->
+  <section class="panel" id="panel-offers">
+    <h3>Offer ladder &amp; rate card <span class="muted" style="font-size:13px">(master ladder · Class-A path · US rate card)</span></h3>
+    <h4>Master ladder — any class</h4>
+    <table class="data">
+      <thead><tr><th>Tier</th><th>Offer</th><th>Price</th><th>Terms / credit</th><th>Close path</th></tr></thead>
+      <tbody>
+        <tr><td>T0</td><td>Market Leak Report (one page)</td><td><b>Free</b></td><td>one page, 3 leaks, no obligation</td><td>inside every walkthrough</td></tr>
+        <tr><td>T1</td><td>GBP Sprint — categories/photos/Q&amp;A/posts/review link</td><td><b>$750</b></td><td>3–5 days · credits toward Pilot</td><td>entry offer</td></tr>
+        <tr><td>T2</td><td>Rank First Pilot — 1 optimized page + GBP overhaul + tracking</td><td><b>$2,500</b></td><td>30 days · <b>100% credited → build</b></td><td>foot-in-door / skeptics</td></tr>
+        <tr><td>T3</td><td>Website Rebuild — 6–8 pages, schema, booking, GA4 + call tracking</td><td><b>$4,500–7,000</b></td><td><b>50/50</b> · 2 weeks · Pilot credit applies</td><td>core close</td></tr>
+        <tr><td>T4</td><td>Growth Retainer — SEO×borough pages, GBP cadence, email automation, monthly scorecard</td><td><b>$1,200–1,800/mo</b> (NYC spa) · <b>$750–3.5k</b> (general)</td><td>month-to-month · 14-day exit</td><td>compound revenue</td></tr>
+        <tr><td>T5</td><td>Authority — multi-location / SI+Flushing groups</td><td><b>$15k+</b></td><td>milestone SOW</td><td>later game</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Sales-playbook rate card (US SMB, 2026)</h4>
+    <table class="data">
+      <thead><tr><th>Tier</th><th>Who</th><th>Included</th><th>Price</th><th>Terms</th></tr></thead>
+      <tbody>
+        <tr><td>Starter Website</td><td>0–24 mo business</td><td>5 pages · mobile · basic SEO · GBP · click-to-call</td><td><b>$3,000–7,000</b></td><td>50/50 · 4–6 wks</td></tr>
+        <tr><td>Growth Website</td><td>2–15 yr, pain owner</td><td>10–15 pages · city-service templates · booking · schema+AEO · GA4</td><td><b>$7,000–15,000</b></td><td>50/50 · 6–8 wks</td></tr>
+        <tr><td>Authority Rebuild</td><td>$2M+ / multi-location</td><td>25+ pages · programmatic · migration w/ zero-rank-loss · A/B framework</td><td><b>$15,000–30,000</b></td><td>40/40/20 · 8–12 wks</td></tr>
+        <tr><td>Flagship</td><td>Franchise / $10M+</td><td>Everything + CRM/automation + paid search + lifecycle</td><td><b>$30,000+</b></td><td>milestones</td></tr>
+        <tr><td>RankFirst Pilot</td><td>any skeptic</td><td>30 days · 3 biggest fixes + relaunch + measure</td><td><b>$2,500</b></td><td>credited → retainer</td></tr>
+        <tr><td>Retainers</td><td>post-launch</td><td>Starter SEO $750 · Growth $1,500 · Authority $2,500–3,500/mo</td><td>monthly</td><td>month-to-month</td></tr>
+      </tbody>
+    </table>
+    <div class="callout green"><div>🧠</div><div><b>Pricing psychology:</b> 3 anchored tiers (middle wins) · Pilot kills "agency risk" · 50% before work / 50% at launch (never 100% on delivery) · never discount — add value instead · beginners: 3 × $1,000 plan = same tier, not lower price · retainers: 14-day exit, month-to-month.</div></div>
+    <h4>NYC Class-A opener (verified wording)</h4>
+    <div class="card"><p style="font-size:13.5px;color:#dbe1f5">"Hi {first}, I'm Ariful from Rank First Lab. I found {business} on Google — {rating} stars, {reviews} reviews, great. But when someone searches 'facial in {borough}', your website doesn't come up because you don't own one — Google shows GlossGenius's page, and they take a cut and the click. I build spa websites that rank for those searches and book directly. Can I screen-share 10 minutes Thursday to show you what that looks like for you?"</p>
+      <button class="btn sm ghost" style="margin-top:10px" onclick="copyText(this)">📋 Copy script</button></div>
+    <p class="muted" style="margin-top:8px">If "expensive" → $2,500 Pilot bridge. If "booked solid" → "Then I'll make you booked solid 3 weeks earlier each month — same clicks, higher conversion." (conversion math, not volume)</p>
+  </section>
+
+  <!-- ═══════════ PANEL 6 — SALES PLAYBOOK ═══════════ -->
+  <section class="panel" id="panel-sales">
+    <h3>Sales playbook — find the problem, price it fairly, close calmly</h3>
+    <div class="grid2">
+      <div class="card">
+        <h5>PROOF script (the whole game)</h5>
+        <div class="kv">
+          <b>OPEN</b><span>"Hi Mr. {Name}, I'm Ariful from Rank First Lab. I ran a quick audit of {Company} vs {Top Competitor} in {City} — 3 leaks, one costing ~${X}/mo in missed calls. 15 minutes?"</span>
+          <b>P</b><span>Problem — "When someone searches '{service} near me', {competitor} is #1… your site takes {X}s on mobile… {n} old 3-star reviews unanswered."</span>
+          <b>R</b><span>Revenue cost — "At ${ticket}/job, Map visibility ≈ ${monthly_upside}/mo. Slow site kills ~{n}% before they call."</span>
+          <b>O</b><span>Offer — "Rebuild for calls: click-to-call everywhere, city-service pages, GBP cleanup, review autopilot, booking ≤ 60s."</span>
+          <b>O</b><span>Outcome — "Similar Dallas HVAC: +384% qualified leads in 90 days (illustrative — your case study ships after delivery)."</span>
+          <b>F</b><span>First step — "30-day Pilot $2,500. If numbers don't move, we stop. No contract. Fair?"</span>
+        </div>
+        <div class="callout" style="margin-top:12px"><div>📞</div><div><b>12-point diagnostic (30 min, free)</b> → Map Pack top-3? GBP 100%? CWV &lt; 2.5s? click-to-call? booking ≤ 60s? reviews OK? service×city pages? schema? AI answers? GA4+call tracking? speed-to-lead &lt; 5 min? competitor gap? Each ❌ = a line in the Leak Report.</div></div>
+      </div>
+      <div class="card">
+        <h5>Objection handling — the 12 you will hear</h5>
+        <table class="data">
+          <thead><tr><th>They say</th><th>You say</th></tr></thead>
+          <tbody>
+            <tr><td>Too expensive</td><td>"Compared to the ${upside}/mo on the table? Cheaper than one missed job a week."</td></tr>
+            <tr><td>Nephew does websites</td><td>"Great. Who fixes it Saturday 11pm — and who proves it moves rankings?"</td></tr>
+            <tr><td>I already have a site</td><td>"Perfect, we keep it. Open pagespeed… see 4.1s? That's why the phone isn't ringing."</td></tr>
+            <tr><td>Not getting leads</td><td>"Exactly why. We're not adding traffic — we're plugging the leaks."</td></tr>
+            <tr><td>Send me a proposal</td><td>"Happy to — 12 minutes now instead of buried in your inbox?"</td></tr>
+            <tr><td>Ask my partner</td><td>"Smart. 20-min call with both of you Thursday — I'll bring the leak report."</td></tr>
+            <tr><td>No budget</td><td>"Then the $500 Rank Audit — keep the plan, use it with any vendor."</td></tr>
+            <tr><td>How fast to #1?</td><td>"Conversions in weeks; SEO climbs ~3–6 months. I guarantee the process, not Google's mood."</td></tr>
+            <tr><td>Guarantee results?</td><td>"Never rankings — Google changes weekly. I do guarantee rebuilt site, live GBP+reviews, tracked calls, monthly revenue report — or we part ways."</td></tr>
+            <tr><td>Tried SEO, didn't work</td><td>"Did they report calls and revenue — or just 'impressions'? Here's our dashboard."</td></tr>
+            <tr><td>What makes you different?</td><td>"One team: site + SEO + ads + email, one report tied to revenue."</td></tr>
+            <tr><td>Think about it</td><td>"Of course. The report is yours either way — I'll check in Friday. Fair?"</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-  </section>
-
-  <!-- ============ PANEL: RANKINGS ============ -->
-  <section id="panel-rankings" class="panel" role="tabpanel">
-    <h2 class="section-title">The League Table</h2>
-    <p class="section-sub">All 13 platforms, sortable. Click any column header to sort; filter by text, license or tier. Repo names link to GitHub.</p>
-
-    <div class="controls">
-      <input class="input" id="q" type="search" placeholder="🔍 Filter repositories…" aria-label="Filter repositories">
-      <select class="input" id="licFilter" aria-label="Filter by license"><option value="">All licenses</option><option>AGPL-3.0</option><option>MIT</option><option>GPL-3.0</option><option>commercial</option><option>other</option></select>
-      <select class="input" id="tierFilter" aria-label="Filter by tier"><option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option></select>
-      <span class="chip-note" id="rowCount"></span>
-    </div>
-
-    <div class="table-scroll">
-      <table id="league">
-        <thead><tr>
-          <th data-sort="rank"># <span class="arr"></span></th>
-          <th data-sort="name">Repository <span class="arr"></span></th>
-          <th data-sort="stars">Stars <span class="arr"></span></th>
-          <th data-sort="share">Share <span class="arr"></span></th>
-          <th data-sort="vel">★ / day <span class="arr"></span></th>
-          <th data-sort="forks">Forks <span class="arr"></span></th>
-          <th data-sort="issues">Issues <span class="arr"></span></th>
-          <th data-sort="contrib">Contributors <span class="arr"></span></th>
-          <th data-sort="health">Health <span class="arr"></span></th>
-          <th data-sort="tier">Tier <span class="arr"></span></th>
-        </tr></thead>
-        <tbody id="leagueBody"></tbody>
-      </table>
-    </div>
-    <p class="legend-row"><span>License shown as detected by GitHub. Health = analyst composite (popularity 25 · community 15 · maintenance 25 · features 25 · license freedom 10). See report §6.</span></p>
-  </section>
-
-  <!-- ============ PANEL: MATRIX ============ -->
-  <section id="panel-matrix" class="panel" role="tabpanel">
-    <h2 class="section-title">Capability Matrix</h2>
-    <p class="section-sub">What each platform can actually do for campaign work — core vs partial vs absent, from public docs &amp; source as of 2026-12-01.</p>
-
-    <div class="table-scroll">
-      <table class="matrix" id="featureMatrix">
-        <thead><tr>
-          <th>Platform</th><th>Campaigns</th><th>Visual builder</th><th>Journey automation</th><th>Segmentation</th><th>Open/click analytics</th><th>A/B testing</th><th>Transactional API</th><th>Built-in MTA</th><th>Multi-channel</th>
-        </tr></thead>
-        <tbody id="matrixBody"></tbody>
-      </table>
-    </div>
-    <div class="legend-row">
-      <span><span class="yes">✓</span> core capability&nbsp;&nbsp;<span class="part">◐</span> partial / plugin / template-only&nbsp;&nbsp;<span class="no">—</span> absent</span>
-    </div>
-    <p class="legend-row" style="margin-top:6px"><span>Built-in MTA = can send email directly without an external SMTP/provider. Dittofeed &amp; Parcelvoy are channel-orchestrators (bring your own providers); Postal is delivery-only infrastructure.</span></p>
-  </section>
-
-  <!-- ============ PANEL: ANALYTICS ============ -->
-  <section id="panel-analytics" class="panel" role="tabpanel">
-    <h2 class="section-title">The Numbers Behind the Ranking</h2>
-    <p class="section-sub">Four analytical lenses: raw popularity, growth velocity, community depth and composite health.</p>
-
-    <div class="grid-2">
-      <div class="card chart-card"><h3>Stars — raw popularity</h3><div id="chartStars"></div></div>
-      <div class="card chart-card"><h3>Star velocity — stars / day (lifetime)</h3><div id="chartVelocity"></div></div>
-      <div class="card chart-card"><h3>Contributor depth — community insurance</h3><div id="chartContrib"></div></div>
-      <div class="card chart-card"><h3>Fork intensity — forks ÷ stars</h3><div id="chartForkRatio"></div></div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <h3>🩺 Health Score (0–100)</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Popularity 25 · Community 15 · Maintenance 25 · Features 25 · License freedom 10 — analyst composite, not a GitHub metric.</p>
-      <div id="chartHealth"></div>
-      <div class="health-note">Read: Mautic tops on maintenance velocity + feature depth; listmonk wins popularity but caps on journeys/builder; Postal scores as infrastructure, not a campaign tool; mailcheap &amp; Parcelvoy are hype/maintenance risks. Full subscore table in report §6.</div>
-    </div>
-
-    <div class="grid-3" style="margin-top:16px">
-      <div class="card"><h3>📦 Language share</h3><p style="font-size:12.5px;margin-top:8px">Go ×3 (listmonk, BillionMail, Notifuse) · PHP ×4 (Mautic, SendPortal, phpList, Mailcoach) · TypeScript ×3 · JavaScript ×2 · Ruby ×1 · Java ×1.<br><br><b>Ops takeaway:</b> Go = lowest footprint; PHP = largest hosting ecosystem; TS/JS = best product-stack integration.</p></div>
-      <div class="card"><h3>⚖️ License mix</h3><p style="font-size:12.5px;margin-top:8px">AGPL-3.0 ×5 (listmonk, BillionMail, phpList, OpenEMM, mailcheap) · MIT ×4 (Postal, Dittofeed, SendPortal, Parcelvoy) · GPL-3.0 ×2 (Mailtrain, Mautic-GPLv3) · Commercial/source-available ×1 (Mailcoach) · mailcheap &amp; Notifuse → read LICENSE before white-labeling.</p></div>
-      <div class="card"><h3>🧟 Abandonment risk</h3><p style="font-size:12.5px;margin-top:8px"><b style="color:var(--red)">High:</b> Mailtrain (release 2021), Parcelvoy (no push since 2025-09)<br><b style="color:var(--amber)">Medium:</b> BillionMail (CI-masked stats; 262 issues), mailcheap (7 wks old)<br><b style="color:var(--green)">Low:</b> listmonk, Mautic, Postal, Notifuse, phpList</p></div>
-    </div>
-  </section>
-
-  <!-- ============ PANEL: STRATEGY ============ -->
-  <section id="panel-strategy" class="panel" role="tabpanel">
-    <h2 class="section-title">Strategy Playbook — What Actually Moves the Needle</h2>
-    <p class="section-sub">Eleven battle-tested plays for email campaigns, annotated with which self-hosted tools support them best. Tap to expand.</p>
-
-    <div class="accordion" id="strategyAcc"></div>
-
-    <div class="card" style="margin-top:18px">
-      <h3>📏 KPI Benchmarks &amp; Red Lines (2026)</h3>
-      <p style="font-size:12px;color:var(--muted);margin:6px 0 12px">*Opens are MPP-inflated — optimize on CTR/CTOR &amp; conversions; track trends by engagement tier, never absolutes.</p>
-      <div class="kpi-grid">
-        <div class="kpi"><div class="m">Delivered rate</div><div class="b">&gt; 98%</div><div class="d">Below → SMTP errors or list decay; check bounce log + DNS.</div></div>
-        <div class="kpi"><div class="m">Hard bounces</div><div class="b warn">&lt; 2%</div><div class="d">Auto-suppress on hard bounce via webhook (listmonk, Postal both support).</div></div>
-        <div class="kpi"><div class="m">Spam complaint rate</div><div class="b red">&lt; 0.1%</div><div class="d">Google/Yahoo bulk-sender threshold. &gt;0.3% = emergency re-permission or shut sending.</div></div>
-        <div class="kpi"><div class="m">Open rate *</div><div class="b warn">20–30%</div><div class="d">Apple MPP inflates; segment by 90-day engagers before trusting it.</div></div>
-        <div class="kpi"><div class="m">Click-through rate</div><div class="b">2–5%</div><div class="d">The honest creative metric. &lt;1% = offer/copy failure.</div></div>
-        <div class="kpi"><div class="m">CTOR</div><div class="b">10–15%</div><div class="d">Clicks ÷ opens — measures body/offer, not subject line.</div></div>
-        <div class="kpi"><div class="m">Unsubscribe rate</div><div class="b warn">&lt; 0.5%</div><div class="d">&gt;0.8% sustained = frequency/relevance mismatch; segment or slow cadence.</div></div>
-        <div class="kpi"><div class="m">List growth rate</div><div class="b">≥ 2–3% / mo</div><div class="d">Net new ÷ list size. Negative = leaky bucket — fix capture or content.</div></div>
-        <div class="kpi"><div class="m">One-click unsub (RFC 8058)</div><div class="b">Required</div><div class="d">List-Unsubscribe-Post header — mandatory for Gmail/Yahoo bulk senders.</div></div>
-        <div class="kpi"><div class="m">Revenue / 1k emails</div><div class="b">$50–500</div><div class="d">North-star for e-commerce flows; trigger emails earn 3–5× batch sends.</div></div>
+    <div class="card" style="margin-top:12px">
+      <h5>Follow-up cadence &amp; delivery spine</h5>
+      <div class="grid3" style="margin-top:8px;font-size:13px">
+        <div><b style="color:#ffd97a"> cadence</b><p class="muted">Day 0 proposal (leak report + 3-line scope + price) · Day 1 send confirmation · Day 2 "any questions?" · Day 4 value drop · Day 7 scarcity (cohort full) · Day 14 breakup · Day 30 nurture. Proposal ≤ 24h, one page, never a 20-page deck.</p></div>
+        <div><b style="color:#ffd97a">Delivery spine</b><p class="muted">W0 kickoff + access log · W1 wireframe + quick wins DAY 2–3 (GBP, click-to-call, reviews flow) · W2 build + Loom checkpoint · W3 content + staging + QA (≥90 mobile, WCAG 2.2 AA) · W4 launch checklist + redirects + training video · hypercare 30d → retainer cadence. Friday 5-line report, every week.</p></div>
+        <div><b style="color:#ffd97a">KPIs that matter</b><p class="muted">audit→call ≥ 40% · call→pilot ≥ 25% · pilot→retainer ≥ 60% · avg deal $9k · close ≤ 2 wks · referral rate ≥ 20% after day 90. Upsell map: website → SEO → GBP → email automation → paid → multi-location.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ PANEL: ROADMAP ============ -->
-  <section id="panel-roadmap" class="panel" role="tabpanel">
-    <h2 class="section-title">90-Day Implementation Roadmap</h2>
-    <p class="section-sub">From zero to a healthy sending program on self-hosted infrastructure — gates included so you never scale a broken foundation.</p>
-
-    <div class="timeline">
-      <div class="phase" data-n="1">
-        <div class="when">Days 1–15 · Foundations</div>
-        <h3>Infrastructure &amp; deliverability before the first send</h3>
-        <ul>
-          <li>Pick the stack (Overview tab) — e.g. <b>listmonk + Postal</b> or <b>BillionMail</b> single-box.</li>
-          <li>DNS: <code>SPF</code> + <code>DKIM</code> (2048-bit) + <code>DMARC p=none→quarantine→reject</code>; branded link domain <code>go.yourbrand.com</code>.</li>
-          <li>Provision VPS + Postgres (+Redis where needed); one-click-unsub header; suppression sync; physical address footer.</li>
-          <li><b>Start IP warm-up in parallel</b> — you cannot rush reputation.</li>
-        </ul>
-        <span class="gate">Gate ✓ — authentication passes; Postmaster Tools shows "Low" spam rate</span>
+  <!-- ═══════════ PANEL 7 — EMAIL ENGINE ═══════════ -->
+  <section class="panel" id="panel-email">
+    <h3>Email engine — listmonk + Amazon SES <span class="pill ok">VERDICT: own the stack</span></h3>
+    <p class="muted">Self-hosted listmonk (single Go binary, AGPL, 24.5k ★, ~15-min Docker) + Amazon SES (DKIM/DMARC aligned). Mautic only if you need a visual journey canvas; BillionMail if you want the mail server bundled. Cost @ 50k subs: listmonk $5–60/mo vs Mailchimp $500+.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card">
+        <h5>Scoreboard (verified 2026-12-01)</h5>
+        <table class="data">
+          <thead><tr><th></th><th>listmonk</th><th>Mautic</th><th>BillionMail</th></tr></thead>
+          <tbody>
+            <tr><td>Stars</td><td>24,532</td><td>11,149</td><td>16,517</td></tr>
+            <tr><td>Stack</td><td>Go + Postgres</td><td>PHP/Symfony + MySQL</td><td>Go panel + Postfix</td></tr>
+            <tr><td>Visual journeys</td><td>❌</td><td>✅ canvas</td><td>◐ basic</td></tr>
+            <tr><td>Install → first send</td><td>~15–30 min</td><td>1–4 h</td><td>~8–15 min</td></tr>
+            <tr><td>Cost @ 50k subs</td><td><b>$5–60</b></td><td>$40–120</td><td>$10–40</td></tr>
+            <tr><td>Ops burden</td><td>1.5 / 5</td><td>4 / 5</td><td>3 / 5</td></tr>
+            <tr><td>Health score</td><td>88</td><td>94</td><td>75</td></tr>
+          </tbody>
+        </table>
+        <h5 style="margin-top:10px">2026 USA market six-pack</h5>
+        <ul class="clean"><li>9.7B messages/day · 92% of US internet users (~246M)</li><li>USD 13.72B (2026) → 22.93B (2031), CAGR 10.82%</li><li>ROI $36–42/$1 · automation = 2% sends → 37–41% revenue</li><li>Benchmarks: open 20.7–25% (top 10% = 44%) · CTR 2–2.6% · red line complain &gt; 0.3% · bounce &gt; 2%</li></ul>
       </div>
-
-      <div class="phase" data-n="2">
-        <div class="when">Days 16–30 · First value</div>
-        <h3>Content engine &amp; soft launch</h3>
-        <ul>
-          <li>Build MJML/theme template system; plain-text fallback; dark-mode QA; mobile 600px, 16px body, 44px targets.</li>
-          <li>Write the <b>5-email welcome series</b> (magnet → quick win → story → soft CTA → preference center).</li>
-          <li>Seed-test across Gmail · Outlook · Apple Mail; first broadcast only to the <b>most-engaged 10%</b>; baseline open/CTR/CTOR.</li>
-        </ul>
-        <span class="gate">Gate ✓ — CTOR ≥ 10% on engaged segment; complaint rate &lt; 0.1%</span>
-      </div>
-
-      <div class="phase" data-n="3">
-        <div class="when">Days 31–60 · Intelligence</div>
-        <h3>Segmentation &amp; automation come online</h3>
-        <ul>
-          <li>Engagement tiers (30/90/365-day) as filter segments; RFM scoring in Mautic/Dittofeed/Parcelvoy.</li>
-          <li>Onboarding journey live; <b>re-engagement flow</b> for 90-day-lapsed (survey → offer → suppress).</li>
-          <li>Two disciplined A/B tests — subject line, then send time — judged on clicks, not opens.</li>
-        </ul>
-        <span class="gate">Gate ✓ — CTOR ≥ 12%; unsub &lt; 0.4%; automated journeys sending without manual touch</span>
-      </div>
-
-      <div class="phase" data-n="4">
-        <div class="when">Days 61–90 · Scale</div>
-        <h3>Full-list cadence &amp; optimization loop</h3>
-        <ul>
-          <li>Weekly newsletter rhythm; trigger-based automation = 3–5× revenue/email of batch.</li>
-          <li>Wire UTMs + conversion events → BI (PostHog/Matomo self-hosted); revenue per 1,000 subscribers/month.</li>
-          <li>Deliverability audit: Postmaster domains ≥ "Medium/High" reputation; sunset 12-month-non-engagers; post-mortem &amp; next-quarter plan.</li>
-        </ul>
-        <span class="gate">Gate ✓ — list growth ≥ 2%/mo · complaint &lt; 0.1% · ≥1 attributed revenue channel live</span>
+      <div class="card">
+        <h5>J1–J6 lifecycle journeys</h5>
+        <table class="data">
+          <thead><tr><th>Journey</th><th>Purpose</th><th>Exit</th></tr></thead>
+          <tbody>
+            <tr><td>J1 Welcome</td><td>5 emails W1–W5 after DOI · set expectations</td><td>engaged</td></tr>
+            <tr><td>J2 Audit non-converted</td><td>leak report → soft reminder</td><td>pilot booked</td></tr>
+            <tr><td>J3 Pilot customer</td><td>30-day onboarding + quick wins</td><td>pilot→retainer</td></tr>
+            <tr><td>J4 Retainer onboard</td><td>access, kickoff, cadence, Friday report</td><td>day 60</td></tr>
+            <tr><td>J5 Win-back</td><td>90-day cold → breakup email</td><td>reply or remove</td></tr>
+            <tr><td>J6 Review / referral</td><td>ask at launch / wk-4 / day-90</td><td>review + referral</td></tr>
+          </tbody>
+        </table>
+        <div class="callout red" style="margin-top:10px"><div>🛑</div><div><b>Go-live gate:</b> no send without (1) your ESP credentials, (2) DOI consent-verified list, (3) internal seed pilot ≥ 72h clean (Gmail/Yahoo/Outlook), (4) owner sign-off. NEVER bought lists. Suppression checked at send time. One-click List-Unsubscribe-Post on every email. Auto-freeze: complaint &gt; 0.3% → halt batch.</div></div>
+        <h5 style="margin-top:10px">Sending reality (USA)</h5>
+        <ul class="clean"><li>Gmail ≈ 43–45% of US mailbox share → design/seed-test for Gmail first (mobile-first, Promotions tab)</li><li>55–62% of opens on mobile · morning peak 7:30–10:00 recipient local</li><li>Segmentation: industry × stage × engagement — segmented sends drive up to +760% revenue vs blasts</li><li>AI personalization ≈ +41% revenue; AI subject lines ≈ +26% opens</li></ul>
       </div>
     </div>
+    <p class="muted" style="margin-top:8px">Deep-dives in repo: <code>listmonk-vs-mautic-vs-billionmail-deepdive.md</code> · <code>self-hosted-email-campaign-platforms-report.md</code> · <code>email-campaign-automation-workflow.md</code> · <code>email-campaigns-2026-usa-market-and-targeting.md</code> · interactive: <code>self-hosted-email-campaign-dashboard.html</code></p>
+  </section>
 
-    <div class="card" style="margin-top:8px">
-      <h3>💡 Stack-specific gotchas</h3>
-      <ul style="margin:8px 0 0 18px;font-size:13px;color:#c6cdea">
-        <li><b>listmonk</b> — no native A/B: clone campaign to two half-segments; pin to a stable tag (v7.x is beta).</li>
-        <li><b>Mautic</b> — budget 2–4 weeks for setup/themes; enable <code>List-Unsubscribe</code> + queue worker monitoring; test upgrade path before major versions.</li>
-        <li><b>BillionMail</b> — shared IP + Postfix reputation: warm up religiously; AGPL if you host for clients.</li>
-        <li><b>Postal</b> — port 25 closed by most cloud providers; use a VPS that allows it or bring your own IP; webhook every bounce.</li>
-        <li><b>Notifuse</b> — releases weekly; staging-test every upgrade (content backup first).</li>
-        <li><b>Mailtrain</b> — do not start new installs; plan migration via CSV export → listmonk/Mautic.</li>
-      </ul>
+  <!-- ═══════════ PANEL 8 — ROADMAP ═══════════ -->
+  <section class="panel" id="panel-roadmap">
+    <h3>2026 roadmap — quarter by quarter</h3>
+    <table class="data">
+      <thead><tr><th>Qtr</th><th>Theme</th><th>Milestones</th><th>Gate (exit criteria)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Q1</b> Jan–Mar</td><td>FIX + LAUNCH</td><td>P0 site cleanup · privacy/TCPA/llms.txt · offer ladder live · 3 pilot clients · email infra (DOI, J1) · Search Console clean</td><td>3 paid pilots · 20 audits · site index clean · 500 subs</td></tr>
+        <tr><td><b>Q2</b> Apr–Jun</td><td>PROVE + PUBLISH</td><td>2–3 case studies · 8 SEO posts/mo · LSA test · webinar/lead magnet v1 · outbound 50/wk compliant</td><td>4 more retainers · ≥1,000 subs · page-1 for 3 city kws</td></tr>
+        <tr><td><b>Q3</b> Jul–Sep</td><td>SYSTEMATIZE</td><td>Email automation J1–J6 live · referral program (accountants/chambers/designers) · 2nd niche (roofing) · playbook v2</td><td>10 retainers total · CAC ≤ $600 · 1st partner channel · NPS ≥ 50</td></tr>
+        <tr><td><b>Q4</b> Oct–Dec</td><td>COMPOUND + REVIEW</td><td>Annual report (own benchmarks) · pricing +15% · 3rd case study · 2027 plan · 2 testimonial videos</td><td>12–15 retainers · ≥$18k MRR · 2,500 subs · churn &lt; 8%</td></tr>
+      </tbody>
+    </table>
+
+    <h4>KPI tree (review every Monday)</h4>
+    <div class="grid3" style="margin-top:6px">
+      <div class="card"><h5>Traffic</h5><ul class="clean"><li>organic 5k sessions by Dec</li><li>GBP calls ≥ 25/mo · AI citations ≥ 1</li><li>LinkedIn 8% engagement · +250 subs/mo</li></ul></div>
+      <div class="card"><h5>Pipeline</h5><ul class="clean"><li>12 audits/mo · audit→call ≥ 40%</li><li>call→pilot ≥ 25% · pilot→retainer ≥ 60%</li><li>≥ $45k open proposal value · CAC ≤ $600</li><li>LTV ≥ $15k (retainer + upsell)</li></ul></div>
+      <div class="card"><h5>Revenue &amp; proof</h5><ul class="clean"><li>new MRR/mo ≥ $2k · track Jan $0 → Dec $24k</li><li>churn &lt; 8% · gross margin ≥ 65%</li><li>2 case studies H1 · 4.8★ · 100% review replies</li></ul></div>
     </div>
+    <h4>Red lines — stop and fix immediately</h4>
+    <table class="data">
+      <thead><tr><th>Metric</th><th>Limit</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Complaint rate</td><td>&gt; 0.3%</td><td>freeze the batch / list; find root cause</td></tr>
+        <tr><td>Hard bounce</td><td>&gt; 2%</td><td>clean list, re-verify MX</td></tr>
+        <tr><td>Unsubscribe</td><td>&gt; 0.8%</td><td>fix segmentation / frequency</td></tr>
+        <tr><td>CPL (paid)</td><td>&gt; $400</td><td>kill ad after 30 days</td></tr>
+        <tr><td>Pilot satisfaction</td><td>&lt; 9/10</td><td>fix delivery before scaling</td></tr>
+        <tr><td>Refund rate</td><td>&gt; 1 in 10</td><td>stop sales, fix offer</td></tr>
+      </tbody>
+    </table>
+    <div class="callout" style="margin-top:10px"><div>🧾</div><div><b>Compliance (US):</b> FTC — truthful testimonials, no income claims · TCPA — consent checkbox before call/text + DNC honoured + consent logs · CAN-SPAM — postal address + one-click unsubscribe ≤10 business days · ADA — WCAG 2.2 AA + accessibility statement on client builds · Google — no PBN/link schemes; citations + digital PR only · concentration — no client &gt; 20% of revenue.</div></div>
+  </section>
+
+  <!-- ═══════════ PANEL 9 — ASSETS ═══════════ -->
+  <section class="panel" id="panel-assets">
+    <h3>Assets &amp; links — everything that backs this campaign</h3>
+
+    <h4>Google Docs / Sheets (Ariful's Drive)</h4>
+    <div class="links" id="docLinks"></div>
+
+    <h4 style="margin-top:18px">Repo files (branch arena/8ee52aeb-skills · committed)</h4>
+    <div class="links" id="repoLinks"></div>
+
+    <h4 style="margin-top:18px">Contact (client-ready CTA)</h4>
+    <div class="card">
+      <p style="font-size:15px"><b>Ariful Hasan — Rank First Lab</b><br>📞 Call / WhatsApp: <b>+880 1636-548638</b><br>🌐 rankfirstlab.com (verify live status before sharing)</p>
+      <p class="muted" style="margin-top:8px">Note for client-facing use: US businesses may read an overseas number as "overseas agency" — consider a free Google Voice US number (347/917/929) that forwards to the BD line before the first outbound push.</p>
+    </div>
+    <div class="callout" style="margin-top:12px"><div>🔐</div><div><b>Honesty labels:</b> revenue uplifts in the leak reports are illustrative estimates, marked "verify on screen-share" · phone numbers in Sheet were compiled from public records — confirm before dialing · no ranking guarantees anywhere · this dashboard is internal collateral, not legal advice.</div></div>
   </section>
 
   <footer>
-    <b>Sources &amp; method.</b> GitHub REST API via authenticated CLI on 2026-12-01: <code class="inline">search/repositories</code>, <code class="inline">repos/{r}</code>, <code class="inline">releases/latest</code>, <code class="inline">contributors?per_page=1</code>, <code class="inline">stats/participation</code>. Companion documents: <code class="inline">self-hosted-email-campaign-platforms-report.md</code> · <code class="inline">listmonk-vs-mautic-vs-billionmail-deepdive.md</code>. Stars/forks drift continuously — re-run before procurement. Not legal advice: AGPL/commercial licensing review recommended for hosted or white-label use. <b>Built 2026-12-01 · Arena.ai Agent Mode</b>
+    Rank First Lab · Full Campaign Dashboard · compiled 2026-12-02 · status tab + assets refreshed 2026-12-06<br>
+    Source of truth: Google Maps Leads Tracker &amp; Analytics (NYC Spa · 100 Leads) + repo <code>email-campaign-analysis/</code> · point-in-time data — re-verify before acting<br>
+    No outbound has been sent. Nothing here approves outreach.
   </footer>
-</main>
+</div>
+
+<div class="copied" id="toast">Copied ✓</div>
 
 <script>
-/* ================= DATA ================= */
-const PLATFORMS = [
-  {rank:1,name:'knadh/listmonk',url:'https://github.com/knadh/listmonk',stars:24532,share:28.4,vel:9.04,forks:2849,issues:61,contrib:306,health:88,tier:'S',license:'AGPL-3.0',desc:'High-performance self-hosted newsletter & mailing-list manager',release:'v7.0.0-beta.3 · 2026-11-28'},
-  {rank:2,name:'postalserver/postal',url:'https://github.com/postalserver/postal',stars:16992,share:19.7,vel:4.84,forks:1329,issues:97,contrib:56,health:77,tier:'S',license:'MIT',desc:'Open-source mail delivery platform (MTA) — the sending engine',release:'3.5.0 · 2026-11-20'},
-  {rank:3,name:'Billionmail/BillionMail',url:'https://github.com/Billionmail/BillionMail',stars:16517,share:19.1,vel:25.22,forks:1843,issues:262,contrib:18,health:75,tier:'A',license:'AGPL-3.0',desc:'All-in-one: mail server (Postfix/Dovecot/Rspamd) + campaigns',release:'v4.9 · 2025-12-11'},
-  {rank:4,name:'mautic/mautic',url:'https://github.com/mautic/mautic',stars:11149,share:12.9,vel:2.30,forks:3580,issues:393,contrib:535,health:94,tier:'S',license:'GPL-3.0',desc:'Full open-source marketing automation suite',release:'7.2.3 · 2026-11-25'},
-  {rank:5,name:'Mailtrain-org/mailtrain',url:'https://github.com/Mailtrain-org/mailtrain',stars:5747,share:6.7,vel:1.48,forks:706,issues:117,contrib:109,health:61,tier:'B',license:'GPL-3.0',desc:'Self-hosted newsletter app (legacy; no release since 2021)',release:'v2.20210609.0 · 2021-06-09'},
-  {rank:6,name:'dittofeed/dittofeed',url:'https://github.com/dittofeed/dittofeed',stars:3093,share:3.6,vel:2.03,forks:444,issues:75,contrib:31,health:77,tier:'A',license:'MIT',desc:'Open-source customer engagement: journeys across email/SMS/push/WhatsApp/Slack',release:'v0.23.0 · 2025-12-01'},
-  {rank:7,name:'Notifuse/notifuse',url:'https://github.com/Notifuse/notifuse',stars:2314,share:2.7,vel:3.70,forks:245,issues:6,contrib:6,health:69,tier:'A',license:'other',desc:'Modern newsletter + transactional platform · visual MJML editor · Liquid',release:'v45.0 · 2026-11-27'},
-  {rank:8,name:'mettle/sendportal',url:'https://github.com/mettle/sendportal',stars:2194,share:2.5,vel:0.93,forks:474,issues:52,contrib:13,health:64,tier:'A',license:'MIT',desc:'Open-source self-hosted email marketing on Laravel — simple & clean',release:'v4.0.0.1 · 2026-10-22'},
-  {rank:9,name:'marclou/mailcheap',url:'https://github.com/marclou/mailcheap',stars:1802,share:2.1,vel:34.65,forks:458,issues:16,contrib:4,health:51,tier:'C',license:'AGPL-3.0',desc:'Pay-per-email newsletters (SES) · MCP server for AI agents · very new',release:'none tagged'},
-  {rank:10,name:'phpList/phplist3',url:'https://github.com/phpList/phplist3',stars:883,share:1.0,vel:0.21,forks:288,issues:94,contrib:100,health:68,tier:'B',license:'AGPL-3.0',desc:'Veteran open-source email marketing — NGO/gov governance, ACLs, bounces',release:'v3.7.0 · 2026-11-30'},
-  {rank:11,name:'parcelvoy/platform',url:'https://github.com/parcelvoy/platform',stars:539,share:0.6,vel:0.33,forks:108,issues:32,contrib:8,health:52,tier:'B',license:'MIT',desc:'Multi-channel (email/SMS/push) lifecycle marketing, API-first',release:'v2.3.3 · 2025-04-30'},
-  {rank:12,name:'spatie/Mailcoach',url:'https://github.com/spatie/Mailcoach',stars:412,share:0.5,vel:0.16,forks:97,issues:0,contrib:26,health:50,tier:'C',license:'commercial',desc:'Self-hosted list manager for Laravel by Spatie — polished, paid support',release:'10.0.0 · 2026-03-09'},
-  {rank:13,name:'agnitas-org/openemm',url:'https://github.com/agnitas-org/openemm',stars:168,share:0.2,vel:0.06,forks:47,issues:1,contrib:12,health:52,tier:'B',license:'AGPL-3.0',desc:'German on-prem email automation — multi-stage campaigns, autoresponders',release:'26.11.169 · 2026-11-12'}
-];
-
-const FEATURES = {
-  columns:['Campaigns','Visual builder','Journey automation','Segmentation','Open/click analytics','A/B testing','Transactional API','Built-in MTA','Multi-channel'],
-  rows:[
-    {name:'listmonk',vals:['yes','part','no','yes','yes','no','yes','no','part']},
-    {name:'Postal',vals:['no','no','no','no','part','no','yes','yes','no']},
-    {name:'BillionMail',vals:['yes','part','part','yes','yes','no','yes','yes','no']},
-    {name:'Mautic',vals:['yes','yes','yes','yes','yes','yes','yes','no','part']},
-    {name:'Mailtrain',vals:['yes','part','part','yes','yes','part','yes','no','no']},
-    {name:'Dittofeed',vals:['yes','no','yes','yes','yes','no','yes','no','yes']},
-    {name:'Notifuse',vals:['yes','yes','part','yes','yes','no','yes','no','no']},
-    {name:'SendPortal',vals:['yes','no','part','yes','yes','no','part','no','no']},
-    {name:'mailcheap',vals:['yes','part','no','yes','yes','no','yes','no','no']},
-    {name:'phpList',vals:['yes','part','part','yes','yes','no','yes','no','no']},
-    {name:'Parcelvoy',vals:['yes','no','yes','yes','yes','no','yes','no','yes']},
-    {name:'Mailcoach',vals:['yes','no','part','yes','yes','no','part','no','no']},
-    {name:'OpenEMM',vals:['yes','part','yes','yes','yes','part','yes','no','no']}
-  ]
-};
-
-const STRATEGY = [
-  {n:'8.1',t:'Infrastructure & Deliverability — the unskippable foundation',html:'<ul><li><b>Authenticate:</b> SPF (include your sender) + <b>DKIM</b> 2048-bit + <b>DMARC</b> (start <code>p=none</code> → <code>quarantine</code> → <code>reject</code> + <code>rua</code> reports). Add <b>BIMI</b> once DMARC=reject. BillionMail ships SPF/DKIM/Rspamd natively; listmonk/Mautic inherit reputation from your SMTP provider (Postal or SES recommended).</li><li><b>Dedicated IP</b> above ~50k emails/month; shared pools below.</li><li><b>Warm-up 6–8 weeks:</b> 50–100/day to most-engaged → double weekly → full volume week 6–8. Watch Google <b>Postmaster Tools</b> + MS <b>SNDS</b>.</li><li><b>Hard bounces &lt; 2%</b> · <b>complaints &lt; 0.1%</b> · <b>one-click unsubscribe</b> (RFC 8058 <code>List-Unsubscribe-Post</code>) — mandatory under Gmail/Yahoo 2024 bulk-sender rules.</li><li><b>Quarterly hygiene:</b> suppress 12-month-non-engagers; re-permission before delete; double opt-in always.</li><li>Align bounce and From domains; never send From a free mailbox; keep 60/40 text-to-image; always a plain-text part.</li></ul><p style="margin-top:8px;font-size:12px;color:var(--faint)">Tool fit: BillionMail (native) · Postal (IP management + bounce webhooks) · listmonk/Mautic/phpList (provider-side DKIM + hygiene workflows)</p>'},
-  {n:'8.2',t:'List Growth Engine — quality over vanity numbers',html:'<ul><li><b>Lead magnets</b> matched to intent (checklists, benchmarks, calculators) + per-post <b>content upgrades</b>.</li><li>Inline forms beat popups; <b>exit-intent popup</b> with real value converts at 1–3% of visitors.</li><li><b>Double opt-in everywhere</b>; log consent timestamp, source URL, IP (GDPR Art. 7).</li><li><b>Sunset policy:</b> no opens/clicks in 90–120 days → 1 re-engagement email → suppress.</li><li><b>Referral loops:</b> "get 1 month free for 2 invites" — works with listmonk + a landing page; natively-ish in Notifuse/mailcheap.</li><li><b>Never buy or scrape lists.</b> Spam-trap poisoning is effectively irreversible.</li></ul><p style="margin-top:8px;font-size:12px;color:var(--faint)">Tool fit: listmonk (import + segments) · Mautic (forms + landing pages + scoring) · phpList (throttled import at scale)</p>'},
-  {n:'8.3',t:'Segmentation & Personalization — the +101% CTR lever',html:'<ul><li><b>Engagement tiers:</b> opened ≤30d / ≤90d / 365d+ — send hot content to the top, re-permission the rest.</li><li><b>Lifecycle:</b> trial → onboarding → active → at-risk → churned; different message, different cadence.</li><li><b>RFM scoring:</b> Recency × Frequency × Monetary for e-comm; Mautic points or Dittofeed event properties.</li><li><b>Behavioral triggers:</b> pricing-page view +72h, cart value &gt; $X, feature adoption milestones.</li><li>Personalization tokens lift opens +2–5% — but only when the data is clean; <code>{{ .FirstName }}</code> with empty values destroys trust.</li></ul><p style="margin-top:8px;font-size:12px;color:var(--faint)">DMA/Mailchimp data: segmented campaigns ≈ +14% opens, +101% CTR vs. batch blasts. Tool fit: Mautic (points/segments) · Dittofeed/Parcelvoy (events) · listmonk (SQL-like filters)</p>'},
-  {n:'8.4',t:'Campaign Architecture — the six journeys to build first',html:'<ol style="margin:8px 0 0 18px"><li><b>Welcome series</b> (5 emails · day 0/1/3/7/14): deliver magnet → quick win → brand story → soft CTA → preference center.</li><li><b>Onboarding/activation:</b> day-1 value path, day-3 nudge, day-7 use-case spotlight.</li><li><b>Nurture:</b> 60% value / 30% product / 10% ask — weekly rhythm.</li><li><b>Conversion triggers:</b> pricing view +72h · cart abandonment +1h/+24h/+72h · trial day-10/12/14 countdown.</li><li><b>Re-engagement/win-back:</b> 45/90/180-day lapse → "what went wrong?" → offer → sunset.</li><li><b>Advocacy:</b> post-success → review → referral → case study.</li></ol><p style="margin-top:8px;font-size:12px;color:var(--faint)">Tool fit: Mautic (visual canvas, native) · Dittofeed (event-driven journeys) · listmonk (scheduled campaigns to segments) · Notifuse (automation flows, emerging)</p>'},
-  {n:'8.5',t:'Content & Design System — one email, one job',html:'<ul><li><b>One primary CTA</b>; ≤3 secondary links; invert-pyramid copy; skimmable in 3 seconds.</li><li><b>Mobile-first:</b> 600px, single column, ≥16px body, ≥44px buttons.</li><li><b>Subject line ≤ 50 chars</b> — curiosity/specificity &gt; caps-lock clickbait; personalization +2–5%.</li><li><b>Preheader</b> = second subject line; never "View in browser".</li><li><b>Dark-mode safe:</b> transparent PNGs, no pure-black logos; test in Outlook + Gmail dark.</li><li><b>Accessibility:</b> semantic HTML, alt text, WCAG-AA contrast, logical reading order.</li><li>60/40 text:image ratio keeps Gmail/Outlook from clipping and spam-foldering.</li></ul><p style="margin-top:8px;font-size:12px;color:var(--faint)">Tool fit: Notifuse (MJML = renders everywhere) · Mautic (GrapesJS-style builder + themes) · listmonk (hand-rolled HTML templates — most control, most responsibility)</p>'},
-  {n:'8.6',t:'A/B Testing Discipline — significance, not superstition',html:'<ul><li>Test <b>one variable per send</b>; ≥10% of list or ≥1,000 per variant; run until significance (χ² p&lt;0.05), not until a hunch.</li><li>Priority order: <b>1)</b> subject line → <b>2)</b> send time → <b>3)</b> offer/CTA → <b>4)</b> layout → <b>5)</b> from-name.</li><li>Decide on <b>clicks/conversions</b>, never opens (MPP noise).</li><li>listmonk has no native A/B — clone the campaign to two equal segments; Mailtrain/phpList/Mautic split natively.</li><li>Bank learnings in a swipe file: subject → CTR outcome; reuse winners.</li></ul>'},
-  {n:'8.7',t:'Send Time & Frequency — consistency beats cleverness',html:'<ul><li><b>B2B:</b> Tue–Thu 08:00–10:00 local recipient time; <b>B2C:</b> evenings/weekends — then let <b>your</b> per-domain open curves override this.</li><li><b>Weekly</b> beats 4×/month for habit formation; <b>triggered</b> emails beat everything (3–5× revenue/email).</li><li>Sustainability &gt; spikes: a regular slot trains the inbox algorithm and the subscriber.</li><li>Timezone-split sends if your list spans continents (segment by country in all tools above).</li></ul>'},
-  {n:'8.8',t:'Metrics & KPI Stack — the weekly 15-minute review',html:'<ul><li>Track a <b>fixed scorecard</b>: delivered, hard bounce, complaints, CTR, CTOR, unsub, conversions, revenue/1k emails, list growth.</li><li><b>Trend over absolute</b>; segment by engagement tier; compare cohorts (Jan vs. June signups).</li><li>Export via webhooks → PostHog/Matomo (self-hosted) or warehouse; UTMs: <code>utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=YYYY-MM_slug</code>.</li><li>Branded short domain (<code>go.yourbrand.com</code>) — public shorteners are spam-flagged.</li><li>Health review cadence: weekly scorecard · monthly cohort deep-dive · quarterly deliverability audit.</li></ul>'},
-  {n:'8.9',t:'Compliance — GDPR · CAN-SPAM · CASL (the boring stuff that saves you)',html:'<ul><li>Document <b>lawful basis</b> (consent or legitimate interest) + privacy notice at capture; store consent proof (timestamp, source, IP, DOI token).</li><li><b>Honor unsubscribes instantly</b> (deadline: 10 business days CAN-SPAM — aim for immediate); suppression list must survive list imports — verify after every import.</li><li>Footer: real <b>physical address</b>, accurate From/Reply-To, no deceptive subjects.</li><li><b>Transactional vs marketing</b> on different subdomains (<code>mail.</code> vs <code>news.</code>) → separate reputations.</li><li>Test <b>DSR export/delete</b> flows monthly; EU subscribers can demand their data.</li><li>Keep the DOI confirmation email transactional (different rails, always deliverable).</li></ul>'},
-  {n:'8.10',t:'Measurement Stack — self-hosted friendly analytics',html:'<ul><li>Tool-native analytics (opens/clicks) is table stakes; export events via webhook to your own store.</li><li><b>PostHog / Matomo self-hosted</b> for on-site conversion attribution; join with campaign analytics weekly.</li><li>Track <b>revenue per 1,000 subscribers/month</b> as the board-level North Star.</li><li>Cohort decay curve: % of cohort still engaged at 30/60/90 days tells you content quality better than opens.</li><li>Dashboard: one page — deliverability (left) · engagement (middle) · revenue (right). If it takes more than a minute to read, it won\'t be read.</li></ul>'},
-  {n:'8.11',t:'Failure Modes — the six ways teams blow up deliverability',html:'<ol style="margin:8px 0 0 18px"><li>Sending to 6-month-dead addresses → complaints → Spamhaus SBL → months of recovery.</li><li>No plain-text part → Gmail Promotions/spam tab.</li><li>Image-only emails → clipped &amp; blocked → 0 clicks.</li><li>Trusting MPP-inflated opens → wrong segments → wasted sends.</li><li>Importing the same list into two tools → double-mailing → instant unsub spike.</li><li>2014-era table HTML failing Outlook/dark mode → use MJML or tested themes.</li></ol>'}
-];
-
-/* ================= TABS ================= */
-const tabBtns = document.querySelectorAll('.tab-btn');
-const panels = {overview:'panel-overview',rankings:'panel-rankings',matrix:'panel-matrix',analytics:'panel-analytics',strategy:'panel-strategy',roadmap:'panel-roadmap'};
-const animated = new Set();
-
-function activateTab(name){
-  tabBtns.forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});
-  Object.entries(panels).forEach(([k,id])=>{document.getElementById(id).classList.toggle('active',k===name);});
-  if(name==='analytics' && !animated.has('analytics')){animateCharts();animated.add('analytics');}
-  if(name==='rankings' && !animated.has('rankings')){requestAnimationFrame(()=>{document.querySelectorAll('#leagueBody .mini-bar i').forEach(el=>el.style.width=el.dataset.w+'%');});animated.add('rankings');}
-}
-tabBtns.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
-
-/* ================= LEAGUE TABLE ================= */
-const tbody = document.getElementById('leagueBody');
-const maxStars = Math.max(...PLATFORMS.map(p=>p.stars));
-let state = {sort:'rank',dir:1,q:'',license:'',tier:''};
-
-function licBucket(l){
-  if(l==='MIT')return 'MIT';
-  if(l.startsWith('AGPL'))return 'AGPL-3.0';
-  if(l.startsWith('GPL'))return 'GPL-3.0';
-  if(l==='commercial')return 'commercial';
-  return 'other';
-}
-function renderLeague(){
-  let rows = PLATFORMS.filter(p=>{
-    const q = state.q.toLowerCase();
-    const okQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
-    const okL = !state.license || licBucket(p.license)===state.license;
-    const okT = !state.tier || p.tier===state.tier;
-    return okQ && okL && okT;
-  });
-  rows.sort((a,b)=>{
-    const k = state.sort;
-    const av = a[k], bv = b[k];
-    if(typeof av === 'string') return state.dir * av.localeCompare(bv);
-    return state.dir * (av - bv);
-  });
-  tbody.innerHTML = rows.map(p=>`
-    <tr>
-      <td class="mono">${p.rank}</td>
-      <td class="repo"><a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}</a><small>${p.desc}</small></td>
-      <td class="mono bar-cell">${p.stars.toLocaleString()}<div class="mini-bar"><i data-w="${Math.round(100*p.stars/maxStars)}"></i></div></td>
-      <td class="mono">${p.share}%</td>
-      <td class="mono">${p.vel.toFixed(2)}</td>
-      <td class="mono">${p.forks.toLocaleString()}</td>
-      <td class="mono">${p.issues}</td>
-      <td class="mono">${p.contrib}</td>
-      <td class="mono" style="color:${p.health>=80?'var(--green)':p.health>=65?'var(--amber)':'var(--red)'};font-weight:700">${p.health}</td>
-      <td><span class="pill t-${p.tier}">${p.tier}</span></td>
-    </tr>`).join('');
-  document.getElementById('rowCount').textContent = `${rows.length} of ${PLATFORMS.length} shown`;
-  requestAnimationFrame(()=>{document.querySelectorAll('#leagueBody .mini-bar i').forEach(el=>el.style.width=el.dataset.w+'%');});
-}
-document.querySelectorAll('#league th[data-sort]').forEach(th=>{
-  th.addEventListener('click',()=>{
-    const k = th.dataset.sort;
-    if(state.sort===k){state.dir*=-1;}else{state.sort=k;state.dir= k==='name'||k==='tier'?1:-1; if(k==='rank')state.dir=1;}
-    document.querySelectorAll('#league th .arr').forEach(a=>a.textContent='');
-    th.querySelector('.arr').textContent = state.dir===1?' ▲':' ▼';
-    renderLeague();
+// Tabs
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn'); if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+});
+// Lead filter (Class A + B tables)
+const filter = document.getElementById('leadFilter');
+filter && filter.addEventListener('input', () => {
+  const q = filter.value.trim().toLowerCase();
+  document.querySelectorAll('#classA tbody tr, #classB tbody tr').forEach(tr => {
+    tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? '' : 'none';
   });
 });
-document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;renderLeague();});
-document.getElementById('licFilter').addEventListener('change',e=>{state.license=e.target.value;renderLeague();});
-document.getElementById('tierFilter').addEventListener('change',e=>{state.tier=e.target.value;renderLeague();});
-
-/* ================= FEATURE MATRIX ================= */
-const SYM = {yes:'<span class="yes">✓</span>',part:'<span class="part">◐</span>',no:'<span class="no">—</span>'};
-document.getElementById('matrixBody').innerHTML = FEATURES.rows.map(r=>`
-  <tr><td><b>${r.name}</b></td>${r.vals.map(v=>`<td>${SYM[v]}</td>`).join('')}</tr>`).join('');
-
-/* ================= ANALYTICS CHARTS ================= */
-function barChart(elId, items, max, cls, fmt){
-  const el = document.getElementById(elId);
-  el.innerHTML = items.map(i=>`
-    <div class="hrow"><div class="lbl" title="${i.name}">${i.name}</div>
-      <div class="track"><div class="fill ${cls}" data-w="${Math.max(1.5,Math.round(100*i.value/max))}"></div></div>
-      <div class="val">${fmt(i.value)}</div></div>`).join('');
+// Copy-to-clipboard for script blocks
+function copyText(btn){
+  const card = btn.closest('.card');
+  const text = card.querySelector('p').innerText;
+  navigator.clipboard && navigator.clipboard.writeText(text).then(showToast);
 }
-const byStars=[...PLATFORMS].sort((a,b)=>b.stars-a.stars).slice(0,13).map(p=>({name:p.name.split('/')[1],value:p.stars}));
-const byVel=[...PLATFORMS].sort((a,b)=>b.vel-a.vel).map(p=>({name:p.name.split('/')[1],value:p.vel}));
-const byContrib=[...PLATFORMS].sort((a,b)=>b.contrib-a.contrib).map(p=>({name:p.name.split('/')[1],value:p.contrib}));
-const byFork=[...PLATFORMS].sort((a,b)=>(b.forks/b.stars)-(a.forks/a.stars)).map(p=>({name:p.name.split('/')[1],value:+(100*p.forks/p.stars).toFixed(1)}));
-const maxFork=Math.max(...byFork.map(i=>i.value));
-
-function animateCharts(){
-  document.querySelectorAll('#panel-analytics .fill').forEach(el=>el.style.width=el.dataset.w+'%');
-  document.querySelectorAll('#chartHealth .health-fill').forEach(el=>el.style.width=el.dataset.w+'%');
+function showToast(){ const t = document.getElementById('toast'); t.style.display='block'; setTimeout(()=>t.style.display='none', 1600); }
+// Link sets
+const DOCS = [
+  {t:'Site × Campaign Readiness Report (2026-12-03) — NOT READY TO SEND', u:'https://docs.google.com/document/d/1LH0qXhhd3pbrvZjhURkctYBQeKf7qJllpWv7csZQ_ck/edit', s:'GOOGLE DOC · live-verified P0 blockers + fix order'},
+  {t:'DNS & Email Auth Guide — parking NS → SPF/DKIM/DMARC', u:'https://docs.google.com/document/d/15gmheLmWnxNAlPBd56DOM56x0enMdhoM_gzaW2XgiAA/edit', s:'GOOGLE DOC · runbook + warmup ramp 15→50/day'},
+  {t:'Professional Offer Letters & Client Onboarding Strategy', u:'https://docs.google.com/document/d/1bKvtSxQfi-d4ETDFCQU-8kKJh5b6WZ0sJFnWRemKnic/edit', s:'GOOGLE DOC · OL-1..OL-6 · problem→solution→path · Day 0–90'},
+  {t:'Proposal & Onboarding Plan — 3pp branded PDF', u:'https://drive.google.com/file/d/1Y2KOkHOpmlYfo4s6m3yMKaJefPaXmLf8/view', s:'PDF · client-facing, print-ready, fill PROSPECT{} to personalise'},
+  {t:'MS Studio — Production Delivery Sheet', u:'https://docs.google.com/document/d/1Co_rJlfpzYc5CurhRqYi387gXcq46wxXkwx52l3qmFA/edit', s:'GOOGLE DOC · 5-cut motion pack, measured specs, rights position'},
+  {t:'MS Studio — YouTube Upload Package', u:'https://docs.google.com/document/d/16L1lnWzVvSt-j9mzwMFIBAUN4tV5XnVinkSijsf-kwM/edit', s:'GOOGLE DOC · titles, descriptions, tags, publishing order'},
+  {t:'Rank First Lab — Full Cold Mail Process (local page)', u:'./cold-mail-process.html', s:'HTML · 8 stages end to end, visual walkthrough'},
+  {t:'Site × Campaign Readiness Report (2026-12-03) — NOT READY TO SEND', u:'https://docs.google.com/document/d/1LH0qXhhd3pbrvZjhURkctYBQeKf7qJllpWv7csZQ_ck/edit', s:'GOOGLE DOC · live-verified P0 blockers + fix order'},
+  {t:'DNS & Email Auth Guide — parking NS → SPF/DKIM/DMARC', u:'https://docs.google.com/document/d/15gmheLmWnxNAlPBd56DOM56x0enMdhoM_gzaW2XgiAA/edit', s:'GOOGLE DOC · runbook + warmup ramp 15→50/day'},
+  {t:'Professional Offer Letters & Client Onboarding Strategy', u:'https://docs.google.com/document/d/1bKvtSxQfi-d4ETDFCQU-8kKJh5b6WZ0sJFnWRemKnic/edit', s:'GOOGLE DOC · OL-1..OL-6 · problem→solution→path · Day 0–90'},
+  {t:'Campaign Dashboard — live tracker sheet', u:'https://docs.google.com/spreadsheets/d/1sg_8EpgQD_hgxaP3N9qLEM9QdsDa-51b9xSCsql7XcY/edit', s:'GOOGLE SHEET · 8 tabs · Links & Contact rows 50–64'},
+  {t:'NYC Spa Website Audit & Offers — master Google Doc', u:'https://docs.google.com/document/d/15ZNiR3qu9ZWMhZ3o9--MwYcWCQsDf7LX1mYgaJLC-aQ/edit', s:'GOOGLE DOC · full audit + offers + scripts'},
+  {t:'Tracker Sheet — "Website Audit & Offers" tab', u:'https://docs.google.com/spreadsheets/d/1DREXiMwhv3ySlZOu4-O4H7dbOKeaNwrmpoW2ZNV0EC4/edit', s:'GOOGLE SHEET · leads classed A/B/D + offer ladder'},
+  {t:'Leak Report — Gem & Rose (Flushing, 4.9★/123)', u:'https://docs.google.com/document/d/1uSc9I0DSDcrEJPtKcC3zl3ioWVrKqdFV_wSMNhfUQus/edit', s:'GOOGLE DOC · $4.5–6.5k rebuild'},
+  {t:'Leak Report — Laser Focus NY (SI, 5.0★/76)', u:'https://docs.google.com/document/d/1whugATid9XBX6U7gHOoD8XPcK49zHtACDvLJY5trY7w/edit', s:'GOOGLE DOC · $5k rebuild'},
+  {t:'Leak Report — Get Well Soon Spa (SI, 5.0★/33)', u:'https://docs.google.com/document/d/1R9-uXVayoRcLgmFymA9ZYYqDx0uEq86T7VM-Rywi-zc/edit', s:'GOOGLE DOC · $4.5k rebuild'},
+  {t:'Leak Report — Seven Beauty Spa (Little Neck, 5.0★/1)', u:'https://docs.google.com/document/d/1ETB91sl2G0xgJWPfJlHCMioyRMRcYFfBo6J3JxzXFAU/edit', s:'GOOGLE DOC · $4.5–5k rebuild'},
+  {t:'Leak Report — Bikini Bar and Spa (Sprfd Gdns, 5.0★/8)', u:'https://docs.google.com/document/d/1eWet0GejlhTx3gdcj3JDYlxB8CUgNRbDknJoO-oV4rk/edit', s:'GOOGLE DOC · $4.5k · URGENT (Booksy search redirect)'}
+];
+const REPO = [
+  {t:'cold-mail-process.html', u:'./cold-mail-process.html', s:'HTML · FULL cold mail process, 8 stages end to end'},
+  {t:'rank-first-lab-proposal-pack.pdf', u:'./rank-first-lab-proposal-pack.pdf', s:'PDF · 3-page client proposal + onboarding plan (print/send-ready)'},
+  {t:'nyc-spa-website-audit-and-offers.md', u:'./nyc-spa-website-audit-and-offers.md', s:'REPO · full audit (source for master Doc)'},
+  {t:'rank-first-lab-2026-strategy-suite.md', u:'./rank-first-lab-2026-strategy-suite.md', s:'REPO · 6 pillars · Q1–Q4 roadmap · KPI tree · budget'},
+  {t:'rank-first-lab-100-to-10-runbook.md', u:'./rank-first-lab-100-to-10-runbook.md', s:'REPO · funnel math · quotas · verification SOP'},
+  {t:'rank-first-lab-growth-brief.md', u:'./rank-first-lab-growth-brief.md', s:'REPO · positioning · 30/60/90 · 90-day scorecard'},
+  {t:'rank-first-lab-sales-playbook.md', u:'./rank-first-lab-sales-playbook.md', s:'REPO · PROOF script · 12 objections · delivery spine'},
+  {t:'email-campaigns-2026-usa-market-and-targeting.md', u:'./email-campaigns-2026-usa-market-and-targeting.md', s:'REPO · USA market intelligence + targets'},
+  {t:'email-campaign-automation-workflow.md', u:'./email-campaign-automation-workflow.md', s:'REPO · capture→decide→send→listen→improve spec'},
+  {t:'listmonk-vs-mautic-vs-billionmail-deepdive.md', u:'./listmonk-vs-mautic-vs-billionmail-deepdive.md', s:'REPO · install + cost deep dive'},
+  {t:'self-hosted-email-campaign-dashboard.html', u:'./self-hosted-email-campaign-dashboard.html', s:'REPO · interactive email-platform dashboard'},
+  {t:'self-hosted-email-campaign-platforms-report.md', u:'./self-hosted-email-campaign-platforms-report.md', s:'REPO · GitHub intelligence report'},
+  {t:'workflow-runner/prospects.mjs', u:'./workflow-runner/prospects.mjs', s:'REPO · prospect scorer/verifier (node)'},
+  {t:'leak-reports/README.md', u:'./leak-reports/README.md', s:'REPO · leak report index + links'}
+];
+function renderLinks(id, list){
+  document.getElementById(id).innerHTML = list.map(x =>
+    `<a class="linkcard" href="${x.u}" target="_blank" rel="noopener"><small>${x.s}</small><span>${x.t}</span></a>`).join('');
 }
-barChart('chartStars',byStars,Math.max(...byStars.map(i=>i.value)),'fill-amber',v=>v.toLocaleString());
-barChart('chartVelocity',byVel,Math.max(...byVel.map(i=>i.value)),'fill-sky',v=>v.toFixed(2)+' ★');
-barChart('chartContrib',byContrib,Math.max(...byContrib.map(i=>i.value)),'fill-green',v=>v.toLocaleString());
-barChart('chartForkRatio',byFork,maxFork,'fill-violet',v=>v.toFixed(1)+'%');
-
-const healthSorted=[...PLATFORMS].sort((a,b)=>b.health-a.health);
-document.getElementById('chartHealth').innerHTML = healthSorted.map(p=>`
-  <div class="health-row"><div class="lbl" title="${p.name}" style="color:var(--muted)">${p.name.split('/')[1]}</div>
-    <div class="health-track"><div class="health-fill" data-w="${p.health}" style="background:${p.health>=80?'linear-gradient(90deg,#22b573,#3ddc97)':p.health>=65?'linear-gradient(90deg,#d9a13b,#f5b83d)':'linear-gradient(90deg,#e05252,#ff8a8a)'}">${p.health}</div></div>
-    <div class="val mono" style="font-size:12px;color:${p.health>=80?'var(--green)':p.health>=65?'var(--amber)':'var(--red)'}">${p.health}/100</div></div>`).join('');
-
-/* ================= STRATEGY ACCORDION ================= */
-const acc = document.getElementById('strategyAcc');
-acc.innerHTML = STRATEGY.map((s,i)=>`
-  <div class="acc${i===0?' open':''}">
-    <button class="acc-head" aria-expanded="${i===0}"><span class="num">${s.n}</span>${s.t}<span class="chev">▶</span></button>
-    <div class="acc-body">${s.html}</div>
-  </div>`).join('');
-acc.querySelectorAll('.acc-head').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const box = btn.closest('.acc');
-    box.classList.toggle('open');
-    btn.setAttribute('aria-expanded',box.classList.contains('open'));
-  });
-});
-
-/* ================= ANIMATED COUNTERS ================= */
-const counters = document.querySelectorAll('[data-count]');
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(!entry.isIntersecting) return;
-    const el = entry.target, target = +el.dataset.count, dur = 1400, t0 = performance.now();
-    const tick = now=>{
-      const p = Math.min(1,(now-t0)/dur), e = 1-Math.pow(2,-8*p);
-      el.textContent = Math.round(target*e).toLocaleString();
-      if(p<1) requestAnimationFrame(tick); else el.textContent = target.toLocaleString();
-    };
-    requestAnimationFrame(tick);
-    io.unobserve(el);
-  });
-},{threshold:.6});
-counters.forEach(c=>io.observe(c));
-
-/* initial renders */
-renderLeague();
-document.querySelector('#league th[data-sort="rank"] .arr').textContent=' ▲';
+renderLinks('docLinks', DOCS);
+renderLinks('repoLinks', REPO);
+renderLinks('leakLinks', DOCS.slice(2));
 </script>
 </body>
 </html>
