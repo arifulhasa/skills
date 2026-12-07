@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Email Send Setup — Rank First Lab</title>
+<style>
+  :root{
+    --ink:#1d1d1d; --soft:#5a524d; --terra:#b4552d; --terra-d:#8f4020;
+    --cream:#fdf6ef; --paper:#fffdfa; --line:#e7d5c8; --band:#f4e4d6;
+    --stop:#a8321f; --go:#2f6b3c; --warn:#9c6a12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Georgia,"Times New Roman",serif; background:#efe7df; color:var(--ink);
+    line-height:1.65; padding:32px 16px; -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 2px 40px rgba(60,35,20,.13);border-top:5px solid var(--terra)}
+
+  header{padding:40px 54px 28px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:12px}
+  h1{font-size:31px;font-weight:normal;line-height:1.2;letter-spacing:-.015em;margin-bottom:10px}
+  h1 em{color:var(--terra);font-style:normal}
+  .sub{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--soft);line-height:1.8}
+
+  main{padding:36px 54px 48px}
+
+  .blockers{border:1px solid var(--stop);background:#fdf3f1;padding:24px 26px;margin-bottom:36px}
+  .blockers h2{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--stop);margin-bottom:14px;font-weight:700;
+  }
+  .blockers ol{list-style:none;counter-reset:b}
+  .blockers li{
+    counter-increment:b;display:grid;grid-template-columns:26px 1fr;gap:14px;
+    padding:11px 0;border-top:1px solid #f0d5cf;font-size:14.5px;
+  }
+  .blockers li:first-child{border-top:none;padding-top:0}
+  .blockers li::before{
+    content:counter(b);font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;
+    font-weight:700;color:#fff;background:var(--stop);border-radius:50%;
+    width:22px;height:22px;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .blockers b{font-weight:600}
+  .blockers .why{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--soft);display:block;margin-top:2px}
+
+  h2.sec{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--terra);font-weight:700;margin:38px 0 6px;
+    padding-bottom:8px;border-bottom:2px solid var(--line);
+  }
+  h2.sec span{float:right;color:#b9a99c;letter-spacing:.06em;font-weight:400;font-size:10px}
+  h2.sec:first-of-type{margin-top:0}
+
+  h3{font-size:16.5px;font-weight:normal;margin:24px 0 8px;letter-spacing:-.005em}
+  p{margin-bottom:13px;font-size:14.5px}
+  p.small{font-size:13px;color:var(--soft)}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:13px}
+  th{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;letter-spacing:.11em;
+    text-transform:uppercase;text-align:left;color:var(--soft);font-weight:600;
+    padding:8px 10px;border-bottom:1px solid var(--ink);background:var(--cream);
+  }
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.mono,code{
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;
+    background:var(--cream);padding:1px 5px;border-radius:2px;
+  }
+  code{color:var(--terra-d)}
+
+  pre{
+    background:#241f1b;color:#f0e6dc;padding:16px 18px;overflow-x:auto;
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;line-height:1.85;
+    margin:12px 0 18px;border-radius:2px;
+  }
+  pre .c{color:#9c8d80}
+  pre .k{color:#e8a87c}
+
+  .callout{
+    background:var(--cream);border-left:3px solid var(--terra);padding:16px 20px;
+    margin:18px 0;font-size:14px;
+  }
+  .callout b{color:var(--terra-d)}
+  .callout.warn{border-left-color:var(--warn);background:#fdf8ed}
+  .callout.go{border-left-color:var(--go);background:#f2f7f3}
+
+  .steps{list-style:none;counter-reset:s;margin:16px 0}
+  .steps>li{
+    counter-increment:s;position:relative;padding:0 0 20px 44px;
+    border-left:1px solid var(--line);margin-left:13px;
+  }
+  .steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+  .steps>li::before{
+    content:counter(s);position:absolute;left:-13px;top:0;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:700;
+    color:#fff;background:var(--terra);border-radius:50%;width:26px;height:26px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps h4{font-size:15px;font-weight:600;margin-bottom:5px;padding-top:2px;
+    font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+  .steps p{font-size:14px;margin-bottom:7px}
+  .steps p:last-child{margin-bottom:0}
+
+  .chip{
+    display:inline-block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:9px;
+    letter-spacing:.11em;text-transform:uppercase;padding:3px 8px;border-radius:2px;
+    vertical-align:middle;margin-left:6px;
+  }
+  .chip.block{background:#fbe4e0;color:var(--stop)}
+  .chip.ok{background:#e3f0e6;color:var(--go)}
+  .chip.todo{background:#fbf0da;color:var(--warn)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .card{border:1px solid var(--line);padding:16px 18px;background:#fff}
+  .card h4{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+  .card p{font-size:13px;margin-bottom:0}
+
+  .checklist{list-style:none;margin:10px 0}
+  .checklist li{padding:7px 0 7px 26px;position:relative;font-size:14px;border-bottom:1px dotted var(--line)}
+  .checklist li:last-child{border-bottom:none}
+  .checklist li::before{
+    content:"☐";position:absolute;left:0;top:6px;color:var(--terra);font-size:15px;
+  }
+
+  footer{background:var(--band);padding:18px 54px;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:9.5px;color:#6b5a4e;line-height:1.8}
+  footer b{color:var(--ink)}
+
+  @media print{body{background:#fff;padding:0}.sheet{box-shadow:none}}
+  @media(max-width:660px){
+    header,main{padding-left:24px;padding-right:24px}
+    .grid2{grid-template-columns:1fr}
+    h1{font-size:24px}
+    footer{padding:16px 24px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="kicker">Rank First Lab · Internal · Send readiness</div>
+  <h1>Cold Email Send Setup<br><em>the honest version</em></h1>
+  <div class="sub">
+    Prepared 1 December 2026 · Batch #1: 8 verified addresses<br>
+    Governed by <code>EMAIL-POLICY.md</code> §B · Nothing here has been executed
+  </div>
+</header>
+
+<main>
+
+  <div class="blockers">
+    <h2>Three things block the first send</h2>
+    <ol>
+      <li>
+        <b>No postal address.</b>
+        <span class="why">CAN-SPAM requires a real physical mailing address in every commercial email. The offer letter has a placeholder. Sending without it is a compliance violation on email one — not a technicality, and not something I can invent for you.</span>
+      </li>
+      <li>
+        <b>No sending subdomain, and no SPF / DKIM / DMARC.</b>
+        <span class="why">Policy hard rule #7: never send from the root domain. Right now there is nothing to send from that wouldn't land in spam or damage <code>rankfirstlab.com</code> permanently.</span>
+      </li>
+      <li>
+        <b>The domain is cold.</b>
+        <span class="why">A brand-new sending domain that emits 8 emails on day one looks identical to a spammer's opening move. It needs 14 days of warming before it carries anything that matters.</span>
+      </li>
+    </ol>
+  </div>
+
+  <h2 class="sec">Step 1 <span>Day 0 · 40 minutes</span></h2>
+  <h3>Choose the sending identity</h3>
+  <p>
+    Two options. They are not equal, and the choice affects deliverability for years.
+  </p>
+
+  <table>
+    <tr><th>Option</th><th>Example</th><th>Verdict</th></tr>
+    <tr>
+      <td><b>Subdomain of the root</b></td>
+      <td class="mono">mail.rankfirstlab.com</td>
+      <td>Simplest. Free. Sharing reputation with the root is the tradeoff — a spam complaint pollutes your main domain slightly.</td>
+    </tr>
+    <tr>
+      <td><b>Separate lookalike domain</b></td>
+      <td class="mono">rankfirstlab.co</td>
+      <td><b>Recommended.</b> Total isolation. If it burns, the root domain is untouched. About $12/year.</td>
+    </tr>
+  </table>
+
+  <div class="callout warn">
+    <b>Do not use the free Gmail account.</b> Cold outreach from a personal <code>@gmail.com</code> address gets the account restricted fast, and Google's limits are invisible until they hit you. Use Google Workspace on the domain — $7/user/month — with a mailbox you control.
+  </div>
+
+  <h2 class="sec">Step 2 <span>Day 0 · DNS</span></h2>
+  <h3>Four records, in this order</h3>
+
+  <ol class="steps">
+    <li>
+      <h4>SPF — one record, never two</h4>
+      <p>One TXT record on the sending domain. Two SPF records break the check entirely.</p>
+      <pre>Type: TXT
+Host: @
+Value: v=spf1 include:_spf.google.com ~all</pre>
+      <p class="small"><code>~all</code> is soft fail. Change to <code>-all</code> only after two weeks of clean sending.</p>
+    </li>
+    <li>
+      <h4>DKIM — 2048-bit, and verify it is actually signing</h4>
+      <p>Google Workspace: Admin console → Apps → Google Workspace → Gmail → Authenticate email. Generate the key, then publish the TXT record it gives you at <code>google._domainkey</code>.</p>
+      <p class="small">Not a 1024-bit key. Not "it's in the admin panel somewhere." You verify by sending a test to a Gmail address and reading <code>Authentication-Results</code> in the headers. If it does not say <code>dkim=pass</code>, it is not working.</p>
+    </li>
+    <li>
+      <h4>DMARC — start permissive, tighten later</h4>
+      <pre>Type: TXT
+Host: _dmarc
+Value: v=DMARC1; p=none; rua=mailto:dmarc@rankfirstlab.com; pct=100; fo=1</pre>
+      <p class="small"><code>p=none</code> for the first 30 days while you collect reports. Then move to <code>p=quarantine</code>. Jumping straight to reject on a new domain will eat your own mail.</p>
+    </li>
+    <li>
+      <h4>Return-Path / custom MAIL FROM</h4>
+      <p>Optional but it aligns the bounce domain with the sending domain, which improves DMARC alignment. Most registrars let you set a CNAME for this. Skip it if it is confusing — SPF, DKIM, and DMARC are the ones that matter.</p>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <b>Verify before you warm.</b> Send one email from the new mailbox to <code>check-auth@verifier.port25.com</code>. You get an automated reply with a full authentication report. You need SPF, DKIM, and DMARC all showing <code>pass</code> before anything else happens. If one fails, fix it now — this takes ten minutes and saves a month.
+  </div>
+
+  <h2 class="sec">Step 3 <span>Day 1–14 · Warming</span></h2>
+  <h3>The 15 → 50 schedule</h3>
+  <p>
+    Policy allows 50/day per mailbox. That is a ceiling reached after warming, not a starting number.
+    This schedule sends to real humans who might reply — it does not use warm-up networks, which
+    inflate metrics without building genuine reputation.
+  </p>
+
+  <table>
+    <tr><th>Days</th><th>Cold sends/day</th><th>What else</th></tr>
+    <tr><td>1–3</td><td><b>3</b></td><td>Send 5–8 normal emails to real contacts you know. Reply to things. Make the mailbox look like a person.</td></tr>
+    <tr><td>4–6</td><td><b>6</b></td><td>Same. If any cold email bounces, stop and fix the address before continuing.</td></tr>
+    <tr><td>7–9</td><td><b>10</b></td><td>Check Google Postmaster Tools. Spam rate must stay under 0.1%.</td></tr>
+    <tr><td>10–12</td><td><b>15</b></td><td>First real checkpoint. If reputation is <b>Low</b> in Postmaster Tools, hold at 10.</td></tr>
+    <tr><td>13–14</td><td><b>20</b></td><td>Only if everything above is clean.</td></tr>
+    <tr><td>15+</td><td><b>up to 50</b></td><td>Add roughly 10/day per week. Any spam complaint resets you down a level.</td></tr>
+  </table>
+
+  <div class="callout go">
+    <b>The batch is 8 addresses.</b> You do not need 50/day for this batch. You need 2–3 per day for three days, spread across the warming window. Send 8 emails in one hour on a cold domain and you have spent two weeks of warming on nothing.
+  </div>
+
+  <h2 class="sec">Step 4 <span>Before each mailbox send</span></h2>
+  <h3>The pre-flight check</h3>
+  <ul class="checklist">
+    <li>Site opened <b>today</b> — the leak is still true, not last month's finding</li>
+    <li>Email address confirmed current on the business's own contact page</li>
+    <li>Business still trading (Boutique Spa was only incorporated Jan 2025)</li>
+    <li>Postal address present in the footer</li>
+    <li>Opt-out line present — reply STOP, honoured same day</li>
+    <li><b>One</b> link maximum, <b>no</b> attachments, <b>no</b> tracking pixel</li>
+    <li>Written per recipient — no merge-field look, no identical body across two sends</li>
+    <li>Suppression list checked against this address</li>
+  </ul>
+
+  <h2 class="sec">Step 5 <span>Infrastructure</span></h2>
+  <h3>Where the sends actually happen</h3>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Permitted</h4>
+      <p>Google Workspace web interface, or a plain SMTP client. You write each message. You press send. The human is the send authority.</p>
+    </div>
+    <div class="card">
+      <h4>Prohibited</h4>
+      <p>The <code>workflow-runner</code> automation engine. It is built for opted-in lifecycle mail and is bearer-auth gated for that reason. Policy §B hard rule #3: never automate the cold sequence's sending.</p>
+    </div>
+  </div>
+
+  <p class="small">
+    Drafting assistance is allowed. A human reviewing and sending each message is what makes this
+    individual outreach rather than a broadcast. That distinction is the entire reason §B exists.
+  </p>
+
+  <h2 class="sec">Step 6 <span>Suppression</span></h2>
+  <h3>The list that must exist before email one</h3>
+  <p>
+    A single plain file is enough. It needs to exist <b>before</b> the first send, not after the first complaint.
+  </p>
+
+  <table>
+    <tr><th>Trigger</th><th>Action</th><th>Timing</th></tr>
+    <tr><td>Reply containing STOP / unsubscribe / "not interested"</td><td>Add address, never contact again on any channel</td><td>Same day</td></tr>
+    <tr><td>Spam complaint</td><td>Add address + the whole domain</td><td>Immediately</td></tr>
+    <tr><td>Hard bounce</td><td>Add address, do not retry</td><td>Immediately</td></tr>
+    <tr><td>Any hint of annoyance</td><td>Add address</td><td>Same day</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <b>Reply STOP means STOP everywhere.</b> Not "STOP for email but keep the phone number in the sheet." Policy §B hard rule #4 is explicit: any channel. Mark the row in the Google Sheet as suppressed, not deleted — you need the record that you honoured it.
+  </div>
+
+  <h2 class="sec">What this costs</h2>
+  <table>
+    <tr><th>Item</th><th>Cost</th><th>Notes</th></tr>
+    <tr><td>Lookalike domain</td><td>$12 / year</td><td>Or $0 if using a subdomain</td></tr>
+    <tr><td>Google Workspace</td><td>$7 / month</td><td>One mailbox is enough for batch #1</td></tr>
+    <tr><td>Total to first send</td><td><b>~$19</b></td><td>Plus 14 days of calendar time</td></tr>
+  </table>
+
+  <h2 class="sec">Realistic expectations</h2>
+  <p>
+    From <code>rank-first-lab-offer-letter-playbook.md</code>, the honest funnel:
+    100 sends → 45 opens → 8–10 replies → 5–8 calls → 1–3 pilots → 1–2 clients.
+  </p>
+  <p>
+    Eight emails is not a campaign. It is a test. Realistically: 3–4 opens, possibly one reply.
+    That reply is worth more than the other seven combined, because it tells you whether the
+    message lands. <b>Do not judge the offer on eight sends.</b> Judge the copy, then scale the channel
+    that produced a reply.
+  </p>
+
+  <div class="callout">
+    <b>What I would actually do.</b> Send the eight, then call Alice Beauty Spa and Boutique Spa —
+    the two businesses that genuinely have no website. Those two need the service most and have
+    no email at all. A phone call is the correct channel for them, and it costs nothing but ten minutes.
+  </div>
+
+  <h2 class="sec">Ready to send when</h2>
+  <ul class="checklist">
+    <li>Postal address supplied by you and placed in the footer</li>
+    <li>Sending domain or subdomain registered</li>
+    <li>SPF, DKIM, DMARC all showing <code>pass</code> on a real test</li>
+    <li>14 days of warming completed without a bounce or complaint</li>
+    <li>Suppression file exists</li>
+    <li>Each of the 8 sites re-opened on the day of sending</li>
+    <li>You have written the words <b>"send batch #1"</b></li>
+  </ul>
+
+</main>
+
+<footer>
+  <b>Rank First Lab</b> · Internal setup document · Prepared 1 December 2026<br>
+  Nothing in this document has been executed. No domain registered, no DNS changed, no email sent.
+  Steps 1–3 require your accounts and your postal address; they cannot be completed on your behalf.
+</footer>
+
+</div>
+</body>
+</html>
