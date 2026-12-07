@@ -10,12 +10,28 @@ pilot · owner sign-off (spec "Execution authority").
 
 ```bash
 node workflow.mjs demo        # end-to-end simulated pipeline
-node workflow.mjs serve       # HTTP API on 0.0.0.0:8787 (PORT to override)
+node workflow.mjs serve       # HTTP API on 127.0.0.1:8787 (loopback only)
 node workflow.mjs scorecard   # print scorecard from persisted state
 node workflow.mjs reset       # wipe state
 ```
 
 State: `$WORKFLOW_DATA_DIR/state.json` (default `/tmp/rfl-workflow-demo/state.json`).
+
+## Auth & binding (hardened 2026-12-06)
+
+Every route except `/health` requires a bearer token:
+
+```bash
+export WORKFLOW_API_TOKEN="$(openssl rand -hex 24)"   # or let it autogenerate at boot
+node workflow.mjs serve
+curl -H "Authorization: Bearer $WORKFLOW_API_TOKEN" http://127.0.0.1:8787/v1/scorecard
+```
+
+- Unset token → one is generated at boot and printed once. There is no default password.
+- The server binds **127.0.0.1** by default. `WORKFLOW_BIND=0.0.0.0` is opt-in and warns loudly.
+- **Do not expose this API to the public internet.** No TLS, and it holds consent records.
+  Behind a reverse proxy that terminates TLS and auth, or not at all.
+- Verified: no token → 401 · wrong token → 401 · correct token → 200 · `/health` → 200.
 
 ## What it enforces (per spec)
 
