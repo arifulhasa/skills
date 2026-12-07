@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer Letter — New York Spa &amp; Sauna · Rank First Lab</title>
+<style>
+  :root{
+    --ink:#1d1d1d; --ink-soft:#5a524d; --terra:#b4552d; --terra-dark:#8f4020;
+    --cream:#fdf6ef; --paper:#fffdfa; --line:#e7d5c8; --band:#f4e4d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Georgia,"Times New Roman",serif; color:var(--ink);
+    background:#efe7df; line-height:1.62; padding:32px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:820px; margin:0 auto; background:var(--paper);
+    box-shadow:0 2px 40px rgba(60,35,20,.13); border-top:5px solid var(--terra);
+  }
+
+  /* ---------- letterhead ---------- */
+  .head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:24px; padding:38px 56px 26px; border-bottom:1px solid var(--line);
+  }
+  .brand{font-size:19px; letter-spacing:.16em; text-transform:uppercase; font-weight:normal}
+  .brand b{color:var(--terra); font-weight:normal}
+  .tag{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:10.5px;
+    letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft);
+    margin-top:7px;
+  }
+  .head-right{
+    text-align:right; font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px; line-height:1.75; color:var(--ink-soft); white-space:nowrap;
+  }
+  .head-right .ref{color:var(--terra); letter-spacing:.09em; text-transform:uppercase; font-size:10px}
+
+  /* ---------- body ---------- */
+  .body{padding:38px 56px 44px}
+
+  .to{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px;
+    color:var(--ink-soft); line-height:1.8; margin-bottom:26px;
+  }
+  .to strong{
+    display:block; font-size:14.5px; color:var(--ink);
+    letter-spacing:.02em; margin-bottom:3px; font-weight:600;
+  }
+
+  .subject{
+    font-size:23px; line-height:1.35; margin-bottom:6px; font-weight:normal;
+    letter-spacing:-.01em;
+  }
+  .subject em{color:var(--terra); font-style:normal}
+  .dek{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:12.5px;
+    color:var(--ink-soft); margin-bottom:28px; padding-bottom:26px;
+    border-bottom:1px solid var(--line);
+  }
+
+  p{margin-bottom:15px; font-size:15.5px}
+  p.lead{font-size:16.5px}
+  p.lead::first-letter{
+    float:left; font-size:46px; line-height:.84; padding:5px 9px 0 0; color:var(--terra);
+  }
+
+  h3{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:10.5px;
+    letter-spacing:.15em; text-transform:uppercase; color:var(--terra);
+    margin:30px 0 13px; font-weight:600;
+  }
+
+  /* ---------- leak list ---------- */
+  .leaks{list-style:none; margin:0 0 6px}
+  .leaks li{
+    display:grid; grid-template-columns:30px 1fr; gap:13px;
+    padding:13px 0; border-bottom:1px solid var(--line); font-size:14.5px;
+  }
+  .leaks li:last-child{border-bottom:none}
+  .leaks .n{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:10.5px; font-weight:700;
+    color:var(--terra); border:1px solid var(--terra); border-radius:50%;
+    width:25px; height:25px; display:flex; align-items:center; justify-content:center;
+    margin-top:2px;
+  }
+  .leaks b{font-weight:600}
+  .leaks .fact{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px;
+    color:var(--ink-soft); display:block; margin-top:3px;
+  }
+
+  /* ---------- offer box ---------- */
+  .offer{
+    background:var(--cream); border:1px solid var(--line);
+    border-left:4px solid var(--terra); padding:26px 30px; margin:24px 0 22px;
+  }
+  .offer-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:10px; padding-bottom:15px; margin-bottom:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .offer-top h4{
+    font-size:16.5px; font-weight:normal; letter-spacing:.01em;
+  }
+  .price{
+    font-size:31px; color:var(--terra); letter-spacing:-.02em; white-space:nowrap;
+  }
+  .price small{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:11px;
+    color:var(--ink-soft); letter-spacing:.06em; display:block; text-align:right;
+    margin-top:-2px; text-transform:uppercase;
+  }
+  .weeks{list-style:none; font-size:14px; margin-bottom:16px}
+  .weeks li{padding:6px 0 6px 0; display:grid; grid-template-columns:92px 1fr; gap:12px}
+  .weeks .w{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:10.5px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--terra);
+    font-weight:600; padding-top:3px;
+  }
+
+  /* ---------- terms ---------- */
+  .terms{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    border:1px solid var(--line); margin:22px 0;
+  }
+  .terms div{
+    padding:14px 18px; border-bottom:1px solid var(--line); font-size:13.5px;
+  }
+  .terms div:nth-child(odd){border-right:1px solid var(--line)}
+  .terms div:nth-last-child(-n+2){border-bottom:none}
+  .terms span{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:9.5px;
+    letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft);
+    display:block; margin-bottom:3px;
+  }
+
+  blockquote{
+    border-left:2px solid var(--terra); padding:2px 0 2px 18px;
+    margin:22px 0; font-style:italic; color:var(--ink-soft); font-size:15px;
+  }
+
+  /* ---------- signature ---------- */
+  .sign{
+    margin-top:34px; padding-top:24px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:20px;
+  }
+  .sign-name{font-size:19px; font-style:italic; color:var(--terra-dark); margin-bottom:4px}
+  .sign small{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:11px;
+    color:var(--ink-soft); line-height:1.85; display:block;
+  }
+  .stamp{
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:9.5px;
+    letter-spacing:.11em; text-transform:uppercase; color:var(--terra);
+    border:1px solid var(--terra); padding:9px 13px; text-align:center; line-height:1.6;
+  }
+
+  /* ---------- footer ---------- */
+  .foot{
+    background:var(--band); padding:17px 56px;
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:9.5px;
+    color:#6b5a4e; line-height:1.75; letter-spacing:.02em;
+  }
+  .foot b{color:var(--ink); font-weight:600}
+
+  @media print{
+    body{background:#fff; padding:0}
+    .sheet{box-shadow:none; max-width:100%}
+    .head,.body{padding-left:34px; padding-right:34px}
+  }
+  @media (max-width:640px){
+    .head,.body{padding-left:26px; padding-right:26px}
+    .head{flex-direction:column; gap:10px}
+    .head-right{text-align:left}
+    .terms{grid-template-columns:1fr}
+    .terms div:nth-child(odd){border-right:none}
+    .terms div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .terms div:last-child{border-bottom:none}
+    .subject{font-size:19px}
+    .foot{padding:16px 26px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="head">
+    <div>
+      <div class="brand">Rank <b>First</b> Lab</div>
+      <div class="tag">Local search · Websites · Booking systems</div>
+    </div>
+    <div class="head-right">
+      <div class="ref">Offer No. RFL-2026-1201-NS</div>
+      Ariful Hasan · Founder<br>
+      WhatsApp +880 1636-548638
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="to">
+      <strong>New York Spa &amp; Sauna</strong>
+      Attn: Owner / Manager<br>
+      149-06 Northern Blvd, Rear Entrance · Flushing, NY 11354
+    </div>
+
+    <h1 class="subject">Your sauna has 782 reviews.<br>Your website still says <em>“Not Secure.”</em></h1>
+    <p class="dek">
+      30-day proposal · Prepared 1 December 2026 · Open 21 days, to 22 December
+    </p>
+
+    <p class="lead">
+      I visited your Google listing, then your website. Seven days a week, 8am to 11pm,
+      $40 at the door, a 10-pass at $350 — you are running a serious operation in the middle
+      of Flushing. Then I opened the site, and Chrome put <b>“Not Secure”</b> in the address bar
+      before a single photo loaded.
+    </p>
+
+    <p>
+      I am not writing to tell you the sauna needs fixing. The sauna is clearly working.
+      I am writing about the five minutes between someone searching
+      “korean sauna near me” and someone walking through your rear entrance on 149th Street.
+      That is where the money is leaking, and it is a website problem, not a sauna problem.
+    </p>
+
+    <h3>What I actually found</h3>
+    <ul class="leaks">
+      <li>
+        <span class="n">1</span>
+        <span><b>No SSL certificate.</b> The address bar reads “Not Secure” in grey.
+        Your customers are about to get undressed and pay $40 in cash.
+        Trust is the entire sale at a jjim-jil-bang, and the browser is undermining it
+        before they have read one word.
+        <span class="fact">Verified — the site is served over plain http:// only</span></span>
+      </li>
+      <li>
+        <span class="n">2</span>
+        <span><b>No mobile layout.</b> A hard-coded page that does not reflow.
+        Most people looking up a sauna at 9pm are on a phone. They pinch and scroll,
+        or they leave.
+        <span class="fact">Verified — fixed-width table layout, no responsive breakpoints</span></span>
+      </li>
+      <li>
+        <span class="n">3</span>
+        <span><b>The $350 ten-pass can only be bought at the desk.</b> You already
+        price it and describe it on the site. There is no way to pay for it there.
+        Every bundle sold online is a sale you do not have to ring up.
+        <span class="fact">Verified — no checkout, no online purchase path of any kind</span></span>
+      </li>
+      <li>
+        <span class="n">4</span>
+        <span><b>3.8 stars on 782 reviews.</b> The volume tells me people keep coming back.
+        The rating tells me something specific keeps going wrong. I do not know which thing
+        yet — but 782 reviews is a large enough sample to find it, and you cannot answer
+        what you have not read.
+        <span class="fact">Observation — I have not audited the reviews; that is week one</span></span>
+      </li>
+      <li>
+        <span class="n">5</span>
+        <span><b>The site does not appear for the searches you should win.</b>
+        A 3.8-rated sauna with 782 reviews should dominate “korean sauna flushing,”
+        “jjimjilbang nyc,” and “sauna near me.” Without structured data, a mobile site,
+        or a secure connection, Google has very little to work with.
+        <span class="fact">To be measured properly in week one — not a claim yet</span></span>
+      </li>
+    </ul>
+
+    <h3>The proposal</h3>
+    <div class="offer">
+      <div class="offer-top">
+        <h4>Rank First Pilot — 30 days</h4>
+        <div class="price">$2,500<small>one invoice, no contract</small></div>
+      </div>
+      <ul class="weeks">
+        <li><span class="w">Week 1</span><span>SSL installed and mobile rebuild live. Audit every one of your 782 reviews and hand you the pattern in plain English.</span></li>
+        <li><span class="w">Week 2</span><span>Ten-pass sold online. Card payment, pickup at the desk, your existing price untouched.</span></li>
+        <li><span class="w">Week 3</span><span>Google Business Profile rebuilt — categories, photos, hours, service list. Structured data added so search engines can actually read the site.</span></li>
+        <li><span class="w">Week 4</span><span>Everything measured and handed to you in a one-page report. Before and after, in numbers.</span></li>
+      </ul>
+      <p style="font-size:14px;margin:0">
+        The $2,500 is <b>credited in full</b> toward a full rebuild if you decide to continue.
+        If you decide not to, you keep every fix and I keep nothing.
+        No contract. Stop at any point.
+      </p>
+    </div>
+
+    <div class="terms">
+      <div><span>Ownership</span>100% yours — domain, site, analytics, Google profile</div>
+      <div><span>Cancellation</span>Any time, 14 days' notice, no penalty</div>
+      <div><span>Credit</span>$2,500 applied to any build signed within 30 days</div>
+      <div><span>Build slots</span>Two per month. One team, no subcontracting</div>
+    </div>
+
+    <h3>If you want the whole thing</h3>
+    <p>
+      The pilot is the safe way to test me. The full rebuild is the real answer:
+      <b>$5,500</b>, 6–8 pages, real photography of your actual saunas and bathing areas,
+      bilingual English and Korean throughout, online ten-pass sales, booking for the
+      private rooms, and schema markup that makes Google understand what you are.
+      Half on signature, half at launch, two weeks.
+    </p>
+
+    <blockquote>
+      I guarantee the work: three fixes, a relaunch, and a measured report, in 30 days.
+      I do not guarantee a ranking, a phone-call count, or a star rating. Anyone who
+      promises you those numbers has not done this before.
+    </blockquote>
+
+    <p>
+      One more thing, and it matters. You do not need a new website because what you
+      have is embarrassing. You need one because 782 people already decided you were
+      worth $40 and a subway ride, and the website is currently working against them
+      instead of for them. That is a fixable problem, and it is not expensive.
+    </p>
+
+    <p>
+      If you would rather just talk it through, call or WhatsApp me. I will
+      show you the “Not Secure” warning on my own screen in a three-minute
+      screen share, and you can decide from there.
+    </p>
+
+    <div class="sign">
+      <div>
+        <div class="sign-name">Ariful Hasan</div>
+        <small>
+          Founder, Rank First Lab<br>
+          WhatsApp +880 1636-548638<br>
+          Replies usually within a few hours
+        </small>
+      </div>
+      <div class="stamp">
+        Offer held until<br><b>22 December 2026</b>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <b>Rank First Lab</b> · Ariful Hasan ·
+    [POSTAL ADDRESS — required by CAN-SPAM, to be added before send] ·
+    Reply <b>STOP</b> to opt out and I will not contact you again.<br>
+    Prepared from a public review of your Google listing and website on 1 December 2026.
+    No confidential information was used. Every factual claim about your website was
+    verified directly; observations are labelled as observations.
+  </div>
+
+</div>
+</body>
+</html>
