@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-01 (UTC) · **Audience:** Automation / Marketing team · **Sources:** cited inline + Part VI · **Companion files (repo):** `self-hosted-email-campaign-platforms-report.md`, `listmonk-vs-mautic-vs-billionmail-deepdive.md`, `self-hosted-email-campaign-dashboard.html`
 
-> **Read this first — what "run automatically" means here.** This document fixes the strategy, goals and automation blueprints. **No campaign has been or will be sent by the analyst.** Live sending requires your ESP credentials, a consent-verified list, and the go-live gate in Part IV. Pilots must start on internal/seed addresses. Nothing in this document authorizes bulk or cold email.
+> **Read this first — what "run automatically" means here.** This document fixes the strategy, goals and automation blueprints. **No campaign has been or will be sent by the analyst.** Live sending requires your ESP credentials, a consent-verified list, and the go-live gate in Part IV. Pilots must start on internal/seed addresses. Nothing in this document authorizes bulk or cold email. (Cold outbound is governed separately by `/EMAIL-POLICY.md`.)
 
 ---
 

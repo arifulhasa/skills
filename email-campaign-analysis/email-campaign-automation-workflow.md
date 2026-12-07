@@ -2,7 +2,7 @@
 
 **Version:** 2026-12-01 · **Audience:** Automation operators / engineering · **Companions:** `email-campaigns-2026-usa-market-and-targeting.md` (strategy + fixed targets), `listmonk-vs-mautic-vs-billionmail-deepdive.md` (install), `self-hosted-email-campaign-platforms-report.md`
 
-> **Execution authority:** this spec configures automation; it does **not** grant sending authority. Live sends require: (1) ESP credentials owned by the business, (2) consent-verified subscriber list, (3) internal seed pilot ≥72h clean, (4) owner sign-off. No bulk/cold sends — ever.
+> **Execution authority:** this spec configures automation; it does **not** grant sending authority. Live sends require: (1) ESP credentials owned by the business, (2) consent-verified subscriber list, (3) internal seed pilot ≥72h clean, (4) owner sign-off. No bulk/cold sends in this automation system — ever. (Cold outbound is a separate, human-gated motion; see `/EMAIL-POLICY.md` for the precedence rule.)
 
 ---
 

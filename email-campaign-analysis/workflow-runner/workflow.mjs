@@ -176,9 +176,33 @@ function scorecard(s) {
 }
 
 /* ---------------- HTTP API (spec §2 endpoints) ---------------- */
+/* ---------------- auth (added 2026-12-06) ----------------
+ * Every route except /health requires a bearer token. The token comes from
+ * WORKFLOW_API_TOKEN; if unset, a random one is generated at boot and printed
+ * once. There is no default password and no unauthenticated write path.
+ */
+const API_TOKEN = process.env.WORKFLOW_API_TOKEN || randomBytes(24).toString('hex');
+
+function timingSafeEq(a, b) {
+  const ab = Buffer.from(String(a)), bb = Buffer.from(String(b));
+  if (ab.length !== bb.length) return false;
+  return timingSafeEqual(ab, bb);
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const json = (code, obj) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj, null, 2)); };
+
+  // /health stays open so a supervisor can liveness-check without a secret.
+  if (url.pathname !== '/health') {
+    const hdr = req.headers.authorization || '';
+    const provided = hdr.startsWith('Bearer ') ? hdr.slice(7) : (req.headers['x-api-key'] || '');
+    if (!provided || !timingSafeEq(provided, API_TOKEN)) {
+      res.writeHead(401, { 'content-type': 'application/json', 'www-authenticate': 'Bearer' });
+      return res.end(JSON.stringify({ error: 'unauthorized', hint: 'send Authorization: Bearer <WORKFLOW_API_TOKEN>' }, null, 2));
+    }
+  }
+
   const body = await new Promise(resolve => { let b = ''; req.on('data', c => (b += c)); req.on('end', () => { try { resolve(b ? JSON.parse(b) : {}); } catch { resolve(null); } }); });
   if (body === null) return json(400, { error: 'invalid JSON' });
   const s = load();
@@ -201,7 +225,18 @@ if (cmd === 'reset') { rmSync(STATE_FILE, { force: true }); console.log('state w
 if (cmd === 'scorecard') { console.log(JSON.stringify(scorecard(load()), null, 2)); process.exit(0); }
 if (cmd === 'serve') {
   const port = Number(process.env.PORT || 8787);
-  server.listen(port, '0.0.0.0', () => console.log(`workflow API listening on http://0.0.0.0:${port} (simulated sends only)`));
+  // Bind to loopback by default. Binding to a public interface is opt-in and
+  // should only ever happen behind a reverse proxy that terminates TLS + auth.
+  const host = process.env.WORKFLOW_BIND || '127.0.0.1';
+  if (host !== '127.0.0.1' && host !== 'localhost') {
+    console.warn(`\n!! WARNING: binding to ${host} exposes this API to the network.`);
+    console.warn('!! There is no TLS here. Put it behind a reverse proxy, or use 127.0.0.1.\n');
+  }
+  server.listen(port, host, () => {
+    console.log(`workflow API listening on http://${host}:${port} (simulated sends only)`);
+    console.log(`auth: Authorization: Bearer ${API_TOKEN}`);
+    console.log('token is regenerated each boot unless WORKFLOW_API_TOKEN is set.');
+  });
 } else if (cmd === 'demo') {
   rmSync(STATE_FILE, { force: true });
   const s = blank();

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rank First Lab — Workflow Automation Plan</title>
+<style>
+:root{
+  --bg:#070c1a;--panel:#101a33;--card:#131f3f;
+  --border:rgba(148,180,255,.16);--text:#e8ecf8;--muted:#8b96b8;--faint:#5b6688;
+  --amber:#f5b83d;--sky:#4cc3ff;--green:#3ddc97;--red:#ff6b6b;--violet:#a78bfa;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 700px at 85% -10%,rgba(76,195,255,.10),transparent 60%),
+  radial-gradient(900px 700px at -15% 20%,rgba(245,184,61,.08),transparent 55%),var(--bg);
+  color:var(--text);font-family:var(--sans);line-height:1.55;padding:0 0 60px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{padding:38px 0 24px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--amber);font-weight:700}
+h1{font-size:32px;line-height:1.15;margin:10px 0 8px;letter-spacing:-.5px}
+.lede{color:var(--muted);font-size:14.5px;max-width:860px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pill{font-size:11px;padding:5px 11px;border-radius:99px;border:1px solid var(--border);
+  background:rgba(148,180,255,.06);color:var(--muted);font-weight:600}
+.pill.ok{border-color:rgba(61,220,151,.45);color:#9df0c8;background:rgba(61,220,151,.08)}
+.pill.warn{border-color:rgba(245,184,61,.45);color:#ffd27a;background:rgba(245,184,61,.08)}
+
+h2.sec{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);
+  margin:34px 0 6px;font-weight:800}
+h2.sec + p.sub{color:var(--faint);font-size:12.5px;margin-bottom:16px}
+
+/* pipeline */
+.pipe{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.stage-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;position:relative}
+.stage-box h3{font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.stage-box .n{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  font-size:11.5px;font-weight:900;background:rgba(245,184,61,.16);color:var(--amber);
+  border:1px solid rgba(245,184,61,.35);flex:0 0 24px}
+.stage-box p{font-size:12.8px;color:var(--muted)}
+.stage-box .io{font-family:var(--mono);font-size:11.4px;color:#a8e6ff;margin-top:8px;
+  background:rgba(0,0,0,.35);border:1px solid rgba(76,195,255,.14);border-radius:7px;padding:7px 10px;
+  display:inline-block}
+.conn{height:26px;display:grid;place-items:center;color:var(--faint);font-size:15px}
+.s1 .n{background:rgba(76,195,255,.14);color:var(--sky);border-color:rgba(76,195,255,.35)}
+.s2 .n{background:rgba(167,139,250,.14);color:var(--violet);border-color:rgba(167,139,250,.35)}
+.s3 .n{background:rgba(245,184,61,.16);color:var(--amber);border-color:rgba(245,184,61,.35)}
+.s4 .n{background:rgba(255,107,107,.14);color:var(--red);border-color:rgba(255,107,107,.35)}
+.s5 .n{background:rgba(61,220,151,.14);color:var(--green);border-color:rgba(61,220,151,.35)}
+
+/* journey cards */
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.jcard{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.jhead{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;
+  background:rgba(148,180,255,.04)}
+.jid{font-family:var(--mono);font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}
+.j1 .jid{background:rgba(61,220,151,.16);color:var(--green)}
+.j2 .jid{background:rgba(76,195,255,.16);color:var(--sky)}
+.j3 .jid{background:rgba(167,139,250,.16);color:var(--violet)}
+.j4 .jid{background:rgba(245,184,61,.16);color:var(--amber)}
+.j5 .jid{background:rgba(255,107,107,.16);color:var(--red)}
+.j6 .jid{background:rgba(61,220,151,.16);color:var(--green)}
+.jhead h4{font-size:13.5px;font-weight:700}
+.jhead .trg{margin-left:auto;font-size:10.5px;color:var(--faint);font-family:var(--mono)}
+.jbody{padding:13px 16px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.step{font-size:11.3px;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,.32);
+  border:1px solid var(--border);color:#c9d3e8}
+.step b{color:#fff;font-family:var(--mono);font-size:10.5px}
+.jmeta{display:flex;gap:16px;font-size:11.4px;border-top:1px solid rgba(148,180,255,.07);padding-top:9px}
+.jmeta div{color:var(--faint)}
+.jmeta b{color:var(--muted);display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
+
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.8px;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th{text-align:left;padding:10px 12px;font-size:10.3px;letter-spacing:1.1px;text-transform:uppercase;
+  color:var(--faint);background:rgba(148,180,255,.05);font-weight:700;border-bottom:1px solid var(--border)}
+td{padding:9px 12px;border-bottom:1px solid rgba(148,180,255,.07);color:#c9d3e8;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:#fff}
+.frz{color:var(--red);font-weight:800;font-family:var(--mono)}
+.wrn{color:var(--amber);font-family:var(--mono)}
+
+/* 14 day */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:12px}
+.day{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:11px 13px}
+.day .d{font-family:var(--mono);font-size:10.5px;color:var(--amber);font-weight:800;letter-spacing:.5px}
+.day p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+
+/* callout */
+.callout{display:flex;gap:12px;background:rgba(245,184,61,.07);border:1px solid rgba(245,184,61,.3);
+  border-left:4px solid var(--amber);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:13px;color:#dbe3f2}
+.callout.red{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.32);border-left-color:var(--red)}
+.callout.grn{background:rgba(61,220,151,.06);border-color:rgba(61,220,151,.3);border-left-color:var(--green)}
+.callout b{color:#fff}
+
+/* stack compare */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:780px){.cols{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 16px}
+.box h4{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+.box ul{list-style:none}
+.box li{font-size:12.7px;color:#c9d3e8;padding-left:16px;position:relative;margin-bottom:6px}
+.box li:before{content:'';position:absolute;left:3px;top:7px;width:5px;height:5px;border-radius:2px;background:var(--sky)}
+.box li b{color:#fff}
+code{font-family:var(--mono);font-size:11.6px;background:rgba(0,0,0,.4);padding:1px 5px;
+  border-radius:4px;color:#a8e6ff;border:1px solid rgba(76,195,255,.14)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);font-size:11.5px;color:var(--faint)}
+footer b{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Rank First Lab · Email Engine</div>
+  <h1>Workflow Automation Plan</h1>
+  <p class="lede">The production blueprint: one pipeline (capture → decide → send → listen → improve),
+  six journeys, hard auto-freeze thresholds, and a 14-day implementation. Everything here is
+  specified to be executed; the runner that enforces the invariants is already built and tested.</p>
+  <div class="pills">
+    <span class="pill ok">Auto-freeze: tested in code</span>
+    <span class="pill ok">Suppression at send time</span>
+    <span class="pill warn">ESP credentials: not connected</span>
+    <span class="pill warn">Live sending: off</span>
+  </div>
+</header>
+
+<h2 class="sec">1 · The pipeline</h2>
+<p class="sub">Five stages, one source of truth. Every arrow is an event with a schema.</p>
+
+<div class="pipe">
+  <div class="stage-box s1">
+    <h3><span class="n">1</span> Capture</h3>
+    <p>Site forms, trials, and CSV imports all enter through one endpoint. Validate, then double opt-in, then the confirmed list. Nothing reaches the send stage without a confirmed consent record.</p>
+    <div class="io">POST /v1/subscribers {email, consent, source} → DOI token → confirmed</div>
+  </div>
+  <div class="conn">▼</div>
+  <div class="stage-box s2">
+    <h3><span class="n">2</span> Decide</h3>
+    <p>Segmenter (L1–L5) routes to a journey orchestrator. Six journeys, each with a defined trigger, step delays, and both exits — success and failure.</p>
+    <div class="io">Segment L1–L5 → J1 welcome · J2 onboarding · J3 nurture · J4 conversion · J5 re-engage · J6 advocacy</div>
+  </div>
+  <div class="conn">▼</div>
+  <div class="stage-box s3">
+    <h3><span class="n">3</span> Send</h3>
+    <p>Amazon SES on a DKIM/DMARC-aligned domain, or Postal on your own IP. One-click <code>List-Unsubscribe-Post</code> on every email without exception.</p>
+    <div class="io">SES → DKIM aligned · DMARC p=none→quarantine · one-click unsubscribe</div>
+  </div>
+  <div class="conn">▼</div>
+  <div class="stage-box s4">
+    <h3><span class="n">4</span> Listen</h3>
+    <p>SES SNS topics feed a webhook: bounce, complaint, delivery, open, click. An idempotency store drops duplicate MessageIds so a redelivery can't double-suppress.</p>
+    <div class="io">hard bounce → suppress · complaint → suppress+flag · open/click → metrics DB</div>
+  </div>
+  <div class="conn">▼</div>
+  <div class="stage-box s5">
+    <h3><span class="n">5</span> Improve</h3>
+    <p>Weekly 15-minute scorecard: delivered, bounce, complaint, CTR, CTOR, unsub, growth, automation-revenue share. Any freeze threshold tripped halts the batch before a human reads the report.</p>
+    <div class="io">Weekly scorecard · auto-freeze → halt batch → page ops</div>
+  </div>
+</div>
+
+<div class="callout">
+  <div>🔒</div>
+  <div><b>Four invariants, enforced in code not by discipline:</b> suppression is checked <i>at send time</i>, not at enrolment ·
+  every consent event is timestamped and immutable · every journey is idempotently resumable ·
+  every email carries one-click unsubscribe.</div>
+</div>
+
+<h2 class="sec">2 · The six journeys</h2>
+<p class="sub">Each has a trigger, a step ladder, and two exits. No journey runs forever — all of them terminate.</p>
+
+<div class="jgrid">
+
+  <div class="jcard j1"><div class="jhead"><span class="jid">J1</span><h4>Welcome</h4><span class="trg">DOI confirmed</span></div>
+    <div class="jbody"><div class="steps">
+      <span class="step"><b>D0</b> magnet + promise</span><span class="step"><b>D1</b> quick win</span>
+      <span class="step"><b>D3</b> story</span><span class="step"><b>D7</b> tour CTA</span>
+      <span class="step"><b>D14</b> preference ask</span></div>
+      <div class="jmeta"><div><b>Exit ✓</b>2+ clicks</div><div><b>Exit ✗</b>silent 30d → J5</div></div></div></div>
+
+  <div class="jcard j2"><div class="jhead"><span class="jid">J2</span><h4>Onboarding</h4><span class="trg">trial / signup</span></div>
+    <div class="jbody"><div class="steps">
+      <span class="step"><b>D0</b> activation path</span><span class="step"><b>D3</b> “stuck?” nudge</span>
+      <span class="step"><b>D7</b> use-case</span><span class="step"><b>D10</b> countdown</span>
+      <span class="step"><b>D14</b> offer</span></div>
+      <div class="jmeta"><div><b>Exit ✓</b>activation event</div><div><b>Exit ✗</b>churn risk &gt;0.7 → sales</div></div></div></div>
+
+  <div class="jcard j3"><div class="jhead"><span class="jid">J3</span><h4>Nurture</h4><span class="trg">weekly slot</span></div>
+    <div class="jbody"><div class="steps">
+      <span class="step">value <b>60%</b></span><span class="step">product <b>30%</b></span>
+      <span class="step">ask <b>10%</b></span><span class="step">two TZ waves</span>
+      <span class="step">L3 filter</span></div>
+      <div class="jmeta"><div><b>Exit ✓</b>CTR ≥ 2%</div><div><b>Exit ✗</b>unsub → suppression</div></div></div></div>
+
+  <div class="jcard j4"><div class="jhead"><span class="jid">J4</span><h4>Conversion</h4><span class="trg">pricing +72h / cart +1h</span></div>
+    <div class="jbody"><div class="steps">
+      <span class="step"><b>+1h</b> reminder</span><span class="step"><b>+24h</b> social proof</span>
+      <span class="step"><b>+72h</b> offer</span><span class="step">D2C dynamic cart</span></div>
+      <div class="jmeta"><div><b>Exit ✓</b>purchase</div><div><b>Exit ✗</b>no action 7d → J3</div></div></div></div>
+
+  <div class="jcard j5"><div class="jhead"><span class="jid">J5</span><h4>Re-engage</h4><span class="trg">last open &gt; 45d</span></div>
+    <div class="jbody"><div class="steps">
+      <span class="step"><b>D45</b> recap</span><span class="step"><b>D60</b> survey</span>
+      <span class="step"><b>D75</b> offer</span><span class="step"><b>D90</b> sunset</span></div>
+      <div class="jmeta"><div><b>Exit ✓</b>any click</div><div><b>Exit ✗</b>no click → suppress 180d</div></div></div></div>
+
+  <div class="jcard j6"><div class="jhead"><span class="jid">J6</span><h4>Advocacy</h4><span class="trg">NPS ≥9 / 90d retained</span></div>
+    <div class="jbody"><div class="steps">
+      <span class="step">review ask</span><span class="step">referral kit</span>
+      <span class="step">case-study offer</span></div>
+      <div class="jmeta"><div><b>Exit ✓</b>referral fired</div><div><b>Exit ✗</b>—</div></div></div></div>
+
+</div>
+
+<h2 class="sec">3 · Auto-freeze thresholds</h2>
+<p class="sub">Warn levels are for humans. Freeze levels stop the machine without asking.</p>
+
+<table>
+  <tr><th style="width:150px">Signal</th><th style="width:90px">Warn</th><th style="width:110px">Freeze (auto)</th><th>Automatic response</th></tr>
+  <tr><td><b>Hard bounce</b></td><td class="wrn">&gt;1.5%</td><td class="frz">&gt;2%</td><td>Pause batch · purge 180-day-dead · page ops</td></tr>
+  <tr><td><b>Complaints</b></td><td class="wrn">&gt;0.08%</td><td class="frz">&gt;0.3%</td><td>Freeze all non-transactional · root-cause analysis in 24h</td></tr>
+  <tr><td><b>Delivered</b></td><td class="wrn">&lt;98%</td><td class="frz">&lt;97%</td><td>Check DNS/quota/reputation · halt sends</td></tr>
+  <tr><td><b>Unsub per send</b></td><td class="wrn">&gt;0.4%</td><td class="frz">&gt;0.8%</td><td>Cut cadence 50% · segment review</td></tr>
+  <tr><td><b>DOI confirm rate</b></td><td class="wrn">&lt;45%</td><td>—</td><td>Subject/copy A/B · check mail-tester score</td></tr>
+  <tr><td><b>Journey drop-off</b></td><td class="wrn">step pass &lt;70%</td><td>—</td><td>Swap content · split traffic</td></tr>
+  <tr><td><b>Suppression sync lag</b></td><td class="wrn">&gt;30 min</td><td>—</td><td>Scale cron · alert the channel</td></tr>
+</table>
+
+<div class="callout red">
+  <div>⚠️</div>
+  <div><b>Freeze override requires written owner approval.</b> That's the point — if a number goes red, the email stops
+  and someone has to consciously say "send anyway" on the record. No silent resumption.</div>
+</div>
+
+<h2 class="sec">4 · Stack: where each journey runs</h2>
+<div class="cols">
+  <div class="box"><h4>Mautic (canvas)</h4><ul>
+    <li>Segment <b>L3+</b> as campaign sources</li>
+    <li>Actions: <code>Send Email</code></li>
+    <li>Decision <code>Clicks link?</code> → branches to J4</li>
+    <li>Points ≥75 → webhook notifies sales</li>
+  </ul></div>
+  <div class="box"><h4>listmonk (scheduled)</h4><ul>
+    <li><b>J1 / J3 / J5</b> = scheduled campaigns on auto-refreshed filter lists (<code>opened_within</code>)</li>
+    <li><b>J2 / J4 / J6</b> fire from your app via <code>/api/tx</code></li>
+    <li>Bounce/complaint webhook → suppression store, synced within 5 min</li>
+  </ul></div>
+</div>
+
+<h2 class="sec">5 · 14-day implementation</h2>
+<p class="sub">Day by day, from empty to first automated send.</p>
+<div class="days">
+  <div class="day"><div class="d">DAY 1–2</div><p>SES domain + auth · bounce/complaint SNS → webhook · suppressor schema live</p></div>
+  <div class="day"><div class="d">DAY 3</div><p>List import: quarantine → DOI · reconcile against previous unsubscribes</p></div>
+  <div class="day"><div class="d">DAY 4</div><p>Templates W1–W5 rendered and seed-tested</p></div>
+  <div class="day"><div class="d">DAY 5</div><p>J1 live to ≤500 engaged US contacts · 72-hour watch</p></div>
+  <div class="day"><div class="d">DAY 6–7</div><p>Metrics wire-up (UTMs, PostHog) · baseline scorecard</p></div>
+  <div class="day"><div class="d">DAY 8</div><p>J3 newsletter v1</p></div>
+  <div class="day"><div class="d">DAY 9–10</div><p>J4 triggers, if cart/pricing events exist</p></div>
+  <div class="day"><div class="d">DAY 11</div><p>J5 sunset sweep</p></div>
+  <div class="day"><div class="d">DAY 12</div><p>Full review · complaint and bounce audit</p></div>
+  <div class="day"><div class="d">DAY 13</div><p>Fix list · doc update</p></div>
+  <div class="day"><div class="d">DAY 14</div><p>Owner go/no-go for full-list automation</p></div>
+</div>
+
+<h2 class="sec">6 · What is actually built vs planned</h2>
+<div class="cols">
+  <div class="box"><h4 style="color:var(--green)">Built &amp; tested</h4><ul>
+    <li><b>workflow-runner</b> — zero-dependency Node implementation, runs the whole pipeline simulated</li>
+    <li><b>Auto-freeze</b> — verified by execution: 10% bounce → <code>FROZEN ✔ sends halted</code></li>
+    <li><b>DOI gate</b> — unconfirmed addresses are never mailed</li>
+    <li><b>Suppression at send time</b> — a mid-sequence suppression still holds</li>
+    <li><b>SNS idempotency</b> — duplicate MessageIds dropped</li>
+    <li><b>Immutable consent log</b> — every grant/confirm/suppress timestamped</li>
+  </ul></div>
+  <div class="box"><h4 style="color:var(--amber)">Planned — needs you</h4><ul>
+    <li><b>ESP credentials</b> — SES/Postal account owned by the business</li>
+    <li><b>Domain with DKIM</b> — currently on parking nameservers</li>
+    <li><b>Consent-verified list</b> — DOI needs real subscribers, not a cold CSV</li>
+    <li><b>72-hour clean seed pilot</b> before any full send</li>
+    <li><b>Owner sign-off</b> on execution authority</li>
+  </ul></div>
+</div>
+
+<div class="callout grn">
+  <div>🧭</div>
+  <div><b>Read the boundary honestly:</b> the automation engine is real and its guardrails are tested. What's missing is the
+  sending identity — domain, ESP account, warm mailbox — and a consent-verified list. The engine can't manufacture those,
+  and it shouldn't. That's why nothing is sending.</div>
+</div>
+
+<footer>
+  <b>Source:</b> <code>email-campaign-automation-workflow.md</code> (production blueprint) ·
+  <code>workflow-runner/</code> (reference implementation, simulated) ·
+  <code>listmonk-vs-mautic-vs-billionmail-deepdive.md</code> (stack choice).<br><br>
+  <b>Status:</b> zero outbound. The runner never sends real email — all sends are recorded and printed.
+  Live sending requires ESP credentials, a consent-verified list, a clean 72h seed pilot, and owner sign-off.
+</footer>
+
+</div>
+</body>
+</html>
