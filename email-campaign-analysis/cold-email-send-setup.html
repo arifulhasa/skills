@@ -170,62 +170,116 @@
     </ol>
   </div>
 
-  <h2 class="sec">Step 1 <span>Day 0 · 40 minutes</span></h2>
-  <h3>Choose the sending identity</h3>
+  <h2 class="sec">Step 1 <span>Day 0 · decided</span></h2>
+  <h3>Your sending identity — locked</h3>
+
+  <div class="callout go" style="border-left-width:4px">
+    <b>Decision recorded 1 December 2026.</b> Sending domain: <code>mail.rankfirstlab.com</code>.<br>
+    Free option. Everything below is written for this exact configuration — no branching from here.
+  </div>
+
+  <h3 style="margin-top:26px">One thing you should know before you build it</h3>
   <p>
-    Two options. They are not equal, and the choice affects deliverability for years.
+    A subdomain is <b>not</b> the same as a separate domain, and the difference is where you might expect it least.
+  </p>
+  <p>
+    Under DMARC, <code>rankfirstlab.com</code> is the <b>organisational domain</b> for
+    <code>mail.rankfirstlab.com</code>. Gmail and Microsoft treat reputation at the organisational level.
+    So if the subdomain collects spam complaints, that pressure is attributed upward toward your root domain,
+    not quarantined below it.
+  </p>
+  <p>
+    I described this earlier as "sharing reputation slightly." That was too soft. The accurate version:
+    <b>the subdomain gives you organisational separation and a cleaner architecture, but not reputational firewalling.</b>
+    Only a genuinely separate domain buys that.
   </p>
 
-  <table>
-    <tr><th>Option</th><th>Example</th><th>Verdict</th></tr>
-    <tr>
-      <td><b>Subdomain of the root</b></td>
-      <td class="mono">mail.rankfirstlab.com</td>
-      <td>Simplest. Free. Sharing reputation with the root is the tradeoff — a spam complaint pollutes your main domain slightly.</td>
-    </tr>
-    <tr>
-      <td><b>Separate lookalike domain</b></td>
-      <td class="mono">rankfirstlab.co</td>
-      <td><b>Recommended.</b> Total isolation. If it burns, the root domain is untouched. About $12/year.</td>
-    </tr>
-  </table>
-
   <div class="callout warn">
-    <b>Do not use the free Gmail account.</b> Cold outreach from a personal <code>@gmail.com</code> address gets the account restricted fast, and Google's limits are invisible until they hit you. Use Google Workspace on the domain — $7/user/month — with a mailbox you control.
+    <b>That is not a reason to stop.</b> A subdomain is still correct here, because the real protection is the
+    discipline — 8 verified addresses, no bounces, no complaints, 2–3 per day. Reputation damage comes from
+    volume and bad addresses, not from the shape of the DNS record. If the batch ever grows past a few hundred
+    sends, revisit this and buy <code>rankfirstlab.co</code> for $12. Until then, build the subdomain.
+  </div>
+
+  <div class="callout" style="margin-top:22px">
+    <b>Do not use the free Gmail account.</b> Cold outreach from a personal <code>@gmail.com</code> address gets
+    the account restricted fast, and Google's limits are invisible until they hit you. The sending address must be
+    <code>you@mail.rankfirstlab.com</code> on Google Workspace — $7/user/month — with a mailbox you control.
   </div>
 
   <h2 class="sec">Step 2 <span>Day 0 · DNS</span></h2>
-  <h3>Four records, in this order</h3>
+  <h3>The exact records for <code>mail.rankfirstlab.com</code></h3>
 
-  <ol class="steps">
-    <li>
-      <h4>SPF — one record, never two</h4>
-      <p>One TXT record on the sending domain. Two SPF records break the check entirely.</p>
-      <pre>Type: TXT
-Host: @
-Value: v=spf1 include:_spf.google.com ~all</pre>
-      <p class="small"><code>~all</code> is soft fail. Change to <code>-all</code> only after two weeks of clean sending.</p>
-    </li>
-    <li>
-      <h4>DKIM — 2048-bit, and verify it is actually signing</h4>
-      <p>Google Workspace: Admin console → Apps → Google Workspace → Gmail → Authenticate email. Generate the key, then publish the TXT record it gives you at <code>google._domainkey</code>.</p>
-      <p class="small">Not a 1024-bit key. Not "it's in the admin panel somewhere." You verify by sending a test to a Gmail address and reading <code>Authentication-Results</code> in the headers. If it does not say <code>dkim=pass</code>, it is not working.</p>
-    </li>
-    <li>
-      <h4>DMARC — start permissive, tighten later</h4>
-      <pre>Type: TXT
-Host: _dmarc
-Value: v=DMARC1; p=none; rua=mailto:dmarc@rankfirstlab.com; pct=100; fo=1</pre>
-      <p class="small"><code>p=none</code> for the first 30 days while you collect reports. Then move to <code>p=quarantine</code>. Jumping straight to reject on a new domain will eat your own mail.</p>
-    </li>
-    <li>
-      <h4>Return-Path / custom MAIL FROM</h4>
-      <p>Optional but it aligns the bounce domain with the sending domain, which improves DMARC alignment. Most registrars let you set a CNAME for this. Skip it if it is confusing — SPF, DKIM, and DMARC are the ones that matter.</p>
-    </li>
-  </ol>
+  <p class="small" style="margin-bottom:16px">
+    Added at the DNS provider that hosts <code>rankfirstlab.com</code> — Cloudflare, Namecheap, GoDaddy, whoever.
+    The <b>Host</b> column is what you type. Providers differ: some want the full name, some want just the prefix.
+    Cloudflare wants the full name. Namecheap wants the prefix only.
+  </p>
+
+  <h3 style="margin-top:22px">Record 1 — MX (this is the one people forget)</h3>
+  <p>
+    A subdomain has no mail routing until you point it at Google. Without this, mail to
+    <code>you@mail.rankfirstlab.com</code> bounces and the mailbox does not exist.
+  </p>
+  <pre><span class="c"># Type   Host                          Value                        Priority</span>
+MX     mail.rankfirstlab.com         smtp.google.com              1</pre>
+  <p class="small">
+    Verify with <code>dig MX mail.rankfirstlab.com +short</code>. You must see <code>smtp.google.com</code>.
+    Every other record here is about <i>trust</i>; this one is about <i>delivery actually working</i>.
+  </p>
+
+  <h3 style="margin-top:26px">Record 2 — SPF</h3>
+  <pre><span class="c"># Type   Host                          Value</span>
+TXT    mail.rankfirstlab.com         v=spf1 include:_spf.google.com ~all</pre>
+  <p class="small">
+    Exactly one SPF record on this host. Two SPF records = permanent fail. If you find an existing one,
+    merge the includes, do not add a second row.
+  </p>
+
+  <h3 style="margin-top:26px">Record 3 — DKIM</h3>
+  <p>
+    Google Workspace admin → Apps → Google Workspace → Gmail → <b>Authenticate email</b>.
+    Set the selected domain to <code>mail.rankfirstlab.com</code>, generate a <b>2048-bit</b> key,
+    and publish the TXT record it produces. It will look like this:
+  </p>
+  <pre><span class="c"># Type   Host                                     Value</span>
+TXT    google._domainkey.mail.rankfirstlab.com  v=DKIM1; k=rsa; p=MIIBIjANBg...<span class="c">(long)</span></pre>
+  <p class="small">
+    Then go back into the admin console and click <b>Start authentication</b>. The record existing is not the
+    same as Google signing with it. If you skip that click, every message goes out unsigned and DKIM shows
+    <code>none</code>, not <code>pass</code>.
+  </p>
+
+  <h3 style="margin-top:26px">Record 4 — DMARC</h3>
+  <pre><span class="c"># Type   Host                              Value</span>
+TXT    _dmarc.mail.rankfirstlab.com      v=DMARC1; p=none; rua=mailto:dmarc@rankfirstlab.com; pct=100; fo=1</pre>
+  <p class="small">
+    <code>p=none</code> for the first 30 days while reports come in. Then tighten to <code>p=quarantine</code>.
+    Going straight to <code>reject</code> on a domain with no history will silently eat your own outbound mail.
+  </p>
+
+  <h3 style="margin-top:26px">Record 5 — optional but worth doing</h3>
+  <p>
+    A custom MAIL FROM aligns the bounce domain with your sending domain, which strengthens DMARC alignment.
+  </p>
+  <pre><span class="c"># Type   Host                          Value</span>
+CNAME  mail.rankfirstlab.com         mail.rankfirstlab.com.<span class="c">(Google-provided value)</span></pre>
+  <p class="small">
+    The value comes from the Workspace admin panel under Gmail → Advanced settings. If this is confusing,
+    skip it — records 1 through 4 are the ones that decide whether you land in the inbox.
+  </p>
 
   <div class="callout">
-    <b>Verify before you warm.</b> Send one email from the new mailbox to <code>check-auth@verifier.port25.com</code>. You get an automated reply with a full authentication report. You need SPF, DKIM, and DMARC all showing <code>pass</code> before anything else happens. If one fails, fix it now — this takes ten minutes and saves a month.
+    <b>Verify all four before you warm.</b> Send one email from the new mailbox to
+    <code>check-auth@verifier.port25.com</code>. You get an automated reply containing a full authentication
+    report. You need SPF, DKIM, and DMARC all showing <b>pass</b>. Ten minutes here saves a month of
+    wondering why nobody replies.
+  </div>
+
+  <div class="callout warn">
+    <b>The order matters.</b> Add MX first, wait for it to resolve, then create the Workspace mailbox.
+    If you create the user before MX resolves, Workspace will tell you the domain is not verified and the
+    account exists in a broken state. Add the record, wait five minutes, verify, then create the user.
   </div>
 
   <h2 class="sec">Step 3 <span>Day 1–14 · Warming</span></h2>
@@ -303,9 +357,9 @@ Value: v=DMARC1; p=none; rua=mailto:dmarc@rankfirstlab.com; pct=100; fo=1</pre>
   <h2 class="sec">What this costs</h2>
   <table>
     <tr><th>Item</th><th>Cost</th><th>Notes</th></tr>
-    <tr><td>Lookalike domain</td><td>$12 / year</td><td>Or $0 if using a subdomain</td></tr>
-    <tr><td>Google Workspace</td><td>$7 / month</td><td>One mailbox is enough for batch #1</td></tr>
-    <tr><td>Total to first send</td><td><b>~$19</b></td><td>Plus 14 days of calendar time</td></tr>
+    <tr><td>Sending subdomain</td><td><b>$0</b></td><td><code>mail.rankfirstlab.com</code> — already owned</td></tr>
+    <tr><td>Google Workspace</td><td>$7 / month</td><td>One mailbox is enough for batch #1. This is the only real cost.</td></tr>
+    <tr><td>Total to first send</td><td><b>~$7</b></td><td>Plus 14 days of calendar time</td></tr>
   </table>
 
   <h2 class="sec">Realistic expectations</h2>
