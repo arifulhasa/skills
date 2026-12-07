@@ -1,4 +1,6 @@
 # NYC Spa — Lead Batch #1: Verification, Classification & Scorecard
+
+> **SUPERSEDED — see `leads-batch-1-VERIFIED.md`.** The Class A/B/C split in this report was built by reading URL strings, not by opening sites. It was wrong about at least 6 of the top 15. The verified report replaces it.
 **Received:** 2026-12-06 · **Leads:** 100 · **Emails sent:** 0 · **Status:** DRAFT — awaiting approval
 
 ---
