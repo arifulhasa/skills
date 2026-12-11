@@ -1,0 +1,150 @@
+# Rank First Lab — YouTube creator lead scoring rules
+# Format borrowed from Astoriel/LeadGenius (rules-as-code) + professai/leadforge (weighted ICP)
+# Weights sum to 100. Every rule states its condition, evidence source, and points.
+#
+# PRINCIPLE TAKEN FROM bilalwrite24/LeadFit-AI:
+#   "Missing data is never penalized as a false mismatch."
+#   A blank field scores NEUTRAL and sets gate=HOLD. It never scores zero.
+#   Unknown is not the same as bad, and must never be silently treated as bad.
+
+version: 4
+updated: 2026-12-01 (v4 — reach rule corrected)
+offer: "Video editing + personal branding growth for US knowledge creators"
+icp:
+  min_subscribers: 15000
+  max_subscribers: 2000000
+  min_uploads_per_month: 1
+  geography: "US / English-speaking"
+  exclude:
+    - represented_by_talent_agency
+    - agency_owner_competitor
+    - in_house_production_team
+    - employer_or_employee_of_target_client
+
+weights:
+  offer_truth: 40      # is the gap real, and does editing actually fix it
+  access: 30           # can we reach a decision-maker with a verified address
+  value: 30            # evidence they can pay
+
+# ---------------------------------------------------------------- offer truth
+offer_truth:
+  - id: reach_gap
+    max_points: 20
+    condition: "views_to_subs below 15%"
+    rationale: >
+      RULE FIXED 2026-12-01. v3 scored anything under 2% as zero ("reach collapse,
+      packaging problem") — which scored Philip VanDusen, Nick Ponte, Alicia Lyttle
+      and Anik Singal at ZERO, i.e. the strongest targets on the list.
+      That was backwards. A 0.5-1.5% channel with 300K subs is not collapsing; it has
+      a stale subscriber base and an underperforming upload cadence. That is precisely
+      what consistent, well-produced uploads fix. Low reach is the OPPORTUNITY, not
+      the disqualifier. The disqualifier is a channel already above 15%.
+    evidence: "median views of last 10 long videos / subscriber count"
+    source: "YouTube Data API v3 — channel.statistics + playlistItems + videos.statistics"
+    tiers:
+      - { when: "ratio < 0.02",  points: 20, note: "severe — largest gap, highest value, but check for a hit-video skew first" }
+      - { when: "ratio < 0.05",  points: 20 }
+      - { when: "ratio < 0.10",  points: 16 }
+      - { when: "ratio < 0.15",  points: 10 }
+      - { when: "ratio >= 0.15", points: 0, note: "channel is healthy — editing offer is not true" }
+
+  - id: upload_cadence
+    max_points: 12
+    condition: "uploads_per_month >= 4"
+    rationale: >
+      High cadence plus low reach is the signature of an operator spending real
+      money and time already. They have a budget line, even if it is their own
+      hours. Low cadence means the problem is output, not quality.
+    source: "count of long-form uploads in last 90 days / 3"
+    tiers:
+      - { when: "uploads >= 12", points: 12 }
+      - { when: "uploads >= 4",  points: 8 }
+      - { when: "uploads >= 1",  points: 4 }
+      - { when: "uploads == 0",  points: 0, note: "dark channel — pitch is restart, not editing" }
+
+  - id: momentum
+    max_points: 8
+    condition: "days_since_last_upload <= 45"
+    rationale: "A channel that has not published in 45+ days is not buying an editor this month."
+    source: "videos.publishedAt on most recent long-form upload"
+    tiers:
+      - { when: "days <= 14", points: 8 }
+      - { when: "days <= 30", points: 6 }
+      - { when: "days <= 45", points: 3 }
+      - { when: "days > 45",  points: 0, note: "dormant — re-engagement campaign, not a pitch" }
+
+# --------------------------------------------------------------------- access
+access:
+  - id: business_email
+    max_points: 18
+    condition: "a published business email exists on channel About or own site"
+    rationale: >
+      Without an address there is no send. This is the hard gate — same failure
+      as the NYC spa list, which had 100 phones and zero emails.
+    source: "channel About tab / creator's own domain / public business listing"
+    tiers:
+      - { when: "verified_on_own_site",   points: 18 }
+      - { when: "listed_on_channel",      points: 14 }
+      - { when: "management_agency",      points: 8, note: "route through the manager, never the creator" }
+      - { when: "contact_form_only",      points: 4 }
+      - { when: "not_found",              points: 0, gate: HOLD }
+
+  - id: decision_maker_reachable
+    max_points: 12
+    condition: "creator is the owner/operator, or a named manager is identifiable"
+    rationale: "A 1-person channel replies in a day. A managed creator replies in three weeks, if at all."
+    source: "channel owner visible / agency named in About"
+    tiers:
+      - { when: "solo_owner",      points: 12 }
+      - { when: "named_manager",   points: 6 }
+      - { when: "unknown",         points: 0, gate: HOLD }
+
+# ---------------------------------------------------------------------- value
+value:
+  - id: monetization
+    max_points: 15
+    condition: "channel sells something, or links to a product, community or course"
+    rationale: "An editor is paid from revenue. A channel with no offer has no budget, only hope."
+    source: "links in channel description / community, course, newsletter, booking page"
+    tiers:
+      - { when: "course_or_community", points: 15 }
+      - { when: "paid_newsletter_or_product", points: 12 }
+      - { when: "sponsors_or_affiliate", points: 8 }
+      - { when: "no_offer", points: 2, note: "possible but unproven — verify before pitching" }
+      - { when: "unknown", points: 0, gate: HOLD }
+
+  - id: team_evidence
+    max_points: 15
+    condition: "an editor, producer or production team is confirmed or strongly inferred"
+    rationale: >
+      This is the column that killed the first version of the sheet. 'Not seen'
+      is not evidence. Only three values are allowed: confirmed, inferred, unknown.
+      Unknown holds the row.
+    source: "credits, hiring posts, named editor, agency, production company"
+    tiers:
+      - { when: "confirmed", points: 15, note: "budget exists — but they may be happy with current editor" }
+      - { when: "inferred",  points: 9 }
+      - { when: "unknown",   points: 0, gate: HOLD }
+
+# ---------------------------------------------------------------------- gates
+gates:
+  # A row must clear every gate before it can be marked SEND READY.
+  # Failing a gate sets HOLD. It never subtracts points.
+  - id: verified_email
+    rule: "business_email.points > 0"
+    on_fail: HOLD
+  - id: team_known
+    rule: "team_evidence != unknown"
+    on_fail: HOLD
+  - id: not_excluded
+    rule: "channel not in icp.exclude"
+    on_fail: EXCLUDE
+  - id: offer_true
+    rule: "reach_gap.points > 0 AND upload_cadence.points > 0"
+    on_fail: HOLD
+
+bands:
+  - { min: 75, label: PITCH NOW,      action: "write and send this week" }
+  - { min: 55, label: QUALIFY,        action: "one verification step, then decide" }
+  - { min: 35, label: NURTURE,        action: "no cold email — track for 90 days" }
+  - { min: 0,  label: DO NOT PITCH,   action: "remove or move to partner list" }

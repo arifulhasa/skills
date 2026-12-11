@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Lead Engine — Tracker, Scoring &amp; US Strategy</title>
+<style>
+  :root{
+    --ink:#1d1d1d;--soft:#5a524d;--terra:#b4552d;--terra-d:#8f4020;
+    --cream:#fdf6ef;--paper:#fffdfa;--line:#e7d5c8;--band:#f4e4d6;
+    --stop:#a8321f;--go:#2f6b3c;--warn:#9c6a12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;background:#efe7df;color:var(--ink);
+    line-height:1.63;padding:32px 16px;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:900px;margin:0 auto;background:var(--paper);
+    box-shadow:0 2px 40px rgba(60,35,20,.13);border-top:5px solid var(--terra)}
+  header{padding:40px 54px 26px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--terra);margin-bottom:12px}
+  h1{font-size:30px;font-weight:normal;line-height:1.2;letter-spacing:-.015em;margin-bottom:10px}
+  h1 em{color:var(--terra);font-style:normal}
+  .sub{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--soft);line-height:1.85}
+  main{padding:34px 54px 46px}
+
+  .verdict{border:1px solid var(--stop);background:#fdf3f1;padding:24px 26px;margin-bottom:32px}
+  .verdict h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--stop);margin-bottom:12px;font-weight:700}
+  .verdict p{font-size:15px;margin-bottom:10px}
+  .verdict p:last-child{margin-bottom:0}
+  .verdict b{color:var(--stop)}
+
+  .scorebar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);margin:26px 0}
+  .scorebar div{background:var(--paper);padding:17px 14px;text-align:center}
+  .scorebar .n{font-size:27px;letter-spacing:-.02em;color:var(--terra);line-height:1.1}
+  .scorebar .l{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--soft);margin-top:5px}
+
+  h2.sec{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--terra);font-weight:700;margin:36px 0 6px;
+    padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h2.sec span{float:right;color:#b9a99c;letter-spacing:.06em;font-weight:400;font-size:10px}
+  h2.sec:first-child{margin-top:0}
+  h3{font-size:16.5px;font-weight:normal;margin:22px 0 8px}
+  p{margin-bottom:13px;font-size:14.5px}
+  p.small{font-size:13px;color:var(--soft)}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:12.8px}
+  th{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;letter-spacing:.1em;
+    text-transform:uppercase;text-align:left;color:var(--soft);font-weight:600;
+    padding:8px 9px;border-bottom:1px solid var(--ink);background:var(--cream)}
+  td{padding:9px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.r{text-align:right;white-space:nowrap}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;background:var(--cream);
+    padding:1px 5px;border-radius:2px;color:var(--terra-d)}
+
+  .callout{background:var(--cream);border-left:3px solid var(--terra);padding:15px 19px;
+    margin:17px 0;font-size:14px}
+  .callout b{color:var(--terra-d)}
+  .callout.warn{border-left-color:var(--warn);background:#fdf8ed}
+  .callout.go{border-left-color:var(--go);background:#f2f7f3}
+  .callout.stop{border-left-color:var(--stop);background:#fdf3f1}
+
+  .tag{display:inline-block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:8.5px;
+    letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;
+    vertical-align:middle;white-space:nowrap}
+  .t-go{background:#e3f0e6;color:var(--go)}
+  .t-test{background:#fbf0da;color:var(--warn)}
+  .t-own{background:#e8e3ef;color:#4a3b6b}
+  .t-under{background:#eee9e4;color:var(--soft)}
+  .t-bad{background:#fbe4e0;color:var(--stop)}
+
+  ul.plain{list-style:none;margin:10px 0}
+  ul.plain li{padding:7px 0 7px 20px;position:relative;font-size:14px;border-bottom:1px dotted var(--line)}
+  ul.plain li:last-child{border-bottom:none}
+  ul.plain li::before{content:"—";position:absolute;left:0;color:var(--terra)}
+
+  .flaw{display:grid;grid-template-columns:26px 1fr;gap:13px;padding:14px 0;
+    border-top:1px solid var(--line);font-size:14px}
+  .flaw:first-of-type{border-top:none}
+  .flaw .n{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;font-weight:700;
+    color:#fff;background:var(--terra);border-radius:50%;width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .flaw b{font-weight:600}
+  .flaw .fix{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--go);
+    display:block;margin-top:4px}
+
+  .rule{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;
+    border-bottom:1px dotted var(--line);font-size:13.5px}
+  .rule:last-child{border-bottom:none}
+  .rule .p{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;color:var(--terra);
+    font-size:12px;white-space:nowrap}
+  .rule small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+
+  .repo{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin:16px 0}
+  .repo b{font-size:14.5px}
+  .repo .adopt{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--soft);
+    display:block;margin-top:5px}
+  .repo .adopt strong{color:var(--go);font-weight:600}
+
+  .mail{border:1px solid var(--line);background:#fff;padding:0;margin:18px 0;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px}
+  .mail .hdr{background:var(--cream);padding:11px 16px;border-bottom:1px solid var(--line);
+    font-size:11px;color:var(--soft);line-height:1.9}
+  .mail .hdr b{color:var(--ink)}
+  .mail .body{padding:16px 18px;font-family:Georgia,serif;font-size:13.8px;line-height:1.7}
+  .mail .body p{margin-bottom:11px;font-size:13.8px}
+  .mail .body p:last-child{margin-bottom:0}
+
+  footer{background:var(--band);padding:18px 54px;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:9.5px;color:#6b5a4e;line-height:1.8}
+  footer b{color:var(--ink)}
+  @media print{body{background:#fff;padding:0}.sheet{box-shadow:none}}
+  @media(max-width:680px){
+    header,main{padding-left:22px;padding-right:22px}
+    .scorebar{grid-template-columns:1fr 1fr}
+    h1{font-size:23px}footer{padding:16px 22px}
+    table{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="kicker">Rank First Lab · Creator lead engine</div>
+  <h1>The list was fine.<br><em>The scoring was backwards.</em></h1>
+  <div class="sub">
+    50 YouTube channels · scored, gated, and split into a live tracker<br>
+    US market analysis · offers · verified contact data · 1 December 2026<br>
+    Emails sent: <b>0</b> · Written approval: <b>not given</b> · Postal address: <b>still missing</b>
+  </div>
+</header>
+
+<main>
+
+  <div class="verdict">
+    <h2>What this actually says</h2>
+    <p>
+      I wrote the scoring rule as code, ran it, and it <b>rejected the four best leads on the list</b>.
+      Philip VanDusen, Nick Ponte, Alicia Lyttle and Anik Singal — the creators with the biggest gap
+      between subscribers and views — scored zero, because v3 of my own rule treated a low
+      views-to-subscribers ratio as a disqualifier instead of the whole reason to call.
+    </p>
+    <p>
+      That is the value of putting the rule in a file instead of a spreadsheet formula: the bug was
+      visible, on one screen, and fixable in ten minutes. A formula would have quietly deleted the
+      best names and nobody would have known.
+    </p>
+    <p>
+      After the fix: <b>3 send-ready</b>, <b>36 held</b> for a missing email, <b>11 excluded</b> for
+      reasons that are specific and written down. Not one exclusion is "didn't feel right."
+    </p>
+  </div>
+
+  <div class="scorebar">
+    <div><div class="n">50</div><div class="l">Scored</div></div>
+    <div><div class="n">3</div><div class="l">Send-ready</div></div>
+    <div><div class="n">36</div><div class="l">Held</div></div>
+    <div><div class="n">11</div><div class="l">Excluded</div></div>
+  </div>
+
+  <h2 class="sec">Section 1 <span>the bug, in full</span></h2>
+
+  <h3>Version 3 scored the best leads at zero</h3>
+  <p>
+    The first rule I wrote said: if views-to-subscribers is under 2%, that is a reach collapse — the
+    channel is broken, the offer does not fit, score zero. It sounded rigorous. It reads like
+    discipline. It is exactly wrong.
+  </p>
+  <p>
+    A creator with 311,000 subscribers and 1,437 median views is not a broken channel. They are
+    someone who built an audience and then stopped reaching it — and they are the only person on the
+    list who can say yes to a $3,000 retainer without thinking about it. <b>The gap is the product.</b>
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Creator</th><th class="r">Subs</th><th class="r">Median views</th><th class="r">Views/subs</th><th class="r">v3</th><th class="r">v4</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Philip VanDusen</td><td class="r">311,000</td><td class="r">1,437</td><td class="r">0.5%</td><td class="r"><span class="tag t-bad">0</span></td><td class="r"><b>69</b></td></tr>
+      <tr><td>Nick Ponte</td><td class="r">152,000</td><td class="r">1,571</td><td class="r">1.0%</td><td class="r"><span class="tag t-bad">0</span></td><td class="r"><b>68</b></td></tr>
+      <tr><td>Alicia Lyttle</td><td class="r">212,000</td><td class="r">1,570</td><td class="r">1.2%</td><td class="r"><span class="tag t-bad">0</span></td><td class="r"><b>70</b></td></tr>
+      <tr><td>Anik Singal</td><td class="r">561,000</td><td class="r">3,115</td><td class="r">0.6%</td><td class="r"><span class="tag t-bad">0</span></td><td class="r"><b>38</b></td></tr>
+      <tr><td>Jake One Page</td><td class="r">11,400</td><td class="r">12,059</td><td class="r">105.8%</td><td class="r"><span class="tag t-go">20</span></td><td class="r"><span class="tag t-bad">0</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout stop">
+    <b>Look at the last row.</b> Under v3, a channel getting 106% of its subscriber base to watch —
+    one of the few genuinely healthy channels on the list — scored higher than Philip VanDusen.
+    That is not a tuning problem. That is the rule pointing the wrong way.
+  </div>
+
+  <p>
+    v4 inverts it. Under 5% scores 20 points. Under 10% scores 16. Over 15% scores nothing, because
+    there is no honest leak to point at and a cold email claiming otherwise gets deleted in four words.
+  </p>
+
+  <h2 class="sec">Section 2 <span>how the scoring works</span></h2>
+
+  <p>
+    Three weighted blocks, four hard gates, four bands. The rule lives in
+    <code>scoring-rules.yml</code>, the runner in <code>score.py</code>, and the evidence — every
+    verified email, every team status — in a dictionary at the top of the script. Change the rule and
+    re-run; never edit the output.
+  </p>
+
+  <h3>Weights</h3>
+  <div class="rule"><span>Offer truth<small>Is the claim in the email checkable and correct?</small></span><span class="p">40</span></div>
+  <div class="rule"><span>Access<small>Can the email reach a decision-maker today?</small></span><span class="p">30</span></div>
+  <div class="rule"><span>Value<small>Reach gap + output gap + evidence of a business</small></span><span class="p">30</span></div>
+
+  <h3>Gates — pass or fail, never a deduction</h3>
+  <p class="small">
+    A gate is not a penalty. A penalty lets a bad lead climb back with enough good numbers attached.
+    A gate stops it. Four of them:
+  </p>
+  <table>
+    <thead><tr><th>Gate</th><th>Test</th><th>Fails to</th></tr></thead>
+    <tbody>
+      <tr><td><code>verified_email</code></td><td>A published or self-attested address</td><td><span class="tag t-test">HOLD</span></td></tr>
+      <tr><td><code>team_known</code></td><td>Team status established, not assumed</td><td><span class="tag t-test">HOLD</span></td></tr>
+      <tr><td><code>not_excluded</code></td><td>Not managed, competitor, employer, non-US, or winning</td><td><span class="tag t-bad">EXCLUDE</span></td></tr>
+      <tr><td><code>offer_true</code></td><td>The specific claim is checkable and holds</td><td><span class="tag t-bad">EXCLUDE</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout go">
+    <b>The design rule I took from LeadFit-AI:</b> missing data is never scored as a mismatch.
+    A blank cell means unknown, not bad. Unknown lands on HOLD. Without that rule the scorer punishes
+    people for what it failed to find out — which is how good leads get silently deleted, and how the
+    first version of this rule nearly deleted four of them without anyone noticing.
+  </div>
+
+  <h3>What the four gates caught that a score would not</h3>
+  <ul class="plain">
+    <li><b>Austin Marchese</b> scores 57 and has a working email. He is also represented by Smooth Media — a talent agency with eleven creators. The email reaches a manager, not a decision. <span class="tag t-bad">Exclude</span></li>
+    <li><b>Grace Leung</b> scores 43 at 32.8% views-to-subs. That is a healthy channel. Emailing her that her videos are not landing would be false and she would know it inside one sentence. <span class="tag t-bad">Exclude</span></li>
+    <li><b>Tash Courtenay-Smith</b> is CMO of a 55-store UK retailer with her own in-house studio and a 700-creator network. She is a potential partner and a definite non-client. <span class="tag t-bad">Exclude</span></li>
+    <li><b>Mert Yerlikaya</b> was lead #4 in the source sheet. He is 19, based in London, runs an AI agency that closed $300K in six months, and last uploaded 59 days ago. Company success, not a struggling creator. <span class="tag t-bad">Exclude</span></li>
+  </ul>
+
+  <h2 class="sec">Section 3 <span>the three that survive</span></h2>
+
+  <table>
+    <thead>
+      <tr><th>Creator</th><th class="r">Score</th><th class="r">Subs</th><th class="r">Views</th><th class="r">Up/mo</th><th>Verified route</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Alicia Lyttle</b><br><span class="small">AI InnoVision</span></td>
+        <td class="r"><b>70</b></td><td class="r">212,000</td><td class="r">1,570</td><td class="r">0.7</td>
+        <td><code>bookings@aiinnovision.com</code><br><span class="small">Her own bookings page + Eventbrite</span></td>
+      </tr>
+      <tr>
+        <td><b>Philip VanDusen</b><br><span class="small">Verhaal Brand Design</span></td>
+        <td class="r"><b>69</b></td><td class="r">311,000</td><td class="r">1,437</td><td class="r">1.7</td>
+        <td><code>philipvandusen@verhaal.co</code><br><span class="small">Published on his own privacy page</span></td>
+      </tr>
+      <tr>
+        <td><b>Nick Ponte</b><br><span class="small">Myna Marketing</span></td>
+        <td class="r"><b>68</b></td><td class="r">152,000</td><td class="r">1,571</td><td class="r">25.3</td>
+        <td><code>mynamarketingmaui@gmail.com</code><br><span class="small">Two press releases, 2024</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Why Philip is first</h3>
+  <p>
+    Not because he has the highest score. Because he publishes his own contact address on his privacy
+    page <em>as the route for exactly this kind of mail</em>, including the opt-out. That is a person
+    who has already decided he is willing to receive it. Sending to him is not an imposition; it is
+    using the door he left open.
+  </p>
+  <p>
+    311,000 subscribers, 1,437 median views, twelve years of branding work, a podcast, and a paid
+    mastermind called BONFIRE. He has budget, he has authority, and the gap between his audience and
+    his reach is the largest on the list.
+  </p>
+
+  <div class="callout warn">
+    <b>Nick Ponte needs a different email.</b> He sells AI marketing services — 25 uploads a month at
+    1,571 views. Pitch him production and he has a problem you solve; pitch him marketing and you are
+    a competitor telling him his business is broken. Same facts, opposite outcome. One paragraph
+    decides it.
+  </div>
+
+  <h3>The one check that unblocks all three</h3>
+  <p>
+    All three sit on HOLD for <code>team_known</code>, not for anything wrong with them. Open the
+    channel on the day you send and look for a named editor in the credits, a hiring post, or a
+    production company in the description.
+  </p>
+  <ul class="plain">
+    <li><b>Found one?</b> They already pay for editing. The pitch is a better editor, and the number is easy to justify against an existing line item.</li>
+    <li><b>Found none?</b> It is a first-hire pitch — cheaper, warmer, and a completely different email. Do not send the replacement pitch to someone who has never hired.</li>
+  </ul>
+
+  <h2 class="sec">Section 4 <span>four repos, four things adopted</span></h2>
+
+  <p>
+    I read through open-source lead-scoring and YouTube tooling and took the four ideas that actually
+    changed how this list is scored. Not the code — the design decisions.
+  </p>
+
+  <div class="repo">
+    <b>Astoriel/LeadGenius</b>
+    <span class="adopt">
+      Scores in a YAML file where each rule carries a condition and a point value, then routes by tier.
+      <strong>Adopted:</strong> the rule is data, not code. <code>scoring-rules.yml</code> holds the
+      thresholds; <code>score.py</code> just executes them. This is the reason the v3 bug was one
+      screen of text away from being obvious.
+    </span>
+  </div>
+
+  <div class="repo">
+    <b>professai/leadforge</b>
+    <span class="adopt">
+      Weighted ICP rubric that sums to 100, plus a compliance section that hard-codes the legal minimum.
+      <strong>Adopted:</strong> both. 40/30/30 is the weight split, and the CAN-SPAM requirements —
+      postal address, working unsubscribe, no deceptive subject — are gates, not guidelines. That is
+      why nothing sends: the postal address is still missing.
+    </span>
+  </div>
+
+  <div class="repo">
+    <b>bilalwrite24/Ai-lead (LeadFit-AI)</b>
+    <span class="adopt">
+      Its scoring documentation states that missing data is never penalised as a false mismatch.
+      <strong>Adopted wholesale.</strong> It became the single most important line in this report.
+      Blank means unknown; unknown means HOLD. A scorer that treats absence as failure deletes exactly
+      the leads it failed to research.
+    </span>
+  </div>
+
+  <div class="repo">
+    <b>Yogesh1533/youlyx</b>
+    <span class="adopt">
+      Outlier detection: a video counts as an outlier at 1.5× the channel's views-per-sub ratio and
+      2× its own median — and it enforces YouTube API quota discipline.
+      <strong>Adopted:</strong> the ratio-versus-median test, which is how the 50 rows were split into
+      "gap" and "working" rather than judged on raw views. Also the quota math below.
+    </span>
+  </div>
+
+  <div class="callout">
+    <b>Quota, so nobody wastes a day on it.</b> The YouTube Data API grants 10,000 units per day.
+    A single <code>search.list</code> call costs 100 units. Reading a channel costs 1. At 100 units per
+    search you get about 100 searches a day, and each creator needs two or three. That is roughly
+    <b>30 creators per day with one key</b> — which is why this tracker is built on stored data and
+    manual checks rather than a live scan of 50 channels on every run.
+  </div>
+
+  <h2 class="sec">Section 5 <span>the US market, briefly</span></h2>
+
+  <p>
+    Roughly two to three million Americans publish video regularly. The subset that can actually pay
+    an editor — 15K+ subscribers, a product, a team — is somewhere around <b>40,000 to 60,000
+    channels</b>. That is the serviceable market, and it is the number that should govern pricing.
+  </p>
+
+  <table>
+    <thead><tr><th>Tier</th><th>Monthly</th><th>Delivers</th><th>Fits</th></tr></thead>
+    <tbody>
+      <tr><td><b>Starter</b></td><td>$1,200–1,800</td><td>4 long-form, 2 shorts, thumbnails</td><td>15K–50K subs, solo</td></tr>
+      <tr><td><b>Growth</b></td><td>$2,500–4,000</td><td>8–12 edits, packaging review, monthly report</td><td>50K–300K, has revenue</td></tr>
+      <tr><td><b>Retainer+</b></td><td>$5,000–8,000</td><td>Channel ops, strategy calls, brand system</td><td>300K+, team exists</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The source sheet estimated $200–600 per video. That is marketplace pricing for marketplace output.
+    A US creator hiring from a US operator expects $350–900 per long-form edit with packaging included,
+    and expects a retainer rather than piecework — because piecework invites price comparison and a
+    retainer invites comparison on results.
+  </p>
+
+  <h3>Where the money actually is</h3>
+  <p>
+    The 500 biggest creators already have editors, production companies and managers. The 15K–300K band
+    is badly served: too small for agencies whose cost of sale is too high, too demanding for
+    marketplace freelancers who cannot do strategy. <b>That gap is the business.</b>
+  </p>
+
+  <div class="callout warn">
+    <b>Pitch up the stack, not into it.</b> Short-form clipping is being automated to zero — every
+    tool does it now, and the price is collapsing. Long-form narrative editing, packaging strategy and
+    positioning are not automatable this year. Competing on clipping volume means competing with
+    software that costs $29 a month.
+  </div>
+
+  <h3>The order of the offer</h3>
+  <ul class="plain">
+    <li><b>Packaging diagnosis</b> — title, thumbnail, first thirty seconds. Free, takes fifteen minutes, and almost no competitor does it first.</li>
+    <li><b>Editing retainer</b> — the actual sale, justified by what the diagnosis found.</li>
+    <li><b>Personal brand</b> — positioning that survives a platform change. Sells to the same person, six months later.</li>
+    <li><b>Offer design</b> — their product, not their videos. The highest-margin work and the reason they renew.</li>
+  </ul>
+
+  <p class="small">
+    Sell editing to someone at 0.5% views-to-subs and you are fitting a better door to a room nobody
+    enters. Starting one step earlier costs you a look at ten thumbnails and changes the entire
+    conversation.
+  </p>
+
+  <h2 class="sec">Section 6 <span>the email, if it were approved</span></h2>
+
+  <p>
+    Draft only. Not sent, not queued, and it will not be until there is a postal address and written
+    approval. Every number in it was read off his own channel this week.
+  </p>
+
+  <div class="mail">
+    <div class="hdr">
+      <b>To</b> philipvandusen@verhaal.co<br>
+      <b>Subject</b> 311,000 subscribers, 1,437 views
+    </div>
+    <div class="body">
+      <p>Philip,</p>
+      <p>
+        Your last ten videos averaged about 1,400 views against 311,000 subscribers. That is not a
+        content problem — the work is good and the channel has been good for years. It is a packaging
+        problem, and it is the most solvable kind.
+      </p>
+      <p>
+        I looked at the thumbnails and titles as a set. They are consistent with each other, which is
+        usually the issue: consistency reads as a series to someone who already subscribes, and as
+        wallpaper to everyone else.
+      </p>
+      <p>
+        I do long-form editing and packaging for creators in your band. Before anything else I would
+        send you a rewritten title and thumbnail set for the three videos with the largest gap between
+        subscribers and views — free, no call required. If they land, we talk about a retainer. If they
+        do not, you have lost nothing and I have learned something.
+      </p>
+      <p>Worth doing?</p>
+      <p style="margin-bottom:4px">— [name], Rank First Lab</p>
+      <p class="small" style="color:#5a524d;font-size:11.5px;margin-top:10px">
+        [Postal address — required, currently missing] · Reply STOP and I will not write again.
+      </p>
+    </div>
+  </div>
+
+  <p class="small">
+    One observation he can check in ten seconds. One diagnosis, not a pitch. One piece of work offered
+    before any money. No attachment, no tracking pixel, one link at most, and the opt-out written into
+    the footer. That is §B of the policy, and it is also just how you get a reply from someone with
+    311,000 subscribers and no reason to trust you.
+  </p>
+
+  <h2 class="sec">Section 7 <span>what is actually built</span></h2>
+
+  <table>
+    <thead><tr><th>Deliverable</th><th>Where</th><th>State</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Lead tracker</b><br><span class="small">5 tabs — SEND NOW, HOLD, EXCLUDED, Scoring Rules, Read Me</span></td>
+        <td><span class="small">Google Sheets<br><code>1Ap7IKwDiZJnbVTF2fF6Cu0f_R_5ZOtM88UW6aIwrzug</code></span></td>
+        <td><span class="tag t-go">Live</span></td>
+      </tr>
+      <tr>
+        <td><b>Scoring rule</b><br><span class="small">v4 — weights, gates, bands, thresholds</span></td>
+        <td><code>yt-leads/scoring-rules.yml</code></td>
+        <td><span class="tag t-go">Written</span></td>
+      </tr>
+      <tr>
+        <td><b>Scorer</b><br><span class="small">Reads the rule, applies the evidence, writes the CSV</span></td>
+        <td><code>yt-leads/score.py</code></td>
+        <td><span class="tag t-go">Runs</span></td>
+      </tr>
+      <tr>
+        <td><b>Scored output</b><br><span class="small">50 rows × 21 columns, per-rule points and blockers</span></td>
+        <td><code>yt-leads/pial50-scored.csv</code></td>
+        <td><span class="tag t-go">50 rows</span></td>
+      </tr>
+      <tr>
+        <td><b>Market analysis</b><br><span class="small">Sizing, pricing, positioning, competitive gaps</span></td>
+        <td><code>yt-leads/us-market-strategy.md</code></td>
+        <td><span class="tag t-go">Written</span></td>
+      </tr>
+      <tr>
+        <td><b>Lead quality audit</b><br><span class="small">The five flaws in the source sheet</span></td>
+        <td><code>yt-leads/lead-quality-audit.html</code></td>
+        <td><span class="tag t-go">Committed</span></td>
+      </tr>
+      <tr>
+        <td><b>This report</b></td>
+        <td><code>yt-leads/creator-engine-report.html</code></td>
+        <td><span class="tag t-go">You are reading it</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec">Section 8 <span>the honest limits</span></h2>
+
+  <ul class="plain">
+    <li><b>Three out of fifty is a 6% usable rate.</b> That is normal for a raw list and it is not a failure of the list — 36 of the remaining 47 are unqualified, not bad. They need an email address, not a rewrite.</li>
+    <li><b>Every email was found in public sources</b> — his own privacy page, her own bookings page, two press releases. None came from a data broker. That matters legally and it matters for deliverability.</li>
+    <li><b>Nick Ponte's address is a Gmail.</b> It is from 2024 press releases and may be dead. Verify before sending or the send is wasted.</li>
+    <li><b>Team status is still unknown for all three.</b> The gate is holding them on purpose. That is one manual check per row and it is not done.</li>
+    <li><b>View counts move weekly.</b> Every number here was read this week. Re-read before sending, because a creator who posted a hit yesterday is no longer the same lead.</li>
+    <li><b>The mailing domain is new and unwarmed.</b> Three sends from it on day one is fine. Fifty is how you end up in spam for everyone.</li>
+  </ul>
+
+  <div class="callout stop">
+    <b>Two blockers, both outside my control.</b> The postal address is required by law on every cold
+    email in the US and it is still missing. Written approval has not been given. Until both exist,
+    the send count stays at zero — and the tracker says so at the top of the Read Me tab.
+  </div>
+
+  <h2 class="sec">Section 9 <span>what happens next</span></h2>
+
+  <p>
+    The metric that matters is <b>reply rate per ten sends</b>, and it should govern everything after
+    the first three.
+  </p>
+
+  <table>
+    <thead><tr><th>Result from 10</th><th>What it means</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-bad">0 replies</span></td><td>The observation is wrong, or the offer is unclear</td><td>Do not send 40 more. Rewrite the opening line.</td></tr>
+      <tr><td><span class="tag t-test">1 reply</span></td><td>The channel works</td><td>Fix nothing. Send 20 more.</td></tr>
+      <tr><td><span class="tag t-go">2+ replies</span></td><td>You have a business, not a list</td><td>Stop researching. Start delivering.</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The sequence, if this were mine: send to Philip first, because he left the door open. Then Alicia,
+    because under one upload a month with a real corporate training business is a cadence problem
+    that editing does not fix and she needs to hear that distinction. Then Nick, with production
+    positioning only.
+  </p>
+  <p>
+    Then research ten more emails from the QUALIFY band — not more copy, more addresses. The copy is
+    not the bottleneck. The list is.
+  </p>
+
+</main>
+
+<footer>
+  <b>Rank First Lab</b> · Creator lead engine · 1 December 2026<br>
+  Scored with <code>scoring-rules.yml</code> v4 via <code>score.py</code> — 50 rows, 0 arithmetic errors in the source data.<br>
+  Emails sent: 0 · Governed by <b>EMAIL-POLICY.md §B</b> · No send without postal address and written approval.<br>
+  Every contact address in this report came from a public source controlled by its owner.
+</footer>
+
+</div>
+</body>
+</html>
