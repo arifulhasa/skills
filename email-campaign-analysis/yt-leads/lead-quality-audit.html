@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Quality Audit — Pial's 50 YouTube Channels</title>
+<style>
+  :root{
+    --ink:#1d1d1d;--soft:#5a524d;--terra:#b4552d;--terra-d:#8f4020;
+    --cream:#fdf6ef;--paper:#fffdfa;--line:#e7d5c8;--band:#f4e4d6;
+    --stop:#a8321f;--go:#2f6b3c;--warn:#9c6a12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;background:#efe7df;color:var(--ink);
+    line-height:1.63;padding:32px 16px;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:900px;margin:0 auto;background:var(--paper);
+    box-shadow:0 2px 40px rgba(60,35,20,.13);border-top:5px solid var(--terra)}
+  header{padding:40px 54px 26px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--terra);margin-bottom:12px}
+  h1{font-size:30px;font-weight:normal;line-height:1.2;letter-spacing:-.015em;margin-bottom:10px}
+  h1 em{color:var(--terra);font-style:normal}
+  .sub{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--soft);line-height:1.85}
+  main{padding:34px 54px 46px}
+
+  .verdict{border:1px solid var(--stop);background:#fdf3f1;padding:24px 26px;margin-bottom:32px}
+  .verdict h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--stop);margin-bottom:12px;font-weight:700}
+  .verdict p{font-size:15px;margin-bottom:10px}
+  .verdict p:last-child{margin-bottom:0}
+  .verdict b{color:var(--stop)}
+
+  .scorebar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);margin:26px 0}
+  .scorebar div{background:var(--paper);padding:17px 14px;text-align:center}
+  .scorebar .n{font-size:27px;letter-spacing:-.02em;color:var(--terra);line-height:1.1}
+  .scorebar .l{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--soft);margin-top:5px}
+
+  h2.sec{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--terra);font-weight:700;margin:36px 0 6px;
+    padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h2.sec span{float:right;color:#b9a99c;letter-spacing:.06em;font-weight:400;font-size:10px}
+  h2.sec:first-child{margin-top:0}
+  h3{font-size:16.5px;font-weight:normal;margin:22px 0 8px}
+  p{margin-bottom:13px;font-size:14.5px}
+  p.small{font-size:13px;color:var(--soft)}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:12.8px}
+  th{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;letter-spacing:.1em;
+    text-transform:uppercase;text-align:left;color:var(--soft);font-weight:600;
+    padding:8px 9px;border-bottom:1px solid var(--ink);background:var(--cream)}
+  td{padding:9px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.r{text-align:right;white-space:nowrap}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;background:var(--cream);
+    padding:1px 5px;border-radius:2px;color:var(--terra-d)}
+
+  .callout{background:var(--cream);border-left:3px solid var(--terra);padding:15px 19px;
+    margin:17px 0;font-size:14px}
+  .callout b{color:var(--terra-d)}
+  .callout.warn{border-left-color:var(--warn);background:#fdf8ed}
+  .callout.go{border-left-color:var(--go);background:#f2f7f3}
+  .callout.stop{border-left-color:var(--stop);background:#fdf3f1}
+
+  .tag{display:inline-block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:8.5px;
+    letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;
+    vertical-align:middle;white-space:nowrap}
+  .t-go{background:#e3f0e6;color:var(--go)}
+  .t-test{background:#fbf0da;color:var(--warn)}
+  .t-own{background:#e8e3ef;color:#4a3b6b}
+  .t-under{background:#eee9e4;color:var(--soft)}
+  .t-bad{background:#fbe4e0;color:var(--stop)}
+
+  ul.plain{list-style:none;margin:10px 0}
+  ul.plain li{padding:7px 0 7px 20px;position:relative;font-size:14px;border-bottom:1px dotted var(--line)}
+  ul.plain li:last-child{border-bottom:none}
+  ul.plain li::before{content:"—";position:absolute;left:0;color:var(--terra)}
+
+  .flaw{display:grid;grid-template-columns:26px 1fr;gap:13px;padding:14px 0;
+    border-top:1px solid var(--line);font-size:14px}
+  .flaw:first-of-type{border-top:none}
+  .flaw .n{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;font-weight:700;
+    color:#fff;background:var(--stop);border-radius:50%;width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .flaw b{font-weight:600}
+  .flaw .fix{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--go);
+    display:block;margin-top:4px}
+
+  footer{background:var(--band);padding:18px 54px;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:9.5px;color:#6b5a4e;line-height:1.8}
+  footer b{color:var(--ink)}
+  @media print{body{background:#fff;padding:0}.sheet{box-shadow:none}}
+  @media(max-width:680px){
+    header,main{padding-left:22px;padding-right:22px}
+    .scorebar{grid-template-columns:1fr 1fr}
+    h1{font-size:23px}footer{padding:16px 22px}
+    table{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div class="kicker">Rank First Lab · Lead quality audit</div>
+  <h1>Pial's 50 channels —<br><em>verified, and mostly wrong</em></h1>
+  <div class="sub">
+    Source: “Pial find 50 lead” Google Sheet · Audited 1 December 2026<br>
+    Nothing emailed · No fixes applied to the source sheet
+  </div>
+</header>
+
+<main>
+
+  <div class="verdict">
+    <h2>The verdict in one paragraph</h2>
+    <p>
+      The <b>data collection is genuinely good</b> — 50 channels, subscriber and view counts,
+      upload cadence, budget estimates. Every one of those calculations checks out; I re-derived
+      the views-to-subs ratios and found <b>zero arithmetic errors</b>. That is not nothing.
+    </p>
+    <p>
+      The problem is the column that drives every decision: <b>“Team.”</b> It says
+      “Not seen” for <b>36 of 50 channels</b>. “Not seen” is not a finding. It means nobody looked.
+      Every estimate of whether a creator needs an editor — and therefore whether the pitch is true —
+      rests on that column. Right now, roughly three quarters of this list is unqualified.
+    </p>
+  </div>
+
+  <div class="scorebar">
+    <div><div class="n">50</div><div class="l">Rows</div></div>
+    <div><div class="n">0</div><div class="l">Math errors</div></div>
+    <div><div class="n">36</div><div class="l">“Not seen” teams</div></div>
+    <div><div class="n">0</div><div class="l">Emails</div></div>
+  </div>
+
+  <h2 class="sec">Section 1 <span>what the sheet does well</span></h2>
+  <h3>Four things I checked and could not break</h3>
+  <ul class="plain">
+    <li><b>The ratio column is correct.</b> I recomputed views ÷ subscribers for all 50 rows. Zero mismatches above 1.5 percentage points. Nobody eyeballed these.</li>
+    <li><b>Budgets scale sensibly with output.</b> Shane Hummus at 35 uploads/month and $7K–10K. Aurora Winter at 0.3 uploads/month and $3K–5K. The tiers aren't decorative.</li>
+    <li><b>The signal choice is right.</b> Sorting by views-per-subscriber rather than raw subscribers is the correct instinct — it finds the channels that stopped reaching their own audience.</li>
+    <li><b>Nobody is padded in.</b> 50 rows, 50 distinct channels, no filler. A lot of lead lists are 40 real rows and 10 invented ones.</li>
+  </ul>
+
+  <div class="callout go">
+    <b>This is a real research effort.</b> Whoever built it understands what the offer is. That is
+    rarer than it should be. The problems below are fixable in an afternoon, not a rebuild.
+  </div>
+
+  <h2 class="sec">Section 2 <span>the five things that are wrong</span></h2>
+
+  <div class="flaw">
+    <span class="n">1</span>
+    <span>
+      <b>“Not seen” is doing the work of a real answer — on 36 of 50 rows.</b>
+      The column is called “Team,” and for 72% of leads the value is an admission that no one checked.
+      It is placed next to “Has team” and “Team likely,” so it reads like a finding. It is not.
+      <span class="fix">Fix: rename the column to “Team evidence” and allow only three values — “Confirmed (link)”, “Inferred (reason)”, “Unknown”. “Unknown” must default to no-send.</span>
+    </span>
+  </div>
+
+  <div class="flaw">
+    <span class="n">2</span>
+    <span>
+      <b>“Budget / month” is invented, and the pitch depends on it.</b>
+      50 rows × $3K–10K works out to roughly <code>$93,700–$140,600 per month</code> of implied editing spend
+      across this list — about <b>$1.1M–$1.7M a year</b>. That figure is not evidence of anything. It is the
+      sheet's own hypothesis multiplied by 50.
+      <span class="fix">Fix: replace with a single honest column — “Est. annual business revenue” — and mark each value as Verified, Estimated, or Unknown.</span>
+    </span>
+  </div>
+
+  <div class="flaw">
+    <span class="n">3</span>
+    <span>
+      <b>Zero email addresses. Zero contact routes of any kind.</b>
+      Not one column, not one row. This is the same blocker as the NYC spa list: you cannot email
+      50 people whose addresses you do not have. A business inquiry route exists for most of these
+      channels — it is just not collected.
+      <span class="fix">Fix: add “Business email” and “Source of email” columns. Blank means not ready to send, not “find later”.</span>
+    </span>
+  </div>
+
+  <div class="flaw">
+    <span class="n">4</span>
+    <span>
+      <b>The list mixes three different businesses and treats them as one segment.</b>
+      Class <span class="tag t-go">GO</span> is 7 rows, <span class="tag t-test">TEST</span> 19,
+      <span class="tag t-own">OWN TEAM</span> 12, <span class="tag t-under">UNDER 3K</span> 12.
+      Those are not the same offer. A creator with a team needs an editor replaced. A creator with
+      no team needs a first hire. A 3,630-subscriber channel needs neither — it needs to make more videos
+      or stop making them.
+      <span class="fix">Fix: split into three sheets — “Pitch now”, “Pitch if verified”, “Do not pitch”. One offer per sheet.</span>
+    </span>
+  </div>
+
+  <div class="flaw">
+    <span class="n">5</span>
+    <span>
+      <b>Several rows are not prospects at all.</b>
+      Tash Courtenay-Smith is the CMO of a British beauty retailer with an in-house production studio —
+      not an editing client. Claire Bahn is marked “Competitor-ish” and left on the list anyway.
+      And the auditing problem below, which is the serious one.
+      <span class="fix">Fix: any row marked competitor, agency, employer, or employee gets its own tab and is never sent to.</span>
+    </span>
+  </div>
+
+  <h2 class="sec">Section 3 <span>verification — three rows I checked against the live web</span></h2>
+  <p>
+    I spot-checked rows where the sheet's claim was specific enough to verify. Two of three were materially wrong.
+  </p>
+
+  <table>
+    <tr>
+      <th style="width:20%">Channel</th><th style="width:19%">Sheet says</th>
+      <th style="width:38%">What is actually true</th><th>Verdict</th>
+    </tr>
+    <tr>
+      <td><b>Grace Leung</b></td>
+      <td>153,000 subs<br>50,113 views<br>“Brendan-like AI strategy”</td>
+      <td>Channel exists as described. Digital growth consultant, newsletter at grooveanchor.com,
+          consulting at graceleung.com. 50K median views on 153K subs is a <b>healthy</b> channel,
+          not a struggling one — 32.8% views-to-subs.</td>
+      <td><span class="tag t-bad">Wrong framing</span><br>
+          This is a success story, not a leak. Pitching “your videos aren’t landing” here would
+          be false and instantly obvious.</td>
+    </tr>
+    <tr>
+      <td><b>Austin Marchese</b></td>
+      <td>104,000 subs<br>“Newsletter; ex-COO”<br>Tagged UNDER $3K</td>
+      <td><b>105K subs</b>, and one video — “Stop Prompting Claude” — has <b>1.4 million views</b>.
+          Channel bio lists <code>austinmarchese@smoothmedia.co</code>. Smooth Media is a talent
+          management company (11 creators, 6.5M combined subs).</td>
+      <td><span class="tag t-bad">Badly mispriced</span><br>
+          He is <b>represented by a management agency</b>. You do not cold-pitch a managed creator;
+          you pitch the manager. And he is not an under-$3K channel.</td>
+    </tr>
+    <tr>
+      <td><b>Tash Courtenay-Smith</b></td>
+      <td>UNDER $3K<br>“CMO at Bodycare”<br>“no product”</td>
+      <td>CMO of a 55-year-old British retailer with 55+ stores, an in-house content studio, a
+          700-creator network and an AI platform (AIMEE). Also co-founder of Transact Media Group,
+          seed investor in Triple Whale.</td>
+      <td><span class="tag t-bad">Not a client</span><br>
+          She runs production infrastructure. She is a potential <b>partner</b> or referrer,
+          never an editing customer.</td>
+    </tr>
+  </table>
+
+  <div class="callout stop">
+    <b>The pattern matters more than the three rows.</b> In each case the sheet captured a true
+    surface fact (subs, views, job title) and then drew a conclusion the fact does not support.
+    That is the failure mode that produces cold emails telling successful people they are failing.
+    It happened on the NYC spa list too, and it cost a full rebuild.
+    <b>Verify before you claim, not after you send.</b>
+  </div>
+
+  <h2 class="sec">Section 4 <span>what I would actually send to, and in what order</span></h2>
+
+  <h3>Tier 1 — strongest honest pitch <span class="tag t-go">GO</span></h3>
+  <table>
+    <tr><th>Channel</th><th class="r">Subs</th><th class="r">Views</th><th class="r">Ratio</th><th class="r">Last post</th><th>Why the pitch is true</th></tr>
+    <tr>
+      <td><b>Philip VanDusen</b></td><td class="r">311,000</td><td class="r">1,437</td>
+      <td class="r"><b>0.5%</b></td><td class="r">35 d</td>
+      <td>311K subscribers and 1,437 views. 35 years in branding, an agency, a podcast.
+          A real business whose YouTube has almost completely stopped reaching anyone.</td>
+    </tr>
+    <tr>
+      <td><b>Nick Ponte</b></td><td class="r">152,000</td><td class="r">1,571</td>
+      <td class="r">1.0%</td><td class="r">today</td>
+      <td>25 uploads a month at 1,571 views each. That is enormous effort producing almost no reach.
+          Runs Myna Marketing and the AI Control Room — real revenue to protect.</td>
+    </tr>
+    <tr>
+      <td><b>Mert Yerlikaya</b></td><td class="r">3,630</td><td class="r">3,348</td>
+      <td class="r">92.2%</td><td class="r">59 d</td>
+      <td>The opposite problem: tiny audience, excellent engagement, <b>two months silent</b>.
+          An 11-person consulting firm that stopped publishing. The pitch is “start again”, not “edit better”.</td>
+    </tr>
+    <tr>
+      <td><b>Alicia Lyttle</b></td><td class="r">212,000</td><td class="r">2,570</td>
+      <td class="r">1.2%</td><td class="r">14 d</td>
+      <td>212K subs, 1.2%. Runs the AI Business Summit and training business.
+          Large dormant audience, active commercial operation.</td>
+    </tr>
+  </table>
+
+  <h3 style="margin-top:26px">Tier 2 — good numbers, but verify the team first</h3>
+  <p class="small">
+    These have the arithmetic on their side — high cadence, low reach — but “Team likely” is a guess.
+    Confirm whether an editor already exists before writing a word.
+  </p>
+  <table>
+    <tr><th>Channel</th><th class="r">Subs</th><th class="r">Uploads/mo</th><th class="r">Ratio</th><th>Note</th></tr>
+    <tr><td>Anik Singal</td><td class="r">561,000</td><td class="r">4</td><td class="r"><b>0.6%</b></td><td>Worst reach-to-audience gap on the entire list. Lurn, 9-figure business — almost certainly has a team already.</td></tr>
+    <tr><td>Adam Erhart</td><td class="r">735,000</td><td class="r">13.4</td><td class="r">1.0%</td><td>735K subs at 7K views, 13 uploads a month. Huge volume, no reach.</td></tr>
+    <tr><td>Shane Hummus</td><td class="r">1,750,000</td><td class="r"><b>35.1</b></td><td class="r">1.0%</td><td>Largest channel here and the highest cadence. 35 videos a month at 16K views. Someone is already editing this.</td></tr>
+    <tr><td>AI Master</td><td class="r">351,000</td><td class="r">28.5</td><td class="r">1.2%</td><td>Winer Media company channel. 28 uploads, 4K views. Almost certainly a paid team.</td></tr>
+    <tr><td>Jun Yuh</td><td class="r">761,000</td><td class="r">1.7</td><td class="r">2.3%</td><td>Creator College co-founder. Only 1.7 uploads a month — the gap is <b>output</b>, not editing quality.</td></tr>
+  </table>
+
+  <h3 style="margin-top:26px">Do not pitch</h3>
+  <ul class="plain">
+    <li><b>Tash Courtenay-Smith</b> — CMO with in-house production. Partner, not client.</li>
+    <li><b>Claire Bahn</b> — already flagged “Competitor-ish” by the sheet's own author.</li>
+    <li><b>Grace Leung</b> — 32.8% views-to-subs is a healthy channel. No leak to point at honestly.</li>
+    <li><b>Austin Marchese</b> — represented by Smooth Media. Route through the manager or not at all.</li>
+    <li><b>Julia McCoy</b> — the sheet itself notes the channel runs on AI-clone avatars. The problem is format strategy, not editing. Wrong offer.</li>
+    <li><b>Mansel Scheffel, Zinho, Jay E, Calum Johnson, Jake One Page</b> — 56%, 56%, 79%, 65%, 106% views-to-subs. These channels are working. Pitching them is a guess that anyone will believe anything.</li>
+  </ul>
+
+  <h2 class="sec">Section 5 <span>the distribution problem</span></h2>
+  <p>
+    Seventeen of fifty channels sit under 5% views-to-subs. Six sit above 50%. That is not one market,
+    it is two completely different ones, and they need two different offers:
+  </p>
+  <table>
+    <tr><th>Group</th><th class="r">Count</th><th>What is actually wrong</th><th>The offer</th></tr>
+    <tr>
+      <td><b>Under 5%</b></td><td class="r">17</td>
+      <td>Reach collapse. Videos are produced and ignored. Often a packaging problem — titles,
+          thumbnails, hooks — not an editing problem.</td>
+      <td>Editing is the wrong first sell. The honest one is a packaging review. Selling “better editing”
+          to someone whose videos get 0.5% of their subs will not survive the first call.</td>
+    </tr>
+    <tr>
+      <td><b>Over 50%</b></td><td class="r">6</td>
+      <td>Nothing. The channel beats its subscriber base. These are working.</td>
+      <td>None. Either they need <b>more output</b> (a real editing pitch if they are solo), or
+          they need nothing at all.</td>
+    </tr>
+    <tr>
+      <td><b>5–50%</b></td><td class="r">27</td>
+      <td>Mixed. This is the honest middle where an editing offer can be true.</td>
+      <td>Verify team, verify output appetite, then pitch.</td>
+    </tr>
+  </table>
+
+  <div class="callout warn">
+    <b>Under 5% views-to-subs is usually not an editing problem.</b> If a 300K-subscriber channel gets
+    1,400 views, the videos are not being clicked. Better cuts on a video nobody clicks is polishing a
+    door nobody opens. Either reposition the offer as packaging + editing, or drop those rows.
+    Pitching pure editing here will get a reply — just not the one you want.
+  </div>
+
+  <h2 class="sec">Section 6 <span>what to do with this list</span></h2>
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:44%">Action</th><th>Outcome</th></tr>
+    <tr><td>1</td><td>Rename “Team” → “Team evidence”. Restrict to Confirmed / Inferred / Unknown.</td><td>Kills the illusion that 36 rows were researched</td></tr>
+    <tr><td>2</td><td>Split the sheet into Pitch now / Pitch if verified / Never.</td><td>One offer per tab, no mixed messaging</td></tr>
+    <tr><td>3</td><td>Add “Business email” + “Source”. Blank = not ready.</td><td>Turns a research doc into a sendable list</td></tr>
+    <tr><td>4</td><td>Replace invented budget with Verified / Estimated / Unknown revenue.</td><td>Stops the pitch resting on a guess</td></tr>
+    <tr><td>5</td><td>Re-verify the 4 Tier 1 channels personally before any email.</td><td>The claim in the email must be true on the day it sends</td></tr>
+    <tr><td>6</td><td>Research emails for Tier 1 only — 4 channels, not 50.</td><td>Four real addresses beat fifty blanks</td></tr>
+  </table>
+
+  <div class="callout">
+    <b>The uncomfortable arithmetic.</b> Of 50 rows, I would send to <b>4 today</b> with confidence,
+    and to perhaps 8 more after a team check. That is a 24% usable rate — which is normal for a
+    scraped list, and much better than the NYC spa list's 8%. But it means the honest batch is 4–12
+    emails, not 50. Sending 50 to get 4 right is how domains get burned.
+  </div>
+
+  <h2 class="sec">One more thing</h2>
+  <p>
+    Every number in this audit came from the sheet itself, plus three web checks. I have not re-pulled
+    subscriber counts from YouTube — those drift weekly and the sheet's date is not stated. Before any
+    of these four get an email, the channel gets opened, the view count on the last three videos gets
+    read manually, and the business email gets confirmed on the About page.
+  </p>
+  <p class="small">
+    If the sheet's collection date turns out to be more than 30 days old, assume the tiers have moved
+    and re-derive them. Views-to-subs on a channel that just had a hit video will look completely
+    different a month later.
+  </p>
+
+</main>
+
+<footer>
+  <b>Rank First Lab</b> · Lead quality audit of “Pial find 50 lead” · 1 December 2026<br>
+  Source sheet unchanged. No emails sent, no rows edited, no fixes applied without approval.
+</footer>
+
+</div>
+</body>
+</html>
